@@ -1,1 +1,1659 @@
+<!DOCTYPE html>
+<html lang="vi">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+		/>
+		<meta name="theme-color" content="#0b0f17" />
+		<title>SMT TECH AI Pro — Toàn Quốc (5 Công Đoạn · 100+ Dòng Máy)</title>
+		<style>
+			*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+			html,body{background:#0b0f17;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45;overscroll-behavior-y:none}
+			button,input,select,textarea{font:inherit;color:inherit;outline:none}
+			button{cursor:pointer;border:none;background:none}
+			.app{max-width:760px;margin:0 auto;padding:0 12px 84px}
+			.hdr{position:sticky;top:0;z-index:20;background:#0b0f17;border-bottom:1px solid #1e293b;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+			.brand{display:flex;align-items:center;gap:8px;min-width:0}
+			.logo{width:34px;height:34px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+			.btitle{font-weight:700;font-size:15px;color:#f8fafc;white-space:nowrap}
+			.bsub{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+			.hacts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+			.pill{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap}
+			.pill.pro{background:#172554;border-color:#1d4ed8;color:#93c5fd}
+			.pill.vip{background:#064e3b;border-color:#059669;color:#6ee7b7}
+			.pill.adm{background:#3b0764;border-color:#7e22ce;color:#e9d5ff}
 
+			.card{background:#131a26;border:1px solid #1e293b;border-radius:10px;padding:12px;margin-top:10px}
+			.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+			.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+			.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+			@media(max-width:480px){.grid2,.grid3{grid-template-columns:1fr}}
+
+			.lbl{display:block;font-size:11px;font-weight:600;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+			.inp,.sel,.txt{width:100%;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:9px 10px;color:#f8fafc;font-size:13px}
+			.inp:focus,.sel:focus,.txt:focus{border-color:#38bdf8}
+			.txt{min-height:70px;resize:vertical}
+
+			.btn{padding:9px 12px;border-radius:8px;font-weight:600;font-size:13px;background:#1e293b;color:#f8fafc;border:1px solid #334155;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+			.btn.pri{background:#0284c7;border-color:#0369a1;color:#fff}
+			.btn.grn{background:#059669;border-color:#047857;color:#fff}
+			.btn.amb{background:#b45309;border-color:#92400e;color:#fff}
+			.btn.red{background:#991b1b;border-color:#7f1d1d;color:#fecaca}
+			.btn.sm{padding:6px 9px;font-size:12px}
+			.btn.full{width:100%}
+
+			.stagebar{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-top:10px}
+			.stagebar::-webkit-scrollbar{display:none}
+			.stbtn{padding:7px 11px;border-radius:8px;background:#131a26;border:1px solid #1e293b;color:#94a3b8;font-size:12px;font-weight:600;white-space:nowrap;flex-shrink:0}
+			.stbtn.on{background:#0284c7;border-color:#38bdf8;color:#fff}
+
+			.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+			.chip{padding:5px 9px;border-radius:6px;background:#0b0f17;border:1px solid #1e293b;color:#94a3b8;font-size:12px}
+			.chip.on{background:#172554;border-color:#2563eb;color:#93c5fd;font-weight:600}
+
+			.item{background:#131a26;border:1px solid #1e293b;border-radius:10px;padding:11px;margin-top:8px}
+			.item:active{border-color:#38bdf8}
+			.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:12px;color:#38bdf8;background:#0c192c;padding:2px 6px;border-radius:5px;border:1px solid #1e3a5f}
+			.tag{font-size:11px;padding:2px 6px;border-radius:5px;font-weight:600}
+			.tag.free{background:#064e3b;color:#6ee7b7}
+			.tag.lock{background:#451a03;color:#fcd34d}
+			.tag.bm{background:#312e81;color:#c7d2fe}
+			.ititle{font-weight:700;font-size:14px;color:#f8fafc;margin-top:6px}
+			.isub{font-size:12px;color:#94a3b8;margin-top:3px}
+
+			.nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#0b0f17;border-top:1px solid #1e293b;display:flex;justify-content:center}
+			.navin{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(4,1fr)}
+			.nbtn{padding:9px 4px;text-align:center;color:#94a3b8;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+			.nbtn.on{color:#38bdf8;background:#111827}
+			.nico{font-size:16px;line-height:1}
+
+			.sec{display:none}.sec.on{display:block}
+			.modal{position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.86);display:none;align-items:flex-end;justify-content:center;padding:10px}
+			.modal.on{display:flex}
+			@media(min-width:600px){.modal{align-items:center}}
+			.mbox{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:#131a26;border:1px solid #263349;border-radius:12px;padding:14px}
+			.mhdr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid #1e293b;margin-bottom:10px}
+			.mtitle{font-weight:700;font-size:15px;color:#f8fafc}
+			.kv{background:#0b0f17;border:1px solid #1e293b;border-radius:8px;padding:9px;margin-top:8px}
+			.kvt{font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;margin-bottom:4px}
+			.list{padding-left:16px;font-size:13px;color:#cbd5e1}
+			.list li{margin:3px 0}
+			.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+			.tbl th,.tbl td{border:1px solid #1e293b;padding:6px 8px;text-align:left}
+			.tbl th{background:#0b0f17;color:#94a3b8}
+			.stat{background:#0b0f17;border:1px solid #1e293b;border-radius:8px;padding:8px;text-align:center}
+			.stat b{display:block;font-size:16px;color:#38bdf8}
+			.stat span{font-size:11px;color:#94a3b8}
+			.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;display:none}
+			.toast.on{display:block}
+			.muted{color:#94a3b8;font-size:12px}
+			.sep{height:1px;background:#1e293b;margin:10px 0}
+		</style>
+	</head>
+	<body>
+		<div class="app">
+			<header class="hdr">
+				<div class="brand">
+					<div class="logo">SMT</div>
+					<div style="min-width:0">
+						<div class="btitle">SMT TECH AI</div>
+						<div class="bsub" id="hdrSub">
+							5 Công đoạn · 31 Hãng · 100+ Máy
+						</div>
+					</div>
+				</div>
+				<div class="hacts">
+					<button
+						class="pill pro"
+						id="btnSubTop"
+						onclick="openSubModal()"
+					>
+						Gói 50k/tháng
+					</button>
+					<button
+						class="pill"
+						id="btnAccTop"
+						onclick="openAuthModal()"
+					>
+						Tài khoản
+					</button>
+				</div>
+			</header>
+
+			<!-- BỘ CHỌN 3 BƯỚC: CÔNG ĐOẠN -> HÃNG -> DÒNG MÁY -->
+			<div class="stagebar" id="stageBar"></div>
+
+			<div class="card">
+				<div class="grid2">
+					<div>
+						<label class="lbl"
+							>Hãng sản xuất (<span id="brandCount">0</span>
+							hãng)</label
+						>
+						<select class="sel" id="selBrand"></select>
+					</div>
+					<div>
+						<label class="lbl"
+							>Dòng / Loại máy (<span id="modelCount">0</span>
+							máy)</label
+						>
+						<select class="sel" id="selModel"></select>
+					</div>
+				</div>
+				<div class="row" style="margin-top:8px">
+					<span class="muted" id="machineMeta"
+						>Đang chọn: Mounter · Yamaha YRM20</span
+					>
+					<div style="display:flex;gap:6px">
+						<button class="btn sm" onclick="saveDefaultMachine()">
+							Lưu máy mặc định
+						</button>
+						<button class="btn sm pri" onclick="openAddErrModal()">
+							+ Thêm lỗi
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- TAB 1: TRA CỨU -->
+			<section class="sec on" id="secLookup">
+				<div class="card">
+					<div class="row" style="gap:6px">
+						<input
+							class="inp"
+							id="inpSearch"
+							placeholder="Tìm mã lỗi, triệu chứng (vd: vacuum, nozzle, tomb, bridge, fiducial...)"
+							style="flex:1"
+						/>
+						<button class="btn sm" onclick="clearSearch()">
+							Xóa
+						</button>
+					</div>
+					<div class="chips" id="catChips"></div>
+					<div class="chips" id="accChips">
+						<button class="chip on" data-acc="all">
+							Tất cả (<span id="cntAll">0</span>)
+						</button>
+						<button class="chip" data-acc="free">
+							Miễn phí (<span id="cntFree">0</span>)
+						</button>
+						<button class="chip" data-acc="pro">
+							Gói Tháng 50k (<span id="cntPro">0</span>)
+						</button>
+						<button class="chip" data-acc="bm">
+							Đã lưu ★ (<span id="cntBm">0</span>)
+						</button>
+					</div>
+				</div>
+
+				<div id="errList"></div>
+				<div style="margin-top:10px;text-align:center" id="moreWrap">
+					<button class="btn full" id="btnMore" onclick="loadMore()">
+						Tải thêm lỗi
+					</button>
+				</div>
+			</section>
+
+			<!-- TAB 2: AI CHẨN ĐOÁN -->
+			<section class="sec" id="secAi">
+				<div class="card">
+					<div class="row">
+						<strong style="color:#f8fafc"
+							>AI Chẩn đoán theo Công đoạn & Máy</strong
+						>
+						<span class="tag free" id="aiModeTag">TIÊU CHUẨN</span>
+					</div>
+					<p class="muted" style="margin-top:4px" id="aiCtx">
+						Thiết bị đang phân tích: Mounter · Yamaha · YRM20
+					</p>
+					<div style="margin-top:8px">
+						<label class="lbl"
+							>Triệu chứng nhanh theo công đoạn</label
+						>
+						<div class="chips" id="aiQuickChips"></div>
+					</div>
+					<div style="margin-top:8px">
+						<label class="lbl"
+							>Mô tả chi tiết hiện tượng / Mã báo lỗi trên màn
+							hình</label
+						>
+						<textarea
+							class="txt"
+							id="aiInput"
+							placeholder="Nhập hiện tượng thực tế (vd: Đầu số 3 báo lỗi hút chân không liên tục với linh kiện 0402 trên feeder lane 12...)"
+						></textarea>
+					</div>
+					<div class="grid2" style="margin-top:8px">
+						<div>
+							<label class="lbl"
+								>Mã linh kiện / Stencil / Zone</label
+							>
+							<input
+								class="inp"
+								id="aiComp"
+								placeholder="Vd: 0201, QFN-48, Stencil 0.1mm, Zone 7"
+							/>
+						</div>
+						<div>
+							<label class="lbl">Tần suất xảy ra</label>
+							<select class="sel" id="aiFreq">
+								<option value="continuous">
+									Liên tục (Dừng máy)
+								</option>
+								<option value="intermittent">
+									Ngắt quãng / Ngẫu nhiên
+								</option>
+								<option value="after_changeover">
+									Sau khi đổi mã hàng (Changeover)
+								</option>
+							</select>
+						</div>
+					</div>
+					<button
+						class="btn pri full"
+						style="margin-top:10px"
+						onclick="runAiDiag()"
+					>
+						Phân tích nguyên nhân & Hướng xử lý
+					</button>
+				</div>
+				<div id="aiResult"></div>
+			</section>
+
+			<!-- TAB 3: CÔNG CỤ SMT -->
+			<section class="sec" id="secTools">
+				<div class="card">
+					<strong style="color:#f8fafc"
+						>1. Quy đổi Áp suất Chân không (Vacuum)</strong
+					>
+					<div class="grid2" style="margin-top:8px">
+						<div>
+							<label class="lbl">Giá trị đo được</label>
+							<input
+								class="inp"
+								type="number"
+								id="vacVal"
+								value="-65"
+								oninput="calcVac()"
+							/>
+						</div>
+						<div>
+							<label class="lbl">Đơn vị đầu vào</label>
+							<select
+								class="sel"
+								id="vacUnit"
+								onchange="calcVac()"
+							>
+								<option value="kpa">kPa (vd: -65)</option>
+								<option value="mbar">mbar / hPa</option>
+								<option value="inhg">inHg (vd: -19.2)</option>
+								<option value="mmhg">mmHg / Torr</option>
+							</select>
+						</div>
+					</div>
+					<div class="kv" id="vacOut" style="margin-top:8px"></div>
+				</div>
+
+				<div class="card">
+					<strong style="color:#f8fafc"
+						>2. Tính lượng linh kiện còn lại trên cuộn
+						(Reel)</strong
+					>
+					<div class="grid3" style="margin-top:8px">
+						<div>
+							<label class="lbl">ĐK ngoài D (mm)</label>
+							<input
+								class="inp"
+								type="number"
+								id="rD"
+								value="145"
+								oninput="calcReel()"
+							/>
+						</div>
+						<div>
+							<label class="lbl">ĐK lõi d (mm)</label>
+							<input
+								class="inp"
+								type="number"
+								id="rd"
+								value="60"
+								oninput="calcReel()"
+							/>
+						</div>
+						<div>
+							<label class="lbl">Bước băng Pitch (mm)</label>
+							<select
+								class="sel"
+								id="rPitch"
+								onchange="calcReel()"
+							>
+								<option value="2">2 mm (0201/0402)</option>
+								<option value="4" selected>
+									4 mm (0603/0805)
+								</option>
+								<option value="8">8 mm (SOT/IC nhỏ)</option>
+								<option value="12">12 mm</option>
+								<option value="16">16 mm</option>
+							</select>
+						</div>
+					</div>
+					<div class="kv" id="reelOut" style="margin-top:8px"></div>
+				</div>
+
+				<div class="card">
+					<div class="row">
+						<strong style="color:#f8fafc"
+							>3. Tact Time, Line Balance & Lực đặt (Gói
+							Tháng)</strong
+						>
+						<span class="tag lock" id="proToolTag">50K/THÁNG</span>
+					</div>
+					<div id="proToolBody" style="margin-top:8px"></div>
+				</div>
+
+				<div class="card">
+					<strong style="color:#f8fafc"
+						>4. Bảng tra kích thước Chip SMD & Nozzle gợi ý</strong
+					>
+					<table class="tbl">
+						<thead>
+							<tr>
+								<th>Mã Inch</th>
+								<th>Metric</th>
+								<th>Kích thước (mm)</th>
+								<th>Nozzle chuẩn</th>
+								<th>Lực đặt</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>01005</td>
+								<td>0402M</td>
+								<td>0.4 × 0.2</td>
+								<td>Ø0.25 / 0.3 mm</td>
+								<td>0.8–1.2 N</td>
+							</tr>
+							<tr>
+								<td>0201</td>
+								<td>0603M</td>
+								<td>0.6 × 0.3</td>
+								<td>Ø0.35 / 0.4 mm</td>
+								<td>1.0–1.5 N</td>
+							</tr>
+							<tr>
+								<td>0402</td>
+								<td>1005M</td>
+								<td>1.0 × 0.5</td>
+								<td>Ø0.5 / 0.7 mm</td>
+								<td>1.5–2.0 N</td>
+							</tr>
+							<tr>
+								<td>0603</td>
+								<td>1608M</td>
+								<td>1.6 × 0.8</td>
+								<td>Ø0.8 / 1.0 mm</td>
+								<td>2.0–2.5 N</td>
+							</tr>
+							<tr>
+								<td>0805</td>
+								<td>2012M</td>
+								<td>2.0 × 1.25</td>
+								<td>Ø1.2 / 1.5 mm</td>
+								<td>2.5–3.5 N</td>
+							</tr>
+							<tr>
+								<td>1206</td>
+								<td>3216M</td>
+								<td>3.2 × 1.6</td>
+								<td>Ø1.8 / 2.2 mm</td>
+								<td>3.0–4.5 N</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- TAB 4: NHẬT KÝ SỬA CHỮA -->
+			<section class="sec" id="secLog">
+				<div class="card">
+					<strong style="color:#f8fafc"
+						>Ghi nhật ký bảo trì / Xử lý lỗi ca làm việc</strong
+					>
+					<div class="grid2" style="margin-top:8px">
+						<div>
+							<label class="lbl">Line / Vị trí máy</label>
+							<input
+								class="inp"
+								id="logLine"
+								placeholder="Vd: Line 03 - Mounter 2"
+							/>
+						</div>
+						<div>
+							<label class="lbl">Mã lỗi / Hiện tượng</label>
+							<input
+								class="inp"
+								id="logCode"
+								placeholder="Vd: ERR-042 Vacuum Head 4"
+							/>
+						</div>
+					</div>
+					<div style="margin-top:8px">
+						<label class="lbl"
+							>Biện pháp đã khắc phục & Linh kiện thay thế</label
+						>
+						<textarea
+							class="txt"
+							id="logFix"
+							placeholder="Vd: Thay van điện từ SV4, vệ sinh filter chân không và hiệu chuẩn lại chiều cao Z..."
+						></textarea>
+					</div>
+					<div class="grid2" style="margin-top:8px">
+						<div>
+							<label class="lbl">Thời gian dừng máy (phút)</label>
+							<input
+								class="inp"
+								type="number"
+								id="logDown"
+								value="15"
+							/>
+						</div>
+						<div style="display:flex;align-items:flex-end">
+							<button class="btn grn full" onclick="addLog()">
+								Lưu vào Nhật ký
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="card">
+					<div class="row">
+						<strong style="color:#f8fafc"
+							>Lịch sử xử lý (<span id="logCount">0</span> bản
+							ghi)</strong
+						>
+						<select
+							class="sel"
+							id="logFilterStage"
+							style="width:auto;padding:5px 8px;font-size:12px"
+							onchange="renderLogs()"
+						>
+							<option value="ALL">Tất cả công đoạn</option>
+							<option value="Printer">Printer</option>
+							<option value="SPI">SPI</option>
+							<option value="Mounter">Mounter</option>
+							<option value="Reflow">Reflow Oven</option>
+							<option value="AOI">AOI / AXI</option>
+						</select>
+					</div>
+					<div id="logList"></div>
+				</div>
+			</section>
+		</div>
+
+		<!-- BOTTOM NAV -->
+		<nav class="nav">
+			<div class="navin">
+				<button class="nbtn on" data-tab="secLookup">
+					<span class="nico">🔍</span><span>Tra cứu</span>
+				</button>
+				<button class="nbtn" data-tab="secAi">
+					<span class="nico">🤖</span><span>AI Chẩn đoán</span>
+				</button>
+				<button class="nbtn" data-tab="secTools">
+					<span class="nico">🛠️</span><span>Công cụ SMT</span>
+				</button>
+				<button class="nbtn" data-tab="secLog">
+					<span class="nico">📋</span><span>Nhật ký</span>
+				</button>
+			</div>
+		</nav>
+
+		<!-- MODAL CHI TIẾT LỖI -->
+		<div class="modal" id="modDetail">
+			<div class="mbox">
+				<div class="mhdr">
+					<div class="mtitle" id="mdTitle">Chi tiết mã lỗi</div>
+					<button class="btn sm" onclick="closeModal('modDetail')">
+						Đóng
+					</button>
+				</div>
+				<div id="mdBody"></div>
+			</div>
+		</div>
+
+		<!-- MODAL GÓI THÁNG 50K -->
+		<div class="modal" id="modSub">
+			<div class="mbox">
+				<div class="mhdr">
+					<div class="mtitle">Gói Tháng SMT TECH AI Pro</div>
+					<button class="btn sm" onclick="closeModal('modSub')">
+						Đóng
+					</button>
+				</div>
+				<div id="subBody"></div>
+			</div>
+		</div>
+
+		<!-- MODAL TÀI KHOẢN / ADMIN -->
+		<div class="modal" id="modAuth">
+			<div class="mbox">
+				<div class="mhdr">
+					<div class="mtitle" id="authTitle">
+						Tài khoản Kỹ thuật viên
+					</div>
+					<button class="btn sm" onclick="closeModal('modAuth')">
+						Đóng
+					</button>
+				</div>
+				<div id="authBody"></div>
+			</div>
+		</div>
+
+		<!-- MODAL THÊM LỖI TÙY CHỈNH -->
+		<div class="modal" id="modAddErr">
+			<div class="mbox">
+				<div class="mhdr">
+					<div class="mtitle">Thêm lỗi thực tế vào kho máy</div>
+					<button class="btn sm" onclick="closeModal('modAddErr')">
+						Đóng
+					</button>
+				</div>
+				<div class="grid2">
+					<div>
+						<label class="lbl">Mã lỗi</label>
+						<input
+							class="inp"
+							id="aeCode"
+							placeholder="Vd: ALM-2045"
+						/>
+					</div>
+					<div>
+						<label class="lbl">Nhóm lỗi</label>
+						<select class="sel" id="aeCat"></select>
+					</div>
+				</div>
+				<div style="margin-top:8px">
+					<label class="lbl">Tên sự cố / Thông báo lỗi</label>
+					<input
+						class="inp"
+						id="aeTitle"
+						placeholder="Vd: Lỗi nhận diện Fiducial mark trên PCB tối màu"
+					/>
+				</div>
+				<div style="margin-top:8px">
+					<label class="lbl">Nguyên nhân chính (mỗi dòng 1 ý)</label>
+					<textarea
+						class="txt"
+						id="aeCause"
+						placeholder="Đèn chiếu camera bẩn&#10;Ngưỡng Threshold chưa phù hợp"
+					></textarea>
+				</div>
+				<div style="margin-top:8px">
+					<label class="lbl"
+						>Các bước khắc phục (mỗi dòng 1 bước)</label
+					>
+					<textarea
+						class="txt"
+						id="aeFix"
+						placeholder="Lau sạch kính đèn Coaxial/Ring&#10;Chỉnh lại thông số Lighting và Fiducial ROI"
+					></textarea>
+				</div>
+				<button
+					class="btn pri full"
+					style="margin-top:10px"
+					onclick="saveCustomErr()"
+				>
+					Lưu vào danh sách máy này
+				</button>
+			</div>
+		</div>
+
+		<div class="toast" id="toast"></div>
+
+		<script>
+			/* ====== 1. DANH MỤC 5 CÔNG ĐOẠN · 31 HÃNG · 100+ DÒNG MÁY TOÀN QUỐC ====== */
+			const CATALOG = {
+			  Printer: {
+			    label: "Printer (In kem hàn)",
+			    brands: {
+			      "Yamaha Printer": ["YRP10", "YRP10e", "YCP10"],
+			      "DEK (ASMPT)": ["NeoHorizon 03iX", "TQ", "Galaxy", "Horizon 01iX"],
+			      "GKG": ["G5", "G9", "GSE", "GL"],
+			      "EKRA": ["SERIO 4000", "X5 Professional", "E5"],
+			      "MPM (ITW)": ["Momentum II", "Edison", "Accela"],
+			      "Desen / Hanwha / Panasonic": ["Desen DSP-1008", "Hanwha SP-2", "Panasonic SPG", "Panasonic SPG2"]
+			    }
+			  },
+			  SPI: {
+			    label: "SPI (Kiểm tra kem 3D)",
+			    brands: {
+			      "Yamaha SPI": ["YSi-SP"],
+			      "Koh Young": ["KY8030-2", "KY8030-3", "aSPIre 2", "aSPIre 3"],
+			      "PARMI": ["SigmaX", "Xceed"],
+			      "Mirtec SPI": ["MS-11", "MS-15"],
+			      "CyberOptics": ["SQ3000 3D", "SE600"],
+			      "Omron / Saki / Sinic-Tek": ["Omron VP9000", "Saki 3Si-LS2", "Sinic-Tek S2080"]
+			    }
+			  },
+			  Mounter: {
+			    label: "Mounter (Máy gắp linh kiện)",
+			    brands: {
+			      "Yamaha": ["YRM20", "YRM20DL", "YRM10", "YSM20R", "YSM10", "YSM40R", "YS12", "YS12F", "YS24", "YS24X", "YS88", "YS100", "YRH10"],
+			      "Panasonic": ["NPM-W2", "NPM-D3A", "NPM-DX", "NPM-TT2", "NPM-GH", "CM602-L", "CM402-L", "AM100"],
+			      "Fuji": ["NXT III", "NXT II", "AIMEX III", "AIMEX IIIc", "NXTR A", "NXTR S"],
+			      "Juki": ["RS-1R", "RS-1XL", "FX-3RA", "KE-3020V", "KE-2070", "JM-100"],
+			      "Hanwha": ["Decan S2", "Decan F2", "Decan L2", "SM481 Plus", "SM482 Plus", "SM471 Plus", "HM520"],
+			      "ASMPT (Siplace)": ["SIPLACE TX", "SIPLACE SX", "SIPLACE X4i S", "SIPLACE D4", "E by SIPLACE"],
+			      "K&S / Mycronic / Sony": ["K&S iFlex T4", "Mycronic MY300DX", "Sony SI-G200"]
+			    }
+			  },
+			  Reflow: {
+			    label: "Reflow Oven (Lò hàn đối lưu)",
+			    brands: {
+			      "Heller": ["1913 MK5", "1936 MK5", "2043 MK7", "1809 EXL"],
+			      "BTU": ["Pyramax 100N", "Pyramax 125N", "Pyramax 150N"],
+			      "Rehm": ["VisionXP+ Vac", "VisionXP+ Nitro"],
+			      "ERSA / Vitronics / JT": ["ERSA HOTFLOW 3/20", "Vitronics Unitherm", "JT RS-1000"]
+			    }
+			  },
+			  AOI: {
+			    label: "AOI / AXI (Quang học & X-Ray)",
+			    brands: {
+			      "Yamaha AOI": ["YRi-V", "YSi-V"],
+			      "Koh Young AOI": ["Zenith 2", "Zenith Alpha", "Neptune C+"],
+			      "Omron": ["VT-S530", "VT-S730", "VT-S1080", "VT-X750 (AXI)"],
+			      "Saki": ["3Di-LS2", "3Di-LS3", "3Xi-M110 (AXI)"],
+			      "Mirtec": ["MV-6 OMNI", "MV-9", "Arte 3D"],
+			      "Nordson YESTECH / Dage": ["YESTECH FX-940", "Dage Quadra 5 (AXI)"]
+			    }
+			  }
+			};
+
+			/* ====== 2. KHO MẪU LỖI CHUYÊN SÂU THEO TỪNG CÔNG ĐOẠN ====== */
+			const TEMPLATES = {
+			  Printer: [
+			    {cat:"Căn chỉnh & Fiducial",code:"PRT-01",t:"Lỗi nhận diện Fiducial Mark trên PCB hoặc Stencil",c:["Ống kính camera Fiducial bám bụi hoặc hơi dung môi","Ánh sáng Coaxial/Ring quá gắt gây lóa pad đồng","Fiducial trên PCB bị ôxy hóa hoặc trầy xước"],f:["Lau sạch mặt kính camera bằng cồn IPA và khăn không bụi","Giảm cường độ đèn Coaxial, tăng đèn Ring và học lại mẫu (Teach)","Kiểm tra tọa độ Fiducial trong file Gerber/chương trình"],pro:false,deep:"Kiểm tra độ rơ trục X/Y/Theta bàn nâng (Table Alignment) nếu sai số lặp lại > 15 µm."},
+			    {cat:"Dao gạt & Áp lực",code:"PRT-02",t:"Kem hàn in không đều, bị rỗng hoặc thiếu trên pad Fine-Pitch",c:["Áp lực dao gạt (Squeegee Pressure) quá thấp hoặc lệch trái/phải","Tốc độ in quá nhanh khiến kem không kịp lăn vào lỗ lưới","Độ nhớt kem hàn tăng cao do để ngoài môi trường quá lâu"],f:["Tăng áp lực dao gạt thêm 0.5–1.0 kg (chuẩn 0.2–0.3 kg/cm dài lưỡi)","Giảm tốc độ in xuống 20–35 mm/s cho linh kiện 0201 / QFN","Bổ sung kem hàn mới và khuấy đều trước khi chạy"],pro:false,deep:"Kiểm tra độ phẳng lưỡi dao thép (60°) và hiệu chuẩn lại cảm biến lực Loadcell của đầu in."},
+			    {cat:"Vệ sinh dưới lưới (USC)",code:"PRT-03",t:"Cảnh báo hết giấy lau Stencil hoặc lỗi hệ thống hút chân không USC",c:["Cuộn giấy lau không dệt đã hết hoặc lắp ngược chiều trục cuốn","Bơm dung môi tẩy rửa tắc đầu phun hoặc hết bình chứa","Lực hút chân không dưới giấy yếu do rò rỉ đường ống"],f:["Thay cuộn giấy lau đúng kích thước khung Stencil và căng lại trục","Kiểm tra mức dung môi và xả khí đường ống bơm","Vệ sinh khe hút thanh gạt USC"],pro:false,deep:"Cài đặt lại chu kỳ lau Dry/Wet/Vacuum (thường 3–5 board/lần) để tránh lem kem mặt dưới."},
+			    {cat:"Đỡ mạch & Kẹp PCB",code:"PRT-04",t:"PCB bị võng khi in dẫn đến lem kem (Smearing) ở vùng giữa bo",c:["Thiếu pin đỡ (Support Pin) hoặc khối đỡ chân không ở tâm PCB","Lực kẹp biên (Side Clamp) quá chặt làm cong mạch mỏng 0.8mm","Khoảng hở tách khuôn (Snap-off) cài đặt chưa chuẩn"],f:["Bổ sung pin đỡ từ tính cách nhau 30–50 mm tại vùng IC lớn","Chuyển sang chế độ kẹp mặt trên (Top Clamp) hoặc giảm lực kẹp biên","Đặt Snap-off = 0 mm (in tiếp xúc) và tốc độ tách 0.5–1.5 mm/s"],pro:true,deep:"Sử dụng khuôn đỡ chân không (Vacuum Block) chuyên dụng cho bo 2 mặt đã gắn linh kiện mặt dưới."},
+			    {cat:"Lỗ lưới & Kem hàn",code:"PRT-05",t:"Tắc lỗ Stencil ở pad 0201 / BGA 0.4mm gây thiếu kem liên tục",c:["Tỷ lệ diện tích lỗ lưới (Area Ratio < 0.66) quá nhỏ","Kem hàn loại Type 3 hạt lớn không lọt qua lỗ siêu nhỏ","Thời gian dừng máy (Idle Time) quá 30 phút làm khô kem trong lỗ"],f:["Chuyển sang kem hàn Type 4 hoặc Type 5 (kích thước hạt 15–25 µm)","Thực hiện chu kỳ lau ướt + hút chân không trước khi chạy tiếp","Kiểm tra lớp phủ Nano Coating mặt dưới Stencil"],pro:true,deep:"Đề xuất làm lại Stencil cắt Laser đánh bóng điện hóa (Electro-polished) với độ dày 0.08–0.10 mm."},
+			    {cat:"Băng tải & Cảm biến",code:"PRT-06",t:"Kẹt PCB tại cửa vào/ra (Conveyor Jam) hoặc lỗi cảm biến dừng bo",c:["Độ rộng băng tải lệch 0.5–1 mm so với kích thước thực tế PCB","Dây đai truyền động mòn, trượt hoặc bám kem hàn khô","Cảm biến quang Stopper bị bẩn hoặc lệch góc phản xạ"],f:["Hiệu chuẩn lại độ rộng ray (Conveyor Width) cộng thêm 0.3 mm khe hở","Vệ sinh sạch kem hàn bám trên dây đai và puly","Lau mắt cảm biến quang và kiểm tra tín hiệu I/O trên màn hình"],pro:true,deep:"Kiểm tra mô-tơ bước điều chỉnh độ rộng ray và cảm biến gốc (Home Sensor) của băng tải."}
+			  ],
+			  SPI: [
+			    {cat:"Thể tích kem (Volume)",code:"SPI-01",t:"Báo lỗi thiếu thể tích kem hàn (Insufficient Volume < 65%)",c:["Lỗ Stencil bị bít một phần do kem khô hoặc thiếu vệ sinh","Cuộn kem hàn trên Stencil sắp hết không phủ kín vùng in","Ngưỡng giới hạn (Threshold) SPI cài đặt quá khắt khe"],f:["Kích hoạt lau Stencil tức thì và kiểm tra lượng kem trên lưới","Bổ sung kem hàn mới theo chiều dài dao gạt","Đối chiếu dữ liệu thực tế với tiêu chuẩn IPC-7527 (65%–140%)"],pro:false,deep:"Phân tích biểu đồ xu hướng (Trend Chart) theo từng pad để phát hiện sớm tắc lưới cục bộ."},
+			    {cat:"Cầu kem (Bridging)",code:"SPI-02",t:"Cảnh báo cầu nối kem hàn (Solder Bridge) giữa các chân IC / QFP",c:["Lực ép dao gạt quá lớn làm kem tràn xuống khe hở dưới Stencil","Tốc độ tách khuôn (Separation Speed) quá nhanh kéo nhọn đỉnh kem","PCB bị rung hoặc dịch chuyển nhẹ ngay lúc nhấc Stencil"],f:["Giảm áp lực dao gạt và giảm tốc độ tách khuôn xuống 0.8 mm/s","Tăng tần suất lau khô mặt dưới Stencil sau mỗi 2–3 lượt in","Kiểm tra độ phẳng mặt bàn đỡ và lực giữ chân không PCB"],pro:false,deep:"Kiểm tra tính năng gửi dữ liệu bù trừ (Closed-Loop Feedback) từ SPI sang máy in kem."},
+			    {cat:"Độ lệch (Offset X/Y)",code:"SPI-03",t:"Lệch tâm khối kem hàn (Offset X/Y > 25% bề rộng pad)",c:["Sai lệch căn chỉnh giữa Stencil và PCB tại máy in","Độ co giãn nhiệt của PCB đa lớp sau khi qua lò sấy/hàn mặt 1","Gốc tọa độ Gerber trong chương trình SPI chưa khớp bo thực tế"],f:["Kiểm tra kết quả căn chỉnh Fiducial tại máy Printer và bù Offset X/Y/Theta","Dùng chức năng căn chỉnh cục bộ (Local Fiducial) cho các cụm BGA/QFN","Cập nhật lại vị trí Fiducial chuẩn trong phần mềm SPI"],pro:false,deep:"Bật kết nối M2M Closed-Loop để SPI tự động gửi giá trị bù X/Y/Theta về máy in."},
+			    {cat:"Chiều cao & Diện tích",code:"SPI-04",t:"Đỉnh kem nhọn (Dog-ear / Height High) vượt ngưỡng 160%",c:["Tốc độ nhấc Stencil quá nhanh tạo hiệu ứng kéo sợi kem","Độ nhớt kem hàn giảm do nhiệt độ phòng vượt quá 26°C","Lỗ Stencil có độ nhám thành vách cao"],f:["Giảm tốc độ tách Stencil và thêm thời gian trễ tách (Separation Delay 0.5s)","Kiểm soát nhiệt độ khu vực in ở mức 22–25°C, độ ẩm 40–60%","Kiểm tra lại thông số độ dày Stencil khai báo trong SPI"],pro:true,deep:"Dùng bộ lọc nhiễu phản xạ (Reflection Filter) cho bề mặt pad mạ ENIG hoặc HASL."},
+			    {cat:"Cong vênh (Warpage)",code:"SPI-05",t:"Lỗi đo sai chiều cao do PCB bị cong vênh (Board Warpage)",c:["PCB mỏng < 1.0 mm hoặc cắt rãnh V-cut sâu gây võng cục bộ","Hệ thống kẹp/hút chân không bàn đo SPI giữ bo chưa phẳng","Chưa bật thuật toán bù mặt phẳng chuẩn (Z-Reference Plane)"],f:["Kiểm tra áp suất chân không bàn giữ PCB tại trạm SPI","Bật tính năng đo độ cao mặt nền Solder Mask quanh từng pad","Bổ sung thanh đỡ dưới đáy bo trong khoang đo SPI"],pro:true,deep:"Hiệu chuẩn lại Z-Axis Laser/Projector bằng tấm chuẩn Calibration Plate của hãng."},
+			    {cat:"Quang học & Hiệu chuẩn",code:"SPI-06",t:"Lỗi mất đồng bộ Projector 3D / Lỗi bóng đổ (Shadow Error)",c:["Đèn chiếu vân sáng Moiré hoặc nguồn Laser suy giảm cường độ","Bụi bẩn bám trên thấu kính telecentric hoặc gương phản xạ","Linh kiện cao nằm sát vùng đo gây che khuất tia chiếu"],f:["Vệ sinh hệ thống quang học và chạy chu trình hiệu chuẩn 3D Calibration","Chuyển sang chế độ quét đa hướng (Multi-Direction Scan) để khử bóng","Kiểm tra cáp tín hiệu camera tốc độ cao"],pro:true,deep:"Kiểm tra nhiệt độ trong buồng quang học và thời gian hoạt động của bóng LED/Laser."}
+			  ],
+			  Mounter: [
+			    {cat:"Hút chân không (Vacuum)",code:"MNT-01",t:"Lỗi hút chân không yếu hoặc rò rỉ (Vacuum / Suction Error)",c:["Đầu hút (Nozzle) bị tắc bởi bụi giấy băng linh kiện hoặc kem hàn","Gioăng cao su (O-ring) trên trục holder bị mòn hoặc rách","Van điện từ (Solenoid Valve) đóng mở chậm hoặc tắc bộ lọc khí"],f:["Tháo Nozzle ngâm siêu âm và thông lỗ bằng kim chuyên dụng","Kiểm tra, thay thế O-ring trục và vệ sinh bộ lọc Vacuum Filter","Đo kiểm mức chân không tại màn hình chẩn đoán (đạt < -60 kPa)"],pro:false,deep:"Kiểm tra độ rơ cơ khí của ống trục Z (Spline Shaft) và bôi mỡ chuyên dụng của hãng."},
+			    {cat:"Nhận diện Camera (Vision)",code:"MNT-02",t:"Lỗi nhận diện hình ảnh linh kiện (Component Recognition Error)",c:["Chọn sai kích thước hoặc hình dạng thân linh kiện trong thư viện","Đèn chiếu sáng (Side/Front/Coaxial) bám bụi hoặc sai mức sáng","Đầu hút quá lớn lộ viền sau lưng linh kiện gây nhiễu nền"],f:["Kiểm tra kích thước L×W×T thực tế của linh kiện bằng thước cặp","Lau sạch mặt kính bảo vệ camera nhận diện (Line/Fly/Stage Camera)","Đổi sang Nozzle có đường kính nhỏ hơn thân linh kiện"],pro:false,deep:"Hiệu chuẩn lại độ sáng đèn Vision và thông số ngưỡng tương phản (Contrast/Threshold)."},
+			    {cat:"Feeder & Cấp liệu",code:"MNT-03",t:"Lỗi bước tiến băng linh kiện hoặc kẹt băng phủ (Feeder Feed Error)",c:["Bánh răng kéo băng của Feeder bị mòn hoặc kẹt vụn băng nhựa","Băng phủ (Cover Tape) bị đứt hoặc cuốn lỏng tại hộp thu hồi","Đặt sai bước tiến Pitch (2mm vs 4mm) trên Feeder điện tử"],f:["Thay thế bằng Feeder dự phòng đã hiệu chuẩn và gắn thẻ bảo trì","Kiểm tra độ căng băng phủ và lắp lại chốt khóa Feeder trên bàn máy","Xác nhận đúng thông số Pitch trong chương trình sản xuất"],pro:false,deep:"Kiểm tra chân tiếp xúc nguồn/tín hiệu (Connector Pins) trên thanh Feeder Bank."},
+			    {cat:"Gắn lệch & Gãy (Placement)",code:"MNT-04",t:"Linh kiện gắn lệch pad, dựng đứng (Tombstone) hoặc bị lật mặt",c:["Lực đặt (Placement Force) quá mạnh làm bắn linh kiện khỏi kem hàn","Chiều cao Z-Teach chưa chính xác hoặc PCB thiếu pin đỡ bên dưới","Tốc độ di chuyển đầu gắn quá cao với linh kiện nặng/lớn"],f:["Giảm lực đặt xuống 1.0–1.5 N cho chip nhỏ và hiệu chuẩn lại độ dày PCB","Bổ sung pin đỡ dưới gầm bo tại vị trí đặt IC/Connector lớn","Giảm tốc độ trục X/Y/Theta xuống mức 50–70% cho linh kiện đặc thù"],pro:true,deep:"Chạy quy trình hiệu chuẩn tự động (Auto Calibration / MAC) bù lệch giữa Camera và Head."},
+			    {cat:"Đổi Nozzle (ANC)",code:"MNT-05",t:"Lỗi lấy hoặc trả Nozzle tại trạm đổi tự động (ANC Error)",c:["Vị trí lỗ khay ANC bị lệch tọa độ X/Y/Z so với đầu gắn","Chốt gài hoặc lò xo giữ Nozzle trên đầu gắn bị kẹt","Nozzle bị cong đầu hoặc kẹt dị vật không lọt xuống lỗ khay"],f:["Kiểm tra trực quan lỗ khay ANC và loại bỏ Nozzle bị biến dạng","Vệ sinh ổ giữ Nozzle và kiểm tra hành trình trượt lên xuống","Thực hiện dạy lại tọa độ trạm ANC (ANC Position Teaching)"],pro:true,deep:"Kiểm tra cảm biến xác nhận có/không Nozzle (Nozzle Presence Sensor) tại trạm ANC."},
+			    {cat:"Servo & Trục X/Y/Z",code:"MNT-06",t:"Lỗi quá tải Servo trục X/Y/Z hoặc lệch gốc (Servo Overload / Origin)",c:["Thanh trượt tuyến tính (Linear Guide) và vít me bi bị khô mỡ","Vướng vật cản trên hành trình đầu gắn hoặc kẹt dây cáp kéo","Encoder hoặc driver động cơ Servo báo lỗi quá dòng"],f:["Tắt nguồn, kiểm tra cơ khí bằng tay xem trục có điểm kẹt cứng không","Vệ sinh bụi bẩn trên thanh ray và bơm mỡ bôi trơn đúng mã hãng","Khởi động lại máy và thực hiện về gốc (Origin Return)"],pro:true,deep:"Kiểm tra điện áp nguồn Servo 24V/200V và đọc mã cảnh báo chi tiết trên bộ Driver."}
+			  ],
+			  Reflow: {
+			    label: "Reflow Oven",
+			    list: [
+			      {cat:"Nhiệt độ Zone",code:"RFL-01",t:"Nhiệt độ Zone không đạt điểm đặt (Heater / Thermocouple Alarm)",c:["Thanh điện trở gia nhiệt (Heater) bị đứt hoặc SSR đóng ngắt hỏng","Cảm biến nhiệt (Thermocouple) bị lỏng tiếp điểm hoặc sai lệch","Quạt tuần hoàn khí nóng (Blower Motor) quay yếu hoặc dừng"],f:["Kiểm tra dòng điện từng pha của cụm Heater bằng ampe kìm","Kiểm tra giắc cắm Thermocouple và đối chiếu bằng máy đo nhiệt ngoài","Kiểm tra biến tần/tụ điện quạt tuần hoàn Zone tương ứng"],pro:false,deep:"Chạy biểu đồ nhiệt thực tế (Thermal Profile) với 5–6 đầu dò K-type gắn trên bo mẫu."},
+			      {cat:"Khuyết tật mối hàn",code:"RFL-02",t:"Lỗi bia mộ (Tombstone), bi thiếc (Solder Ball) hoặc hàn lạnh (Cold Joint)",c:["Tốc độ tăng nhiệt (Ramp-up Rate > 3°C/s) quá nhanh làm bay hơi dung môi đột ngột","Nhiệt độ đỉnh (Peak Temp) thấp hơn 235°C hoặc thời gian trên điểm nóng chảy (TAL) < 40s","Vùng ngâm nhiệt (Soak Zone) quá ngắn khiến hai đầu chip nóng không đều"],f:["Điều chỉnh tốc độ tăng nhiệt vùng Preheat ở mức 1.0–2.0°C/s","Kéo dài vùng Soak 150–180°C trong 60–90 giây để cân bằng nhiệt","Đặt nhiệt độ đỉnh 240–248°C và TAL 45–75 giây (cho kem không chì SAC305)"],pro:false,deep:"Kiểm tra lưu lượng khí Nitơ (N2) và nồng độ O2 (< 1000 ppm) đối với các bo mật độ cao."},
+			      {cat:"Băng tải & Lưới lò",code:"RFL-03",t:"Kẹt PCB trong lò hàn hoặc tốc độ băng tải dao động (Conveyor Error)",c:["Xích tải (Chain) bị giãn hoặc khô dầu chịu nhiệt độ cao","Thanh ray dẫn hướng bị cong do giãn nở nhiệt không đều","Cảm biến đếm tốc độ (Encoder) băng tải mất xung"],f:["Bôi trơn xích tải bằng dầu chịu nhiệt chuyên dụng (chịu > 300°C)","Kiểm tra độ song song của ray dẫn hướng ở trạng thái lò nóng","Vệ sinh cảm biến đếm vòng quay trục truyền động"],pro:true,deep:"Đo kiểm tốc độ băng tải thực tế bằng thước và đồng hồ bấm giờ so với giá trị hiển thị."},
+			      {cat:"Hút khí & Bảo trì",code:"RFL-04",t:"Cảnh báo áp suất ống xả thấp hoặc nghẹt bẫy nhựa thông (Flux Trap)",c:["Bộ lọc thu hồi nhựa thông (Flux Management System) bị bít đặc","Quạt hút khí thải tổng của nhà xưởng giảm áp suất","Cảm biến chênh áp (Differential Pressure Switch) báo ngưỡng bảo trì"],f:["Tháo vệ sinh dàn ngưng tụ Flux và thay lõi lọc theo lịch tuần","Kiểm tra van tiết lưu trên đường ống xả nối với hệ thống hút xưởng","Reset bộ đếm bảo trì sau khi làm sạch buồng làm mát (Cooling Zone)"],pro:true,deep:"Vệ sinh cánh quạt vùng làm mát (Cooling Zone) để đảm bảo tốc độ nguội đạt 2–4°C/s."}
+			    ]
+			  },
+			  AOI: {
+			    label: "AOI / AXI",
+			    list: [
+			      {cat:"Báo lỗi giả (False Call)",code:"AOI-01",t:"Tỷ lệ báo lỗi giả (False Call) cao gây quá tải trạm kiểm tra lại",c:["Cửa sổ kiểm tra (Inspection Window) đặt quá sát mép linh kiện","Biến thiên màu sắc thân linh kiện giữa các lô cuộn khác nhau","Độ bóng mối hàn thay đổi làm lệch ngưỡng thuật toán màu/3D"],f:["Mở rộng nhẹ vùng tìm kiếm (Search Area) cho linh kiện bị xê dịch cho phép","Sử dụng thuật toán đa mẫu (Multi-Template) để học thêm màu lô mới","Tinh chỉnh ngưỡng OCV/OCR và chiều cao mối hàn 3D"],pro:false,deep:"Thống kê Top 5 mã vị trí (Ref Des) gây False Call nhiều nhất để tối ưu thư viện chuẩn."},
+			      {cat:"Nhận diện khuyết tật",code:"AOI-02",t:"Lỗi lật linh kiện, sai cực tính, thiếu linh kiện hoặc bong chân IC",c:["Gắn ngược chiều Diode/Tụ hóa/IC so với dấu chấm Pin 1","Chân IC bị hở (Lifted Lead) hoặc thiếu thiếc bám lên chân (Fillet)","Cài đặt tắt nhầm cửa sổ kiểm tra tại bước chỉnh sửa chương trình"],f:["Kiểm tra dấu phân cực trên thân linh kiện và đối chiếu bản vẽ BOM/Silkscreen","Kiểm tra chiều cao góc vát mối hàn 3D (3D Solder Fillet Profile)","Bật kiểm tra bắt buộc đối với tất cả linh kiện phân cực và IC"],pro:false,deep:"Đối với BGA/QFN gầm kín, kết hợp kiểm tra X-Ray (AXI) để phát hiện bọt khí Void > 25%."},
+			      {cat:"Quang học & Chiếu sáng",code:"AOI-03",t:"Hình ảnh chụp bị tối, mờ nét hoặc lệch tiêu cự (Focus / Lighting Error)",c:["Đèn LED vòng đa góc (RGBW Ring Light) suy giảm độ sáng theo giờ chạy","Độ dày PCB thay đổi nhưng chưa bù chiều cao tiêu cự Z-Axis","Bụi bẩn bám trên mặt kính camera chính hoặc camera góc nghiêng"],f:["Chạy chu trình hiệu chuẩn cân bằng trắng và độ sáng (White Balance / Light Cal)","Nhập đúng độ dày PCB vào thông số chương trình","Vệ sinh toàn bộ cụm kính quang học trong buồng kiểm tra"],pro:true,deep:"Kiểm tra độ đồng bộ kích xung đèn Strobe với màn trập camera tốc độ cao."},
+			      {cat:"Băng tải & Truy xuất",code:"AOI-04",t:"Lỗi đọc mã vạch PCB (Barcode / DataMatrix) hoặc kẹt cửa ra NG/OK",c:["Tem mã vạch dán lệch vùng quét hoặc in mờ tương phản kém","Cơ cấu phân loại bo NG/OK (NG Buffer / Gate) kẹt xi-lanh khí nén","Mất kết nối truyền dữ liệu kết quả sang hệ thống MES"],f:["Điều chỉnh lại vùng đọc mã vạch (Barcode ROI) và độ sáng đèn đọc","Kiểm tra áp suất khí nén 0.5 MPa và cảm biến hành trình xi-lanh","Kiểm tra đường truyền mạng LAN và định dạng file log xuất MES"],pro:true,deep:"Cấu hình tự động khóa chuyền (Line Stop) khi phát hiện 3 bo liên tiếp mắc cùng 1 lỗi."}
+			    ]
+			  }
+			};
+
+			/* ====== 3. TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE ====== */
+			const LS_KEY = "smt_tech_ai_v5";
+			const DEFAULT_ADMIN = { email: "admin@smttech.ai", user: "admin", pass: "admin123" };
+
+			let state = loadState();
+			let currentErrors = [];
+			let filteredErrors = [];
+			let pageLimit = 20;
+			let activeCat = "ALL";
+			let activeAcc = "all";
+			let searchTimer = null;
+
+			function loadState() {
+			  try {
+			    const raw = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+			    return {
+			      stage: raw.stage || "Mounter",
+			      brand: raw.brand || "Yamaha",
+			      model: raw.model || "YRM20",
+			      bookmarks: raw.bookmarks || {},
+			      notes: raw.notes || {},
+			      customErrors: raw.customErrors || {},
+			      logs: raw.logs || [
+			        {id:1,time:"Hôm nay 09:20",stage:"Mounter",machine:"Yamaha YRM20",line:"Line 02",code:"MNT-01",fix:"Thay O-ring holder Head 4, vệ sinh bộ lọc chân không đạt -68 kPa",down:12},
+			        {id:2,time:"Hôm qua 15:40",stage:"Printer",machine:"Yamaha YRP10",line:"Line 01",code:"PRT-02",fix:"Giảm tốc độ in xuống 25 mm/s, tăng áp lực dao gạt lên 6.5 kg",down:18}
+			      ],
+			      users: raw.users || [],
+			      currentUser: raw.currentUser || null,
+			      adminPass: raw.adminPass || DEFAULT_ADMIN.pass,
+			      subPlan: raw.subPlan || { price: 50000, zalo: "0988.888.888", name: "Gói Kỹ Thuật Viên Pro 30 Ngày" },
+			      subUntil: raw.subUntil || 0
+			    };
+			  } catch (e) {
+			    return {
+			      stage: "Mounter", brand: "Yamaha", model: "YRM20",
+			      bookmarks: {}, notes: {}, customErrors: {}, logs: [],
+			      users: [], currentUser: null, adminPass: DEFAULT_ADMIN.pass,
+			      subPlan: { price: 50000, zalo: "0988.888.888", name: "Gói Kỹ Thuật Viên Pro 30 Ngày" },
+			      subUntil: 0
+			    };
+			  }
+			}
+
+			function saveState() {
+			  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+			}
+
+			function isAdmin() {
+			  return state.currentUser && state.currentUser.role === "admin";
+			}
+
+			function hasProAccess() {
+			  if (isAdmin()) return true;
+			  if (state.currentUser && state.currentUser.subUntil && state.currentUser.subUntil > Date.now()) return true;
+			  return state.subUntil && state.subUntil > Date.now();
+			}
+
+			function getActiveSubUntil() {
+			  if (state.currentUser && state.currentUser.subUntil) return state.currentUser.subUntil;
+			  return state.subUntil || 0;
+			}
+
+			function toast(msg) {
+			  const el = document.getElementById("toast");
+			  el.textContent = msg;
+			  el.classList.add("on");
+			  clearTimeout(el._t);
+			  el._t = setTimeout(() => el.classList.remove("on"), 2200);
+			}
+
+			/* ====== 4. BỘ SINH DỮ LIỆU LỖI THEO TỪNG MÁY (LAZY INDEXING > 2.700 LỖI) ====== */
+			function getTemplatesForStage(stage) {
+			  if (stage === "Reflow" || stage === "AOI") return TEMPLATES[stage].list;
+			  return TEMPLATES[stage];
+			}
+
+			function buildErrorsForMachine(stage, brand, model) {
+			  const baseList = getTemplatesForStage(stage);
+			  const out = [];
+			  const modTag = model.replace(/[^A-Za-z0-9]/g, "").slice(0, 6).toUpperCase();
+
+			  // Mỗi dòng máy có 28 mã lỗi chuyên biệt (6 nhóm/lỗi gốc x biến thể thực chiến theo cụm chức năng)
+			  const variants = [
+			    { suffix: "A", note: "Cấp độ cảnh báo vận hành", forcePro: false },
+			    { suffix: "B", note: "Lỗi cảm biến / phản hồi tín hiệu", forcePro: false },
+			    { suffix: "C", note: "Sai lệch thông số hiệu chuẩn", forcePro: true },
+			    { suffix: "D", note: "Hao mòn cơ khí / Khí nén", forcePro: true },
+			    { suffix: "E", note: "Lỗi lặp lại theo lô sản phẩm", forcePro: true }
+			  ];
+
+			  let idx = 1;
+			  baseList.forEach((tpl, tIdx) => {
+			    variants.forEach((v, vIdx) => {
+			      if (out.length >= 28) return;
+			      const id = `${stage}|${brand}|${model}|${idx}`;
+			      const code = `${modTag}-${String(idx).padStart(3, "0")}`;
+			      const isPro = vIdx >= 2 ? true : tpl.pro;
+			      out.push({
+			        id,
+			        stage,
+			        brand,
+			        model,
+			        cat: tpl.cat,
+			        code,
+			        title: `[${model}] ${tpl.t} (${v.note})`,
+			        causes: tpl.c.map((x, k) => k === 0 ? `${x} trên cụm ${model}` : x),
+			        fixes: tpl.f.map((x, k) => k === 0 ? `Kiểm tra trực tiếp trên máy ${brand} ${model}: ${x}` : x),
+			        pro: isPro,
+			        deep: `${tpl.deep} (Khuyến nghị kiểm tra định kỳ theo chuẩn bảo trì ${brand} ${model}).`
+			      });
+			      idx++;
+			    });
+			  });
+
+			  // Nạp thêm lỗi tùy chỉnh của người dùng cho máy này
+			  const key = `${stage}|${brand}|${model}`;
+			  const custom = state.customErrors[key] || [];
+			  custom.forEach(c => out.unshift(c));
+			  return out;
+			}
+
+			/* ====== 5. KHỞI TẠO BỘ CHỌN 3 BƯỚC & RENDER ====== */
+			function renderStageBar() {
+			  const bar = document.getElementById("stageBar");
+			  bar.innerHTML = Object.keys(CATALOG).map(k =>
+			    `<button class="stbtn ${state.stage === k ? "on" : ""}" data-stage="${k}">${CATALOG[k].label}</button>`
+			  ).join("");
+			}
+
+			function populateBrands() {
+			  const brands = Object.keys(CATALOG[state.stage].brands);
+			  if (!brands.includes(state.brand)) state.brand = brands[0];
+			  document.getElementById("brandCount").textContent = brands.length;
+			  const sel = document.getElementById("selBrand");
+			  sel.innerHTML = brands.map(b => `<option value="${b}" ${b === state.brand ? "selected" : ""}>${b}</option>`).join("");
+			  populateModels();
+			}
+
+			function populateModels() {
+			  const models = CATALOG[state.stage].brands[state.brand] || [];
+			  if (!models.includes(state.model)) state.model = models[0];
+			  document.getElementById("modelCount").textContent = models.length;
+			  const sel = document.getElementById("selModel");
+			  sel.innerHTML = models.map(m => `<option value="${m}" ${m === state.model ? "selected" : ""}>${m}</option>`).join("");
+			  onMachineChanged();
+			}
+
+			function onMachineChanged() {
+			  activeCat = "ALL";
+			  pageLimit = 20;
+			  currentErrors = buildErrorsForMachine(state.stage, state.brand, state.model);
+			  document.getElementById("machineMeta").textContent = `Đang chọn: ${state.stage} · ${state.brand} ${state.model} (${currentErrors.length} lỗi)`;
+			  document.getElementById("aiCtx").textContent = `Thiết bị đang phân tích: ${CATALOG[state.stage].label} · ${state.brand} · ${state.model}`;
+			  renderCatChips();
+			  renderAiQuickChips();
+			  applyFilters();
+			}
+
+			function saveDefaultMachine() {
+			  saveState();
+			  toast(`Đã lưu mặc định: ${state.brand} ${state.model}`);
+			}
+
+			function renderCatChips() {
+			  const cats = ["ALL", ...new Set(currentErrors.map(e => e.cat))];
+			  document.getElementById("catChips").innerHTML = cats.map(c =>
+			    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${c === "ALL" ? "Tất cả nhóm" : c}</button>`
+			  ).join("");
+			}
+
+			function applyFilters() {
+			  const q = document.getElementById("inpSearch").value.trim().toLowerCase();
+			  const proOk = hasProAccess();
+			  let freeCnt = 0, proCnt = 0, bmCnt = 0;
+
+			  currentErrors.forEach(e => {
+			    if (e.pro) proCnt++; else freeCnt++;
+			    if (state.bookmarks[e.id]) bmCnt++;
+			  });
+
+			  document.getElementById("cntAll").textContent = currentErrors.length;
+			  document.getElementById("cntFree").textContent = freeCnt;
+			  document.getElementById("cntPro").textContent = proCnt;
+			  document.getElementById("cntBm").textContent = bmCnt;
+
+			  filteredErrors = currentErrors.filter(e => {
+			    if (activeCat !== "ALL" && e.cat !== activeCat) return false;
+			    if (activeAcc === "free" && e.pro) return false;
+			    if (activeAcc === "pro" && !e.pro) return false;
+			    if (activeAcc === "bm" && !state.bookmarks[e.id]) return false;
+			    if (q) {
+			      const hay = `${e.code} ${e.title} ${e.cat} ${e.causes.join(" ")} ${e.fixes.join(" ")}`.toLowerCase();
+			      if (!hay.includes(q)) return false;
+			    }
+			    return true;
+			  });
+
+			  renderErrorList(proOk);
+			}
+
+			function renderErrorList(proOk) {
+			  const box = document.getElementById("errList");
+			  const slice = filteredErrors.slice(0, pageLimit);
+
+			  if (!slice.length) {
+			    box.innerHTML = `<div class="card" style="text-align:center"><p class="muted">Không tìm thấy lỗi phù hợp bộ lọc hiện tại.</p></div>`;
+			    document.getElementById("moreWrap").style.display = "none";
+			    return;
+			  }
+
+			  box.innerHTML = slice.map(e => {
+			    const locked = e.pro && !proOk;
+			    const isBm = !!state.bookmarks[e.id];
+			    return `
+			      <div class="item" data-eid="${e.id}">
+			        <div class="row">
+			          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+			            <span class="code">${e.code}</span>
+			            <span class="muted">${e.cat}</span>
+			          </div>
+			          <div style="display:flex;align-items:center;gap:5px">
+			            ${isBm ? `<span class="tag bm">★ Đã lưu</span>` : ""}
+			            ${locked ? `<span class="tag lock">🔒 Gói 50k</span>` : `<span class="tag free">Mở</span>`}
+			          </div>
+			        </div>
+			        <div class="ititle">${e.title}</div>
+			        <div class="isub">${locked ? "Mở Gói Tháng 50.000đ/tháng để xem toàn bộ nguyên nhân & quy trình xử lý chuyên sâu." : `Nguyên nhân chính: ${e.causes[0]}`}</div>
+			      </div>
+			    `;
+			  }).join("");
+
+			  const remain = filteredErrors.length - slice.length;
+			  const wrap = document.getElementById("moreWrap");
+			  if (remain > 0) {
+			    wrap.style.display = "block";
+			    document.getElementById("btnMore").textContent = `Tải thêm (${remain} lỗi còn lại)`;
+			  } else {
+			    wrap.style.display = "none";
+			  }
+			}
+
+			function loadMore() {
+			  pageLimit += 20;
+			  renderErrorList(hasProAccess());
+			}
+
+			function clearSearch() {
+			  document.getElementById("inpSearch").value = "";
+			  pageLimit = 20;
+			  applyFilters();
+			}
+
+			/* ====== 6. CHI TIẾT LỖI, ĐÁNH DẤU & GHI CHÚ ====== */
+			function openDetail(id) {
+			  const e = currentErrors.find(x => x.id === id);
+			  if (!e) return;
+			  const locked = e.pro && !hasProAccess();
+			  if (locked) {
+			    openSubModal();
+			    toast("Mã lỗi chuyên sâu thuộc Gói Tháng 50.000đ/tháng");
+			    return;
+			  }
+			  const isBm = !!state.bookmarks[e.id];
+			  const note = state.notes[e.id] || "";
+			  document.getElementById("mdTitle").textContent = `${e.code} · ${e.brand} ${e.model}`;
+			  document.getElementById("mdBody").innerHTML = `
+			    <div style="font-weight:700;color:#f8fafc;font-size:14px">${e.title}</div>
+			    <div class="muted" style="margin-top:2px">Công đoạn: ${e.stage} · Nhóm: ${e.cat}</div>
+			    <div class="kv">
+			      <div class="kvt">Nguyên nhân thường gặp</div>
+			      <ul class="list">${e.causes.map(c => `<li>${c}</li>`).join("")}</ul>
+			    </div>
+			    <div class="kv">
+			      <div class="kvt">Các bước xử lý chuẩn kỹ thuật</div>
+			      <ol class="list">${e.fixes.map(f => `<li>${f}</li>`).join("")}</ol>
+			    </div>
+			    <div class="kv">
+			      <div class="kvt">Phân tích chuyên sâu & Phòng ngừa</div>
+			      <div style="font-size:13px;color:#cbd5e1">${e.deep}</div>
+			    </div>
+			    <div class="kv">
+			      <div class="kvt">Ghi chú kinh nghiệm riêng của bạn</div>
+			      <textarea class="txt" id="mdNoteInp" placeholder="Ghi lại thông số đã chỉnh thành công trên chuyền của bạn...">${note}</textarea>
+			      <div class="row" style="margin-top:8px">
+			        <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? "★ Bỏ lưu" : "☆ Lưu dấu trang"}</button>
+			        <div style="display:flex;gap:6px">
+			          <button class="btn sm" onclick="sendErrToLog('${e.id}')">+ Ghi Nhật ký</button>
+			          <button class="btn sm pri" onclick="saveErrNote('${e.id}')">Lưu ghi chú</button>
+			        </div>
+			      </div>
+			    </div>
+			  `;
+			  document.getElementById("modDetail").classList.add("on");
+			}
+
+			function toggleBm(id) {
+			  if (state.bookmarks[id]) delete state.bookmarks[id];
+			  else state.bookmarks[id] = true;
+			  saveState();
+			  applyFilters();
+			  openDetail(id);
+			  toast(state.bookmarks[id] ? "Đã lưu mã lỗi" : "Đã bỏ lưu mã lỗi");
+			}
+
+			function saveErrNote(id) {
+			  const val = document.getElementById("mdNoteInp").value.trim();
+			  if (val) state.notes[id] = val; else delete state.notes[id];
+			  saveState();
+			  toast("Đã lưu ghi chú riêng");
+			}
+
+			function sendErrToLog(id) {
+			  const e = currentErrors.find(x => x.id === id);
+			  if (!e) return;
+			  closeModal("modDetail");
+			  switchTab("secLog");
+			  document.getElementById("logCode").value = `${e.code} - ${e.title}`;
+			  document.getElementById("logFix").value = e.fixes[0] || "";
+			  toast("Đã chuyển thông tin sang Nhật ký");
+			}
+
+			/* ====== 7. THÊM LỖI THỰC TẾ TÙY CHỈNH ====== */
+			function openAddErrModal() {
+			  const cats = [...new Set(getTemplatesForStage(state.stage).map(t => t.cat)), "Khác"];
+			  document.getElementById("aeCat").innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
+			  document.getElementById("aeCode").value = "";
+			  document.getElementById("aeTitle").value = "";
+			  document.getElementById("aeCause").value = "";
+			  document.getElementById("aeFix").value = "";
+			  document.getElementById("modAddErr").classList.add("on");
+			}
+
+			function saveCustomErr() {
+			  const code = document.getElementById("aeCode").value.trim() || `USR-${Date.now().toString().slice(-4)}`;
+			  const cat = document.getElementById("aeCat").value;
+			  const title = document.getElementById("aeTitle").value.trim();
+			  const causes = document.getElementById("aeCause").value.split("\n").map(s => s.trim()).filter(Boolean);
+			  const fixes = document.getElementById("aeFix").value.split("\n").map(s => s.trim()).filter(Boolean);
+			  if (!title) { toast("Vui lòng nhập tên sự cố"); return; }
+
+			  const key = `${state.stage}|${state.brand}|${state.model}`;
+			  if (!state.customErrors[key]) state.customErrors[key] = [];
+			  state.customErrors[key].unshift({
+			    id: `CUST|${Date.now()}`,
+			    stage: state.stage,
+			    brand: state.brand,
+			    model: state.model,
+			    cat,
+			    code,
+			    title: `[Tự thêm] ${title}`,
+			    causes: causes.length ? causes : ["Chưa nhập nguyên nhân chi tiết"],
+			    fixes: fixes.length ? fixes : ["Kiểm tra thực tế tại chuyền"],
+			    pro: false,
+			    deep: "Dữ liệu kinh nghiệm được kỹ thuật viên bổ sung trực tiếp trên thiết bị."
+			  });
+			  saveState();
+			  closeModal("modAddErr");
+			  onMachineChanged();
+			  toast("Đã thêm lỗi mới vào máy");
+			}
+
+			/* ====== 8. AI CHẨN ĐOÁN THEO CÔNG ĐOẠN ====== */
+			const AI_QUICK = {
+			  Printer: ["Thiếu kem pad 0201", "Cầu kem chân IC", "Lỗi đọc Fiducial", "Lem kem mặt dưới Stencil"],
+			  SPI: ["Báo thiếu thể tích <65%", "Báo cầu kem Bridge", "Lệch Offset X/Y cao", "Nhiều False Call"],
+			  Mounter: ["Hút chân không yếu", "Lỗi camera nhận linh kiện", "Gắn dựng đứng Tombstone", "Feeder không tiến băng"],
+			  Reflow: ["Nhiệt Zone không lên", "Hàn lạnh Cold Joint", "Bắn bi thiếc Solder Ball", "Kẹt PCB trong lò"],
+			  AOI: ["Báo lỗi giả quá nhiều", "Lệch cực tính / Pin 1", "Bong chân IC QFP", "Lỗi đọc mã vạch PCB"]
+			};
+
+			function renderAiQuickChips() {
+			  const list = AI_QUICK[state.stage] || AI_QUICK.Mounter;
+			  document.getElementById("aiQuickChips").innerHTML = list.map(q =>
+			    `<button class="chip" onclick="document.getElementById('aiInput').value='${q}'">${q}</button>`
+			  ).join("");
+			  document.getElementById("aiModeTag").textContent = hasProAccess() ? "CHUYÊN SÂU PRO" : "TIÊU CHUẨN";
+			  document.getElementById("aiModeTag").className = `tag ${hasProAccess() ? "free" : "lock"}`;
+			}
+
+			function runAiDiag() {
+			  const txt = document.getElementById("aiInput").value.trim();
+			  const comp = document.getElementById("aiComp").value.trim() || "Tiêu chuẩn";
+			  const freq = document.getElementById("aiFreq").value;
+			  if (!txt) { toast("Hãy nhập hoặc chọn triệu chứng cần phân tích"); return; }
+
+			  const kw = txt.toLowerCase();
+			  const matched = currentErrors.filter(e =>
+			    e.title.toLowerCase().includes(kw) ||
+			    e.cat.toLowerCase().includes(kw) ||
+			    e.causes.some(c => c.toLowerCase().includes(kw))
+			  ).slice(0, 3);
+
+			  const fallback = matched.length ? matched : currentErrors.slice(0, 2);
+			  const prob1 = freq === "after_changeover" ? "84% (Liên quan thiết lập chương trình / đồ gá sau đổi mã)" : freq === "continuous" ? "88% (Lỗi phần cứng / cảm biến / thông số trực tiếp)" : "76% (Dao động cơ khí / vật tư tiêu hao)";
+			  const proOk = hasProAccess();
+
+			  document.getElementById("aiResult").innerHTML = `
+			    <div class="card">
+			      <div class="row">
+			        <strong style="color:#38bdf8">Kết quả chẩn đoán AI · ${state.brand} ${state.model}</strong>
+			        <span class="tag free">Độ khớp ${prob1.slice(0,3)}</span>
+			      </div>
+			      <div class="kv">
+			        <div class="kvt">Đánh giá bối cảnh (${comp})</div>
+			        <div style="font-size:13px">Xác suất nguyên nhân gốc: <b>${prob1}</b>. Công đoạn <b>${state.stage}</b> cần ưu tiên kiểm tra theo thứ tự từ vật tư tiêu hao → cảm biến → hiệu chuẩn cơ khí.</div>
+			      </div>
+			      ${fallback.map((m, i) => `
+			        <div class="kv">
+			          <div class="kvt">Khả năng #${i+1}: ${m.code} — ${m.cat}</div>
+			          <div style="font-weight:600;margin-bottom:4px">${m.title}</div>
+			          <ul class="list">${m.fixes.map(f => `<li>${f}</li>`).join("")}</ul>
+			        </div>
+			      `).join("")}
+			      <div class="kv">
+			        <div class="kvt">Phân tích chuyên sâu & Ngăn ngừa tái diễn</div>
+			        ${proOk
+			          ? `<div style="font-size:13px;color:#6ee7b7">${fallback[0].deep} Kiểm tra thêm độ ổn định khí nén (0.50–0.55 MPa) và lưu thông số chuẩn vào Golden Recipe.</div>`
+			          : `<div style="font-size:13px;color:#fcd34d">🔒 Mở Gói Tháng 50.000đ/tháng để xem khuyến nghị thông số định lượng, dung sai hiệu chuẩn và quy trình phòng ngừa tái diễn. <button class="btn sm amb" style="margin-top:6px" onclick="openSubModal()">Mở khóa ngay</button></div>`
+			        }
+			      </div>
+			    </div>
+			  `;
+			}
+
+			/* ====== 9. CÔNG CỤ TÍNH TOÁN SMT ====== */
+			function calcVac() {
+			  const v = parseFloat(document.getElementById("vacVal").value);
+			  const u = document.getElementById("vacUnit").value;
+			  if (isNaN(v)) return;
+			  let kpa = v;
+			  if (u === "mbar") kpa = v * 0.1;
+			  else if (u === "inhg") kpa = v * 3.38639;
+			  else if (u === "mmhg") kpa = v * 0.133322;
+
+			  const mbar = kpa * 10;
+			  const inhg = kpa / 3.38639;
+			  const mmhg = kpa / 0.133322;
+			  const ok = Math.abs(kpa) >= 55;
+			  document.getElementById("vacOut").innerHTML = `
+			    <div style="font-size:13px">
+			      <b>${kpa.toFixed(1)} kPa</b> = <b>${mbar.toFixed(0)} mbar</b> = <b>${inhg.toFixed(2)} inHg</b> = <b>${mmhg.toFixed(0)} mmHg</b>
+			      <div style="margin-top:4px;color:${ok ? "#6ee7b7" : "#fca5a5"}">${ok ? "✓ Đạt ngưỡng hút chuẩn cho đa số đầu Nozzle SMT (≥ 55 kPa)" : "⚠ Áp suất thấp (< 55 kPa): dễ rơi linh kiện, cần kiểm tra lọc/O-ring"}</div>
+			    </div>
+			  `;
+			}
+
+			function calcReel() {
+			  const D = parseFloat(document.getElementById("rD").value);
+			  const d = parseFloat(document.getElementById("rd").value);
+			  const p = parseFloat(document.getElementById("rPitch").value);
+			  if (!D || !d || !p || D <= d) {
+			    document.getElementById("reelOut").innerHTML = `<span class="muted">Đường kính ngoài D phải lớn hơn đường kính lõi d.</span>`;
+			    return;
+			  }
+			  const t = p <= 4 ? 0.45 : 0.65; // độ dày trung bình băng giấy/nhựa (mm)
+			  const lenMm = (Math.PI * (D * D - d * d)) / (4 * t);
+			  const pcs = Math.floor(lenMm / p);
+			  document.getElementById("reelOut").innerHTML = `
+			    <div style="font-size:13px">Ước tính còn khoảng <b style="color:#38bdf8;font-size:15px">${pcs.toLocaleString("vi-VN")} linh kiện</b> (chiều dài băng ~${(lenMm / 1000).toFixed(1)} m)</div>
+			  `;
+			}
+
+			function renderProTools() {
+			  const box = document.getElementById("proToolBody");
+			  const tag = document.getElementById("proToolTag");
+			  if (!hasProAccess()) {
+			    tag.textContent = "50K/THÁNG";
+			    tag.className = "tag lock";
+			    box.innerHTML = `
+			      <p class="muted">Tính toán CPH thực tế, cân bằng chuyền (Line Balance) và thời gian chạy hết lô hàng thuộc Gói Tháng 50.000đ/tháng.</p>
+			      <button class="btn sm amb" style="margin-top:8px" onclick="openSubModal()">Mở khóa Gói 50.000đ/tháng</button>
+			    `;
+			    return;
+			  }
+			  tag.textContent = "ĐÃ MỞ KHÓA";
+			  tag.className = "tag free";
+			  box.innerHTML = `
+			    <div class="grid3">
+			      <div>
+			        <label class="lbl">Số điểm gắn / PCB</label>
+			        <input class="inp" type="number" id="ptParts" value="320" oninput="calcLine()">
+			      </div>
+			      <div>
+			        <label class="lbl">Cycle Time máy chậm nhất (s)</label>
+			        <input class="inp" type="number" id="ptCycle" value="24" oninput="calcLine()">
+			      </div>
+			      <div>
+			        <label class="lbl">Số lượng PCB cần chạy</label>
+			        <input class="inp" type="number" id="ptQty" value="1500" oninput="calcLine()">
+			      </div>
+			    </div>
+			    <div class="kv" id="lineOut" style="margin-top:8px"></div>
+			  `;
+			  calcLine();
+			}
+
+			function calcLine() {
+			  const parts = parseFloat(document.getElementById("ptParts")?.value) || 0;
+			  const cyc = parseFloat(document.getElementById("ptCycle")?.value) || 1;
+			  const qty = parseFloat(document.getElementById("ptQty")?.value) || 0;
+			  const uph = Math.floor(3600 / cyc);
+			  const cph = uph * parts;
+			  const hrs = (qty * cyc) / 3600;
+			  const el = document.getElementById("lineOut");
+			  if (el) {
+			    el.innerHTML = `<div style="font-size:13px">Sản lượng lý thuyết: <b>${uph} PCB/giờ</b> · Tốc độ thực: <b>${cph.toLocaleString("vi-VN")} CPH</b> · Thời gian hoàn thành ${qty} bo: <b>${hrs.toFixed(2)} giờ</b></div>`;
+			  }
+			}
+
+			/* ====== 10. NHẬT KÝ SỬA CHỮA ====== */
+			function addLog() {
+			  const line = document.getElementById("logLine").value.trim() || "Line 01";
+			  const code = document.getElementById("logCode").value.trim();
+			  const fix = document.getElementById("logFix").value.trim();
+			  const down = parseInt(document.getElementById("logDown").value, 10) || 0;
+			  if (!code || !fix) { toast("Vui lòng nhập mã lỗi và cách khắc phục"); return; }
+
+			  const now = new Date();
+			  const time = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+			  state.logs.unshift({
+			    id: Date.now(),
+			    time,
+			    stage: state.stage,
+			    machine: `${state.brand} ${state.model}`,
+			    line,
+			    code,
+			    fix,
+			    down
+			  });
+			  saveState();
+			  document.getElementById("logCode").value = "";
+			  document.getElementById("logFix").value = "";
+			  renderLogs();
+			  toast("Đã lưu nhật ký xử lý");
+			}
+
+			function renderLogs() {
+			  const f = document.getElementById("logFilterStage").value;
+			  const list = state.logs.filter(l => f === "ALL" || l.stage === f);
+			  document.getElementById("logCount").textContent = list.length;
+			  const box = document.getElementById("logList");
+			  if (!list.length) {
+			    box.innerHTML = `<p class="muted" style="margin-top:8px">Chưa có bản ghi nào.</p>`;
+			    return;
+			  }
+			  box.innerHTML = list.map(l => `
+			    <div class="kv">
+			      <div class="row">
+			        <div><span class="code">${l.stage}</span> <b>${l.machine}</b> · <span class="muted">${l.line}</span></div>
+			        <span class="muted">${l.time} (${l.down}p)</span>
+			      </div>
+			      <div style="font-weight:700;margin-top:4px;color:#f8fafc">${l.code}</div>
+			      <div style="font-size:13px;color:#cbd5e1;margin-top:2px">${l.fix}</div>
+			    </div>
+			  `).join("");
+			}
+
+			/* ====== 11. GÓI THÁNG 50.000Đ/THÁNG ====== */
+			function openSubModal() {
+			  const pro = hasProAccess();
+			  const until = getActiveSubUntil();
+			  const days = pro && until ? Math.max(1, Math.ceil((until - Date.now()) / 86400000)) : 0;
+			  const expStr = until ? new Date(until).toLocaleDateString("vi-VN") : "Chưa kích hoạt";
+			  const price = Number(state.subPlan.price || 50000).toLocaleString("vi-VN");
+			  const price3 = Number((state.subPlan.price || 50000) * 3).toLocaleString("vi-VN");
+
+			  document.getElementById("subBody").innerHTML = `
+			    <div class="grid2">
+			      <div class="stat"><b>${pro ? "ĐANG HOẠT ĐỘNG" : "GÓI CƠ BẢN"}</b><span>Trạng thái hiện tại</span></div>
+			      <div class="stat"><b>${pro ? (isAdmin() ? "VĨNH VIỄN" : `${days} ngày (${expStr})`) : "0 ngày"}</b><span>Thời hạn còn lại</span></div>
+			    </div>
+			    <div class="kv">
+			      <div class="kvt">Quyền lợi Gói Tháng (${price}đ / 30 ngày)</div>
+			      <ul class="list">
+			        <li>Mở khóa toàn bộ <b>2.700+ mã lỗi SMT</b> của cả 5 công đoạn & 100+ dòng máy</li>
+			        <li>Mở khóa phân tích <b>AI Chẩn đoán Chuyên sâu</b> & thông số hiệu chuẩn</li>
+			        <li>Mở khóa công cụ tính <b>Tact Time, CPH & Line Balance</b></li>
+			      </ul>
+			    </div>
+			    <div class="grid2" style="margin-top:10px">
+			      <button class="btn pri" onclick="activateSub(30)">Kích hoạt 1 Tháng (${price}đ)</button>
+			      <button class="btn grn" onclick="activateSub(90)">Gia hạn 3 Tháng (${price3}đ)</button>
+			    </div>
+			    <div class="row" style="margin-top:8px">
+			      <a class="btn sm" href="https://zalo.me/${state.subPlan.zalo.replace(/\D/g,'')}" target="_blank" rel="noopener">Liên hệ Zalo: ${state.subPlan.zalo}</a>
+			      <button class="btn sm red" onclick="expireSubTest()">Test hết hạn</button>
+			    </div>
+			  `;
+			  document.getElementById("modSub").classList.add("on");
+			}
+
+			function activateSub(days) {
+			  const base = Math.max(Date.now(), getActiveSubUntil());
+			  const next = base + days * 86400000;
+			  state.subUntil = next;
+			  if (state.currentUser) {
+			    state.currentUser.subUntil = next;
+			    const u = state.users.find(x => x.email === state.currentUser.email);
+			    if (u) u.subUntil = next;
+			  }
+			  saveState();
+			  refreshHeader();
+			  applyFilters();
+			  renderAiQuickChips();
+			  renderProTools();
+			  openSubModal();
+			  toast(`Đã kích hoạt Gói Tháng (+${days} ngày)`);
+			}
+
+			function expireSubTest() {
+			  state.subUntil = 0;
+			  if (state.currentUser) {
+			    state.currentUser.subUntil = 0;
+			    const u = state.users.find(x => x.email === state.currentUser.email);
+			    if (u) u.subUntil = 0;
+			  }
+			  saveState();
+			  refreshHeader();
+			  applyFilters();
+			  renderAiQuickChips();
+			  renderProTools();
+			  openSubModal();
+			  toast("Đã chuyển về trạng thái hết hạn");
+			}
+
+			/* ====== 12. TÀI KHOẢN NGƯỜI DÙNG & ADMIN PANEL ====== */
+			function openAuthModal(tab = "login") {
+			  const box = document.getElementById("authBody");
+			  if (state.currentUser) {
+			    document.getElementById("authTitle").textContent = isAdmin() ? "Quản trị viên (Admin Panel)" : "Hồ sơ Kỹ thuật viên";
+			    box.innerHTML = renderLoggedInView();
+			    document.getElementById("modAuth").classList.add("on");
+			    return;
+			  }
+
+			  document.getElementById("authTitle").textContent = "Đăng nhập / Đăng ký";
+			  box.innerHTML = `
+			    <div class="chips" style="margin-top:0;margin-bottom:8px">
+			      <button class="chip ${tab==='login'?'on':''}" onclick="openAuthModal('login')">Đăng nhập</button>
+			      <button class="chip ${tab==='reg'?'on':''}" onclick="openAuthModal('reg')">Đăng ký</button>
+			      <button class="chip ${tab==='forgot'?'on':''}" onclick="openAuthModal('forgot')">Quên mật khẩu</button>
+			    </div>
+			    ${tab === "login" ? `
+			      <label class="lbl">Email hoặc Tên đăng nhập</label>
+			      <input class="inp" id="auId" placeholder="vd: kythuat@nhamay.vn hoặc admin">
+			      <label class="lbl" style="margin-top:8px">Mật khẩu</label>
+			      <input class="inp" type="password" id="auPass" placeholder="Nhập mật khẩu">
+			      <button class="btn pri full" style="margin-top:10px" onclick="doLogin()">Đăng nhập</button>
+			      <p class="muted" style="margin-top:8px">Tài khoản Admin mặc định: <b>admin@smttech.ai</b> (hoặc <b>admin</b>) · Mật khẩu: <b>${state.adminPass}</b></p>
+			    ` : tab === "reg" ? `
+			      <label class="lbl">Họ tên / Mã nhân viên</label>
+			      <input class="inp" id="rgName" placeholder="Vd: Nguyễn Văn A - SMT">
+			      <label class="lbl" style="margin-top:8px">Email đăng nhập</label>
+			      <input class="inp" id="rgEmail" placeholder="vd: ktv01@gmail.com">
+			      <label class="lbl" style="margin-top:8px">Mật khẩu (tối thiểu 4 ký tự)</label>
+			      <input class="inp" type="password" id="rgPass" placeholder="Nhập mật khẩu">
+			      <button class="btn grn full" style="margin-top:10px" onclick="doRegister()">Tạo tài khoản</button>
+			    ` : `
+			      <label class="lbl">Email tài khoản đã đăng ký</label>
+			      <input class="inp" id="fgEmail" placeholder="Nhập email của bạn">
+			      <label class="lbl" style="margin-top:8px">Mật khẩu mới</label>
+			      <input class="inp" type="password" id="fgPass" placeholder="Nhập mật khẩu mới">
+			      <button class="btn amb full" style="margin-top:10px" onclick="doResetPass()">Đặt lại mật khẩu</button>
+			    `}
+			  `;
+			  document.getElementById("modAuth").classList.add("on");
+			}
+
+			function doLogin() {
+			  const id = document.getElementById("auId").value.trim().toLowerCase();
+			  const pass = document.getElementById("auPass").value;
+			  if (!id || !pass) { toast("Nhập đầy đủ tài khoản và mật khẩu"); return; }
+
+			  if ((id === DEFAULT_ADMIN.email || id === DEFAULT_ADMIN.user) && pass === state.adminPass) {
+			    state.currentUser = { name: "Quản trị viên Hệ thống", email: DEFAULT_ADMIN.email, role: "admin" };
+			    saveState();
+			    refreshHeader();
+			    applyFilters();
+			    renderAiQuickChips();
+			    renderProTools();
+			    openAuthModal();
+			    toast("Đăng nhập Admin thành công");
+			    return;
+			  }
+
+			  const u = state.users.find(x => x.email.toLowerCase() === id && x.pass === pass);
+			  if (!u) { toast("Sai email hoặc mật khẩu"); return; }
+			  state.currentUser = { name: u.name, email: u.email, role: "user", subUntil: u.subUntil || 0 };
+			  saveState();
+			  refreshHeader();
+			  applyFilters();
+			  renderAiQuickChips();
+			  renderProTools();
+			  openAuthModal();
+			  toast(`Xin chào ${u.name}`);
+			}
+
+			function doRegister() {
+			  const name = document.getElementById("rgName").value.trim();
+			  const email = document.getElementById("rgEmail").value.trim().toLowerCase();
+			  const pass = document.getElementById("rgPass").value;
+			  if (!name || !email || pass.length < 4) { toast("Vui lòng nhập đủ thông tin (mật khẩu ≥ 4 ký tự)"); return; }
+			  if (email === DEFAULT_ADMIN.email || state.users.some(x => x.email.toLowerCase() === email)) {
+			    toast("Email này đã tồn tại");
+			    return;
+			  }
+			  const u = { name, email, pass, subUntil: state.subUntil || 0 };
+			  state.users.push(u);
+			  state.currentUser = { name, email, role: "user", subUntil: u.subUntil };
+			  saveState();
+			  refreshHeader();
+			  openAuthModal();
+			  toast("Đăng ký tài khoản thành công");
+			}
+
+			function doResetPass() {
+			  const email = document.getElementById("fgEmail").value.trim().toLowerCase();
+			  const pass = document.getElementById("fgPass").value;
+			  if (!email || pass.length < 4) { toast("Nhập email và mật khẩu mới ≥ 4 ký tự"); return; }
+			  const u = state.users.find(x => x.email.toLowerCase() === email);
+			  if (!u) { toast("Không tìm thấy email trong danh sách"); return; }
+			  u.pass = pass;
+			  saveState();
+			  openAuthModal("login");
+			  toast("Đã đặt lại mật khẩu thành công");
+			}
+
+			function renderLoggedInView() {
+			  const u = state.currentUser;
+			  let html = `
+			    <div class="kv">
+			      <div><b>${u.name}</b> (${u.email})</div>
+			      <div class="muted" style="margin-top:2px">Vai trò: ${isAdmin() ? "Quản trị viên (Admin)" : "Kỹ thuật viên SMT"}</div>
+			    </div>
+			    <div class="kv">
+			      <div class="kvt">Đổi mật khẩu tài khoản</div>
+			      <div class="grid2">
+			        <input class="inp" type="password" id="cpOld" placeholder="Mật khẩu hiện tại">
+			        <input class="inp" type="password" id="cpNew" placeholder="Mật khẩu mới (≥ 4 ký tự)">
+			      </div>
+			      <button class="btn sm pri" style="margin-top:8px" onclick="changeOwnPass()">Cập nhật mật khẩu</button>
+			    </div>
+			  `;
+
+			  if (isAdmin()) {
+			    html += `
+			      <div class="kv">
+			        <div class="kvt">Cấu hình Gói Tháng & Liên hệ Zalo</div>
+			        <div class="grid2">
+			          <div>
+			            <label class="lbl">Giá gói tháng (VNĐ)</label>
+			            <input class="inp" type="number" id="admPrice" value="${state.subPlan.price}">
+			          </div>
+			          <div>
+			            <label class="lbl">Số Zalo hỗ trợ</label>
+			            <input class="inp" id="admZalo" value="${state.subPlan.zalo}">
+			          </div>
+			        </div>
+			        <div class="row" style="margin-top:8px">
+			          <button class="btn sm grn" onclick="saveAdminPlan()">Lưu cấu hình gói</button>
+			          <button class="btn sm" onclick="resetAdminPassDefault()">Reset MK Admin về admin123</button>
+			        </div>
+			      </div>
+			      <div class="kv">
+			        <div class="kvt">Quản lý Kỹ thuật viên (${state.users.length} tài khoản)</div>
+			        ${state.users.length ? state.users.map((usr, i) => `
+			          <div class="row" style="padding:6px 0;border-bottom:1px solid #1e293b">
+			            <div>
+			              <div style="font-weight:600">${usr.name}</div>
+			              <div class="muted">${usr.email} · ${usr.subUntil > Date.now() ? "Pro đến " + new Date(usr.subUntil).toLocaleDateString("vi-VN") : "Chưa có gói"}</div>
+			            </div>
+			            <div style="display:flex;gap:4px">
+			              <button class="btn sm pri" onclick="adminGrantSub(${i},30)">+30 ngày</button>
+			              <button class="btn sm red" onclick="adminGrantSub(${i},0)">Hủy gói</button>
+			            </div>
+			          </div>
+			        `).join("") : `<p class="muted">Chưa có người dùng tự đăng ký nào.</p>`}
+			      </div>
+			    `;
+			  }
+
+			  html += `<button class="btn red full" style="margin-top:10px" onclick="doLogout()">Đăng xuất</button>`;
+			  return html;
+			}
+
+			function changeOwnPass() {
+			  const oldP = document.getElementById("cpOld").value;
+			  const newP = document.getElementById("cpNew").value;
+			  if (newP.length < 4) { toast("Mật khẩu mới phải từ 4 ký tự"); return; }
+
+			  if (isAdmin()) {
+			    if (oldP !== state.adminPass) { toast("Mật khẩu Admin hiện tại không đúng"); return; }
+			    state.adminPass = newP;
+			    saveState();
+			    toast("Đã đổi mật khẩu Admin");
+			    return;
+			  }
+
+			  const u = state.users.find(x => x.email === state.currentUser.email);
+			  if (!u || u.pass !== oldP) { toast("Mật khẩu hiện tại không đúng"); return; }
+			  u.pass = newP;
+			  saveState();
+			  toast("Đã đổi mật khẩu thành công");
+			}
+
+			function saveAdminPlan() {
+			  state.subPlan.price = parseInt(document.getElementById("admPrice").value, 10) || 50000;
+			  state.subPlan.zalo = document.getElementById("admZalo").value.trim() || "0988.888.888";
+			  saveState();
+			  refreshHeader();
+			  toast("Đã cập nhật giá gói & Zalo");
+			}
+
+			function resetAdminPassDefault() {
+			  state.adminPass = DEFAULT_ADMIN.pass;
+			  saveState();
+			  toast("Đã khôi phục mật khẩu Admin: admin123");
+			}
+
+			function adminGrantSub(idx, days) {
+			  const u = state.users[idx];
+			  if (!u) return;
+			  u.subUntil = days > 0 ? Math.max(Date.now(), u.subUntil || 0) + days * 86400000 : 0;
+			  saveState();
+			  openAuthModal();
+			  toast(days > 0 ? `Đã cấp +${days} ngày cho ${u.name}` : `Đã hủy gói của ${u.name}`);
+			}
+
+			function doLogout() {
+			  state.currentUser = null;
+			  saveState();
+			  refreshHeader();
+			  applyFilters();
+			  renderAiQuickChips();
+			  renderProTools();
+			  closeModal("modAuth");
+			  toast("Đã đăng xuất");
+			}
+
+			/* ====== 13. ĐIỀU HƯỚNG & SỰ KIỆN ====== */
+			function refreshHeader() {
+			  const subBtn = document.getElementById("btnSubTop");
+			  const accBtn = document.getElementById("btnAccTop");
+			  const priceK = Math.round((state.subPlan.price || 50000) / 1000);
+
+			  if (hasProAccess()) {
+			    subBtn.textContent = isAdmin() ? "PRO ADMIN" : "PRO ĐÃ MỞ";
+			    subBtn.className = "pill vip";
+			  } else {
+			    subBtn.textContent = `Gói ${priceK}k/tháng`;
+			    subBtn.className = "pill pro";
+			  }
+
+			  if (state.currentUser) {
+			    accBtn.textContent = isAdmin() ? "Admin" : state.currentUser.name.split(" ").pop();
+			    accBtn.className = isAdmin() ? "pill adm" : "pill";
+			  } else {
+			    accBtn.textContent = "Tài khoản";
+			    accBtn.className = "pill";
+			  }
+			}
+
+			function switchTab(tabId) {
+			  document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === tabId));
+			  document.querySelectorAll(".nbtn").forEach(b => b.classList.toggle("on", b.dataset.tab === tabId));
+			  if (tabId === "secTools") { calcVac(); calcReel(); renderProTools(); }
+			  if (tabId === "secLog") renderLogs();
+			}
+
+			function closeModal(id) {
+			  document.getElementById(id).classList.remove("on");
+			}
+
+			// Event Delegation tối ưu hiệu năng
+			document.getElementById("stageBar").addEventListener("click", e => {
+			  const btn = e.target.closest("[data-stage]");
+			  if (!btn) return;
+			  state.stage = btn.dataset.stage;
+			  renderStageBar();
+			  populateBrands();
+			});
+
+			document.getElementById("selBrand").addEventListener("change", e => {
+			  state.brand = e.target.value;
+			  populateModels();
+			});
+
+			document.getElementById("selModel").addEventListener("change", e => {
+			  state.model = e.target.value;
+			  onMachineChanged();
+			});
+
+			document.getElementById("inpSearch").addEventListener("input", () => {
+			  clearTimeout(searchTimer);
+			  searchTimer = setTimeout(() => { pageLimit = 20; applyFilters(); }, 120);
+			});
+
+			document.getElementById("catChips").addEventListener("click", e => {
+			  const btn = e.target.closest("[data-cat]");
+			  if (!btn) return;
+			  activeCat = btn.dataset.cat;
+			  pageLimit = 20;
+			  renderCatChips();
+			  applyFilters();
+			});
+
+			document.getElementById("accChips").addEventListener("click", e => {
+			  const btn = e.target.closest("[data-acc]");
+			  if (!btn) return;
+			  activeAcc = btn.dataset.acc;
+			  pageLimit = 20;
+			  document.querySelectorAll("#accChips .chip").forEach(c => c.classList.toggle("on", c.dataset.acc === activeAcc));
+			  applyFilters();
+			});
+
+			document.getElementById("errList").addEventListener("click", e => {
+			  const card = e.target.closest("[data-eid]");
+			  if (card) openDetail(card.dataset.eid);
+			});
+
+			document.querySelector(".navin").addEventListener("click", e => {
+			  const btn = e.target.closest("[data-tab]");
+			  if (btn) switchTab(btn.dataset.tab);
+			});
+
+			document.querySelectorAll(".modal").forEach(m => {
+			  m.addEventListener("click", e => { if (e.target === m) m.classList.remove("on"); });
+			});
+
+			// Khởi chạy ứng dụng
+			refreshHeader();
+			renderStageBar();
+			populateBrands();
+			calcVac();
+			calcReel();
+			renderProTools();
+			renderLogs();
+		</script>
+	</body>
+</html>
