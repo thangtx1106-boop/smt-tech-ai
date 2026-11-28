@@ -381,11 +381,13 @@ button{cursor:pointer;border:none;background:none}
     </div>
     <div style="margin-top:8px">
       <label class="lbl">Nguyên nhân chính (mỗi dòng 1 ý)</label>
-      <textarea class="txt" id="aeCause" placeholder="Đèn chiếu camera bẩn&#10;Ngưỡng Threshold chưa phù hợp"></textarea>
+      <textarea class="txt" id="aeCause" placeholder="Đèn chiếu camera bẩn
+Ngưỡng Threshold chưa phù hợp"></textarea>
     </div>
     <div style="margin-top:8px">
       <label class="lbl">Các bước khắc phục (mỗi dòng 1 bước)</label>
-      <textarea class="txt" id="aeFix" placeholder="Lau sạch kính đèn Coaxial/Ring&#10;Chỉnh lại thông số Lighting và Fiducial ROI"></textarea>
+      <textarea class="txt" id="aeFix" placeholder="Lau sạch kính đèn Coaxial/Ring
+Chỉnh lại thông số Lighting và Fiducial ROI"></textarea>
     </div>
     <button class="btn pri full" style="margin-top:10px" onclick="saveCustomErr()">Lưu vào danh sách máy này</button>
   </div>
@@ -897,7 +899,7 @@ function triggerAiPhoto(useCamera) {
   inp.click();
 }
 
-function compressAiImage(file, maxSide = 1280, quality = 0.8) {
+function compressAiImage(file, maxSide = 960, quality = 0.75) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
@@ -985,12 +987,16 @@ async function runAiDiag() {
   const btn = document.getElementById("btnRunAi");
   const resBox = document.getElementById("aiResult");
   if (btn) btn.disabled = true;
-  resBox.innerHTML = `<div class="card"><p class="muted">Đang gửi ${aiImageDataUrl ? "ảnh + " : ""}dữ liệu tới AI chẩn đoán (${state.brand} ${state.model})...</p></div>`;
+  resBox.innerHTML = `<div class="card"><p class="muted">Đang gửi ${aiImageDataUrl ? "ảnh + " : ""}dữ liệu tới Gemini (${state.brand} ${state.model})...</p></div>`;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
 
   try {
     const resp = await fetch(AI_WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
       body: JSON.stringify({
         imageDataUrl: aiImageDataUrl,
         prompt: txt || (aiImageDataUrl ? "Đọc ảnh lỗi SMT và chẩn đoán nguyên nhân, hướng xử lý" : "Chẩn đoán lỗi dây chuyền SMT"),
@@ -1001,21 +1007,29 @@ async function runAiDiag() {
         freq
       })
     });
-    const data = await resp.json().catch(() => ({}));
+
+    const rawText = await resp.text();
+    let data = {};
+    try {
+      data = rawText ? JSON.parse(rawText) : {};
+    } catch (_) {
+      throw new Error(rawText.includes("524") ? "Cloudflare quá thời gian chờ (524)" : (rawText.slice(0, 140) || `HTTP ${resp.status}`));
+    }
+
     if (!resp.ok || !data.reply) {
       throw new Error(data.error || `HTTP ${resp.status}`);
     }
 
     const safeReply = String(data.reply)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
       .replace(/\n/g, "<br>");
 
     resBox.innerHTML = `
       <div class="card">
         <div class="row">
-          <strong style="color:#38bdf8">Kết quả AI · ${state.brand} ${state.model}</strong>
+          <strong style="color:#38bdf8">Kết quả Gemini · ${state.brand} ${state.model}</strong>
           <span class="tag free">Gemini Live</span>
         </div>
         <div class="kv">
@@ -1025,8 +1039,12 @@ async function runAiDiag() {
       </div>
     `;
   } catch (err) {
-    renderLocalAiFallback(txt || comp, comp, freq, err.message || "Không gọi được Worker");
+    const msg = err?.name === "AbortError"
+      ? "Quá thời gian chờ 25 giây"
+      : (err?.message || "Không gọi được Worker");
+    renderLocalAiFallback(txt || comp, comp, freq, msg);
   } finally {
+    clearTimeout(timer);
     if (btn) btn.disabled = false;
   }
 }
@@ -1563,7 +1581,7 @@ document.getElementById("aiImage").addEventListener("change", async e => {
   const meta = document.getElementById("aiImgMeta");
   if (meta) meta.textContent = "Đang xử lý ảnh...";
   try {
-    const res = await compressAiImage(file);
+    const res = await compressAiImage(file, 960, 0.75);
     aiImageDataUrl = res.dataUrl;
     const img = document.getElementById("aiImgPreview");
     const wrap = document.getElementById("aiImgPreviewWrap");
