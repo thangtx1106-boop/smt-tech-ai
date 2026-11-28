@@ -381,13 +381,11 @@ button{cursor:pointer;border:none;background:none}
     </div>
     <div style="margin-top:8px">
       <label class="lbl">Nguyên nhân chính (mỗi dòng 1 ý)</label>
-      <textarea class="txt" id="aeCause" placeholder="Đèn chiếu camera bẩn
-Ngưỡng Threshold chưa phù hợp"></textarea>
+      <textarea class="txt" id="aeCause" placeholder="Đèn chiếu camera bẩn&#10;Ngưỡng Threshold chưa phù hợp"></textarea>
     </div>
     <div style="margin-top:8px">
       <label class="lbl">Các bước khắc phục (mỗi dòng 1 bước)</label>
-      <textarea class="txt" id="aeFix" placeholder="Lau sạch kính đèn Coaxial/Ring
-Chỉnh lại thông số Lighting và Fiducial ROI"></textarea>
+      <textarea class="txt" id="aeFix" placeholder="Lau sạch kính đèn Coaxial/Ring&#10;Chỉnh lại thông số Lighting và Fiducial ROI"></textarea>
     </div>
     <button class="btn pri full" style="margin-top:10px" onclick="saveCustomErr()">Lưu vào danh sách máy này</button>
   </div>
@@ -532,9 +530,9 @@ function loadState() {
       subPlan: {
         price: (raw.subPlan && raw.subPlan.price) || 50000,
         zalo: (raw.subPlan && raw.subPlan.zalo) || "0988.888.888",
-        bankName: (raw.subPlan && raw.subPlan.bankName) || "MB Bank",
-        bankAcc: (raw.subPlan && raw.subPlan.bankAcc) || "0000000000",
-        bankOwner: (raw.subPlan && raw.subPlan.bankOwner) || "NGUYEN VIET THANG"
+        bankName: "Vietcombank",
+        bankAcc: "1022297739",
+        bankOwner: "NGUYEN VIET THANG"
       }
     };
   } catch (e) {
@@ -545,8 +543,8 @@ function loadState() {
       subPlan: {
         price: 50000,
         zalo: "0988.888.888",
-        bankName: "MB Bank",
-        bankAcc: "0000000000",
+        bankName: "Vietcombank",
+        bankAcc: "1022297739",
         bankOwner: "NGUYEN VIET THANG"
       }
     };
@@ -1021,9 +1019,9 @@ async function runAiDiag() {
     }
 
     const safeReply = String(data.reply)
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
       .replace(/\n/g, "<br>");
 
     resBox.innerHTML = `
@@ -1451,8 +1449,8 @@ function changeOwnPass() {
 function saveAdminPlan() {
   state.subPlan.price = parseInt(document.getElementById("admPrice").value, 10) || 50000;
   state.subPlan.zalo = document.getElementById("admZalo").value.trim() || "0988.888.888";
-  state.subPlan.bankName = document.getElementById("admBankName").value.trim() || "MB Bank";
-  state.subPlan.bankAcc = document.getElementById("admBankAcc").value.trim() || "0000000000";
+  state.subPlan.bankName = document.getElementById("admBankName").value.trim() || "Vietcombank";
+  state.subPlan.bankAcc = document.getElementById("admBankAcc").value.trim() || "1022297739";
   state.subPlan.bankOwner = document.getElementById("admBankOwner").value.trim() || "NGUYEN VIET THANG";
   saveState();
   refreshHeader();
