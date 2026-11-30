@@ -1,266 +1,254 @@
-/**
- * vietcombank.js
- *
- * Modal component for the "Gói Tháng SMT TECH AI Pro" payment via Vietcombank.
- * Includes:
- *   - Account number: 1022297739
- *   - Account holder: NGUYEN VIET THANG
- *   - Amount: 50.000 VNĐ (30 days)
- *   - Transfer content: "SMT + Email đăng ký của bạn"
- *   - Copy‑to‑clipboard button for the transfer content
- *   - QR code (VietQR) generation
- *   - Confirmation button that validates the transfer status (mocked)
- *
- * This file is written in plain JavaScript (ES6) and can be imported into any
- * front‑end framework (React, Vue, plain HTML) with minimal adjustments.
- */
-
 (() => {
-  // -------------------------------------------------------------------------
-  // Configuration – update only if any payment detail changes
-  // -------------------------------------------------------------------------
-  const CONFIG = {
-    bankName: "Vietcombank",
+  const VCB_CONFIG = {
+    bankBin: "VCB",
     accountNumber: "1022297739",
     accountHolder: "NGUYEN VIET THANG",
-    amountVND: 50000,
-    amountFormatted: "50.000 VNĐ",
-    duration: "30 ngày",
-    transferContentTemplate: "SMT {email}",
-    qrDataTemplate:
-      "bank://VietQR?account={account}&amount={amount}&content={content}",
-    // Mock API endpoint for confirming the transfer (replace with real one)
-    confirmEndpoint: "https://api.example.com/vietcombank/confirm",
+    amount: 50000,
+    amountText: "50.000 VNĐ / 30 ngày",
+    defaultContent: "SMT + Email đăng ký của bạn",
   };
 
-  // -------------------------------------------------------------------------
-  // Helper utilities
-  // -------------------------------------------------------------------------
-  /**
-   * Formats a number as VND currency with dot as thousands separator.
-   * @param {number} value
-   * @returns {string}
-   */
-  const formatVND = (value) =>
-    value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-
-  /**
-   * Generates the transfer content string using the user's email.
-   * @param {string} email
-   * @returns {string}
-   */
-  const generateTransferContent = (email) =>
-    CONFIG.transferContentTemplate.replace("{email}", email.trim());
-
-  /**
-   * Generates the VietQR data string.
-   * @param {string} email
-   * @returns {string}
-   */
-  const generateQRData = (email) => {
-    const content = encodeURIComponent(generateTransferContent(email));
-    const amount = encodeURIComponent(CONFIG.amountVND);
-    const account = encodeURIComponent(CONFIG.accountNumber);
-    return CONFIG.qrDataTemplate
-      .replace("{account}", account)
-      .replace("{amount}", amount)
-      .replace("{content}", content);
-  };
-
-  /**
-   * Copies a given text to the clipboard.
-   * @param {string} text
-   */
-  const copyToClipboard = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      alert("Nội dung chuyển khoản đã được sao chép!");
-    } catch (err) {
-      console.error("Copy failed", err);
-      alert("Không thể sao chép nội dung. Vui lòng sao chép thủ công.");
-    }
-  };
-
-  /**
-   * Calls the mock confirmation endpoint.
-   * Replace with real API logic as needed.
-   * @param {string} email
-   * @returns {Promise<boolean>}
-   */
-  const confirmTransfer = async (email) => {
-    try {
-      const response = await fetch(CONFIG.confirmEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, amount: CONFIG.amountVND }),
-      });
-      const data = await response.json();
-      return data.success === true;
-    } catch (e) {
-      console.error("Confirmation error:", e);
-      return false;
-    }
-  };
-
-  // -------------------------------------------------------------------------
-  // Modal creation
-  // -------------------------------------------------------------------------
-  /**
-   * Creates and shows the payment modal.
-   * @param {string} userEmail - Email of the user who is buying the plan.
-   */
-  const showVietcombankModal = (userEmail) => {
-    // Guard: ensure email is provided
-    if (!userEmail) {
-      alert("Vui lòng nhập email để tạo nội dung chuyển khoản.");
-      return;
+  function detectUserEmail() {
+    const emailInput = document.querySelector(
+      'input[type="email"], input[name*="email" i], input[id*="email" i], input[placeholder*="email" i]'
+    );
+    if (emailInput && emailInput.value && emailInput.value.includes("@")) {
+      return emailInput.value.trim();
     }
 
-    // Remove any existing modal
-    const existing = document.getElementById("vietcombank-modal");
-    if (existing) existing.remove();
-
-    // Build modal container
-    const modal = document.createElement("div");
-    modal.id = "vietcombank-modal";
-    modal.style.position = "fixed";
-    modal.style.top = "0";
-    modal.style.left = "0";
-    modal.style.width = "100%";
-    modal.style.height = "100%";
-    modal.style.backgroundColor = "rgba(0,0,0,0.6)";
-    modal.style.display = "flex";
-    modal.style.alignItems = "center";
-    modal.style.justifyContent = "center";
-    modal.style.zIndex = "10000";
-
-    // Modal content box
-    const box = document.createElement("div");
-    box.style.background = "#fff";
-    box.style.borderRadius = "8px";
-    box.style.maxWidth = "500px";
-    box.style.width = "90%";
-    box.style.padding = "20px";
-    box.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
-    box.style.fontFamily = "'Helvetica Neue', Helvetica, Arial, sans-serif";
-
-    // Title
-    const title = document.createElement("h2");
-    title.innerText = "Thanh toán gói tháng SMT TECH AI Pro";
-    title.style.marginTop = "0";
-    title.style.color = "#2c3e50";
-    box.appendChild(title);
-
-    // Bank details table
-    const table = document.createElement("table");
-    table.style.width = "100%";
-    table.style.borderCollapse = "collapse";
-    const rows = [
-      ["Ngân hàng", CONFIG.bankName],
-      ["Số tài khoản", CONFIG.accountNumber],
-      ["Chủ tài khoản", CONFIG.accountHolder],
-      ["Số tiền", `${CONFIG.amountFormatted} (${CONFIG.duration})`],
-      [
-        "Nội dung CK",
-        generateTransferContent(userEmail),
-      ],
-    ];
-    rows.forEach(([label, value]) => {
-      const tr = document.createElement("tr");
-      const th = document.createElement("th");
-      th.innerText = label;
-      th.style.textAlign = "left";
-      th.style.padding = "6px 0";
-      th.style.width = "40%";
-      const td = document.createElement("td");
-      td.innerText = value;
-      td.style.padding = "6px 0";
-      tr.appendChild(th);
-      tr.appendChild(td);
-      table.appendChild(tr);
-    });
-    box.appendChild(table);
-
-    // Copy button for transfer content
-    const copyBtn = document.createElement("button");
-    copyBtn.innerText = "Sao chép nội dung CK";
-    copyBtn.style.marginTop = "12px";
-    copyBtn.style.padding = "8px 12px";
-    copyBtn.style.background = "#27ae60";
-    copyBtn.style.color = "#fff";
-    copyBtn.style.border = "none";
-    copyBtn.style.borderRadius = "4px";
-    copyBtn.style.cursor = "pointer";
-    copyBtn.onclick = () =>
-      copyToClipboard(generateTransferContent(userEmail));
-    box.appendChild(copyBtn);
-
-    // QR Code (using Google Chart API for simplicity)
-    const qrImg = document.createElement("img");
-    const qrData = generateQRData(userEmail);
-    const qrUrl = `https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=${encodeURIComponent(
-      qrData
-    )}`;
-    qrImg.src = qrUrl;
-    qrImg.alt = "VietQR";
-    qrImg.style.display = "block";
-    qrImg.style.margin = "20px auto";
-    box.appendChild(qrImg);
-
-    // Confirmation button
-    const confirmBtn = document.createElement("button");
-    confirmBtn.innerText = "Xác nhận đã chuyển khoản";
-    confirmBtn.style.marginTop = "10px";
-    confirmBtn.style.padding = "10px 16px";
-    confirmBtn.style.background = "#2980b9";
-    confirmBtn.style.color = "#fff";
-    confirmBtn.style.border = "none";
-    confirmBtn.style.borderRadius = "4px";
-    confirmBtn.style.cursor = "pointer";
-    confirmBtn.onclick = async () => {
-      confirmBtn.disabled = true;
-      confirmBtn.innerText = "Đang kiểm tra...";
-      const ok = await confirmTransfer(userEmail);
-      if (ok) {
-        alert("Xác nhận thành công! Bạn đã được nâng cấp lên gói Pro.");
-        modal.remove();
-        // TODO: trigger UI refresh / upgrade logic here
-      } else {
-        alert(
-          "Chưa nhận được xác nhận. Vui lòng kiểm tra lại giao dịch và thử lại."
-        );
-        confirmBtn.disabled = false;
-        confirmBtn.innerText = "Xác nhận đã chuyển khoản";
-      }
-    };
-    box.appendChild(confirmBtn);
-
-    // Close (X) button
-    const closeBtn = document.createElement("span");
-    closeBtn.innerHTML = "&times;";
-    closeBtn.style.position = "absolute";
-    closeBtn.style.top = "12px";
-    closeBtn.style.right = "20px";
-    closeBtn.style.fontSize = "24px";
-    closeBtn.style.cursor = "pointer";
-    closeBtn.onclick = () => modal.remove();
-    box.appendChild(closeBtn);
-
-    modal.appendChild(box);
-    document.body.appendChild(modal);
-  };
-
-  // -------------------------------------------------------------------------
-  // Export (for module bundlers) or attach to window (for plain script)
-  // -------------------------------------------------------------------------
-  if (typeof module !== "undefined" && module.exports) {
-    // CommonJS
-    module.exports = { showVietcombankModal };
-  } else if (typeof define === "function" && define.amd) {
-    // AMD
-    define([], () => ({ showVietcombankModal }));
-  } else {
-    // Browser global
-    window.showVietcombankModal = showVietcombankModal;
+    const bodyText = document.body ? document.body.innerText : "";
+    const match = bodyText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+    return match ? match[0].trim() : "";
   }
+
+  function getTransferContent() {
+    const email = detectUserEmail();
+    return email ? `SMT ${email}` : VCB_CONFIG.defaultContent;
+  }
+
+  function buildVietQRUrl(content) {
+    const params = new URLSearchParams({
+      amount: String(VCB_CONFIG.amount),
+      addInfo: content,
+      accountName: VCB_CONFIG.accountHolder,
+    });
+    return `https://img.vietqr.io/image/${VCB_CONFIG.bankBin}-${VCB_CONFIG.accountNumber}-compact2.png?${params.toString()}`;
+  }
+
+  function showToast(message, anchorEl) {
+    let toast = document.getElementById("vcb-copy-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "vcb-copy-toast";
+      toast.style.cssText = [
+        "position:fixed",
+        "bottom:20px",
+        "left:50%",
+        "transform:translateX(-50%)",
+        "background:#0f766e",
+        "color:#ffffff",
+        "padding:8px 14px",
+        "border-radius:8px",
+        "font-size:13px",
+        "font-weight:600",
+        "z-index:2147483647",
+        "box-shadow:0 6px 20px rgba(0,0,0,0.35)",
+        "transition:opacity 0.2s ease",
+        "pointer-events:none",
+      ].join(";");
+      document.body.appendChild(toast);
+    }
+
+    if (anchorEl && anchorEl.getBoundingClientRect) {
+      const rect = anchorEl.getBoundingClientRect();
+      if (rect.top > 60) {
+        toast.style.bottom = "auto";
+        toast.style.top = `${Math.max(12, rect.top - 40)}px`;
+      }
+    }
+
+    toast.textContent = message;
+    toast.style.opacity = "1";
+
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.opacity = "0";
+    }, 1800);
+  }
+
+  async function copyText(text, triggerEl) {
+    if (!text) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(`Đã sao chép: ${text}`, triggerEl);
+    } catch (_) {
+      showToast("Không thể sao chép tự động, hãy giữ tay để copy", triggerEl);
+    }
+  }
+
+  function findTransferSection() {
+    const candidates = Array.from(
+      document.querySelectorAll("div, section, article, aside")
+    );
+    for (const el of candidates) {
+      const txt = el.innerText || "";
+      if (
+        txt.includes(VCB_CONFIG.accountNumber) &&
+        txt.includes("NGUYEN VIET THANG") &&
+        txt.length < 1800
+      ) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function enhanceTransferUI() {
+    const contentText = getTransferContent();
+    const section = findTransferSection();
+    if (!section) return;
+
+    // Cập nhật hiển thị nội dung CK nếu có phần tử chứa nội dung mẫu
+    const allEls = Array.from(section.querySelectorAll("*"));
+    for (const el of allEls) {
+      if (
+        el.children.length === 0 &&
+        typeof el.textContent === "string" &&
+        el.textContent.trim().startsWith("SMT + Email")
+      ) {
+        el.textContent = contentText;
+      }
+    }
+
+    // Gắn sự kiện cho các nút Copy trong khu vực chuyển khoản
+    const buttons = Array.from(section.querySelectorAll("button, [role='button']"));
+    buttons.forEach((btn, idx) => {
+      if (btn.dataset.vcbBound === "1") return;
+      const label = (btn.textContent || "").trim().toLowerCase();
+      if (label === "copy" || label.includes("sao chép")) {
+        btn.dataset.vcbBound = "1";
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const currentContent = getTransferContent();
+          const isSecondOrContentBtn =
+            idx > 0 ||
+            (btn.parentElement &&
+              (btn.parentElement.innerText || "").toLowerCase().includes("nội dung"));
+          const valueToCopy = isSecondOrContentBtn
+            ? currentContent
+            : VCB_CONFIG.accountNumber;
+          copyText(valueToCopy, btn);
+        });
+      }
+    });
+
+    // Chèn khối VietQR + nút xác nhận nếu chưa có
+    let qrBox = document.getElementById("vcb-qr-widget");
+    const qrUrl = buildVietQRUrl(contentText);
+
+    if (!qrBox) {
+      qrBox = document.createElement("div");
+      qrBox.id = "vcb-qr-widget";
+      qrBox.style.cssText = [
+        "margin-top:12px",
+        "padding:12px",
+        "border-radius:10px",
+        "border:1px solid rgba(56,189,248,0.28)",
+        "background:rgba(15,23,42,0.65)",
+        "text-align:center",
+      ].join(";");
+
+      const qrTitle = document.createElement("div");
+      qrTitle.textContent = "Quét mã VietQR để chuyển khoản nhanh";
+      qrTitle.style.cssText =
+        "font-size:12px;font-weight:600;color:#93c5fd;margin-bottom:8px;";
+
+      const qrImg = document.createElement("img");
+      qrImg.id = "vcb-qr-image";
+      qrImg.alt = "Mã QR Vietcombank";
+      qrImg.src = qrUrl;
+      qrImg.style.cssText = [
+        "width:184px",
+        "height:184px",
+        "max-width:100%",
+        "border-radius:8px",
+        "background:#ffffff",
+        "padding:6px",
+        "margin:0 auto 10px auto",
+        "display:block",
+      ].join(";");
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
+      confirmBtn.textContent = "Tôi đã chuyển khoản 50.000đ";
+      confirmBtn.style.cssText = [
+        "width:100%",
+        "padding:9px 12px",
+        "border:none",
+        "border-radius:8px",
+        "background:#0284c7",
+        "color:#ffffff",
+        "font-size:13px",
+        "font-weight:600",
+        "cursor:pointer",
+      ].join(";");
+
+      const statusNote = document.createElement("div");
+      statusNote.id = "vcb-confirm-status";
+      statusNote.style.cssText =
+        "margin-top:8px;font-size:12px;color:#cbd5e1;line-height:1.4;";
+
+      confirmBtn.addEventListener("click", () => {
+        const latestContent = getTransferContent();
+        statusNote.innerHTML =
+          `Đã ghi nhận yêu cầu kiểm tra với nội dung: <b>${latestContent}</b>. ` +
+          `Vui lòng giữ biên lai và kiểm tra trạng thái gói Pro sau khi chuyển khoản hoàn tất.`;
+        showToast("Đã ghi nhận xác nhận chuyển khoản", confirmBtn);
+      });
+
+      qrBox.appendChild(qrTitle);
+      qrBox.appendChild(qrImg);
+      qrBox.appendChild(confirmBtn);
+      qrBox.appendChild(statusNote);
+      section.appendChild(qrBox);
+    } else {
+      const qrImg = document.getElementById("vcb-qr-image");
+      if (qrImg && qrImg.src !== qrUrl) {
+        qrImg.src = qrUrl;
+      }
+    }
+  }
+
+  function init() {
+    enhanceTransferUI();
+    const observer = new MutationObserver(() => {
+      enhanceTransferUI();
+    });
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.SMTVCBPayment = {
+    refresh: enhanceTransferUI,
+    getTransferContent,
+    buildVietQRUrl,
+  };
 })();
