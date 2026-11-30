@@ -16,8 +16,8 @@
       return emailInput.value.trim();
     }
 
-    const bodyText = document.body ? document.body.innerText : "";
-    const match = bodyText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+    const text = document.body ? document.body.textContent || "" : "";
+    const match = text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
     return match ? match[0].trim() : "";
   }
 
@@ -97,29 +97,33 @@
     }
   }
 
-  function findTransferSection() {
-    const candidates = Array.from(
-      document.querySelectorAll("div, section, article, aside")
-    );
-    for (const el of candidates) {
-      const txt = el.innerText || "";
-      if (
-        txt.includes(VCB_CONFIG.accountNumber) &&
-        txt.includes("NGUYEN VIET THANG") &&
-        txt.length < 1800
-      ) {
-        return el;
+  function findTransferBox() {
+    const nodes = Array.from(document.querySelectorAll("div, section"));
+    let bestMatch = null;
+
+    for (const el of nodes) {
+      const txt = el.textContent || "";
+      const hasAcc = txt.includes(VCB_CONFIG.accountNumber);
+      const hasName = txt.includes(VCB_CONFIG.accountHolder);
+      const hasHeading =
+        txt.toUpperCase().includes("THÔNG TIN CHUYỂN KHOẢN") ||
+        txt.toUpperCase().includes("VIETCOMBANK");
+
+      if (hasAcc && (hasName || hasHeading)) {
+        if (!bestMatch || txt.length < bestMatch.textContent.length) {
+          bestMatch = el;
+        }
       }
     }
-    return null;
+
+    return bestMatch;
   }
 
   function enhanceTransferUI() {
     const contentText = getTransferContent();
-    const section = findTransferSection();
+    const section = findTransferBox();
     if (!section) return;
 
-    // Cập nhật hiển thị nội dung CK nếu có phần tử chứa nội dung mẫu
     const allEls = Array.from(section.querySelectorAll("*"));
     for (const el of allEls) {
       if (
@@ -131,29 +135,37 @@
       }
     }
 
-    // Gắn sự kiện cho các nút Copy trong khu vực chuyển khoản
-    const buttons = Array.from(section.querySelectorAll("button, [role='button']"));
-    buttons.forEach((btn, idx) => {
-      if (btn.dataset.vcbBound === "1") return;
+    const buttons = Array.from(
+      section.querySelectorAll("button, [role='button']")
+    );
+    const copyButtons = buttons.filter((btn) => {
       const label = (btn.textContent || "").trim().toLowerCase();
-      if (label === "copy" || label.includes("sao chép")) {
-        btn.dataset.vcbBound = "1";
-        btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          const currentContent = getTransferContent();
-          const isSecondOrContentBtn =
-            idx > 0 ||
-            (btn.parentElement &&
-              (btn.parentElement.innerText || "").toLowerCase().includes("nội dung"));
-          const valueToCopy = isSecondOrContentBtn
-            ? currentContent
-            : VCB_CONFIG.accountNumber;
-          copyText(valueToCopy, btn);
-        });
-      }
+      return label === "copy" || label.includes("sao chép");
     });
 
-    // Chèn khối VietQR + nút xác nhận nếu chưa có
+    copyButtons.forEach((btn, idx) => {
+      if (btn.dataset.vcbBound === "1") return;
+      btn.dataset.vcbBound = "1";
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        const currentContent = getTransferContent();
+        const rowText = (
+          (btn.closest("tr, div") && btn.closest("tr, div").textContent) ||
+          ""
+        ).toLowerCase();
+
+        const isContentBtn =
+          rowText.includes("nội dung") ||
+          rowText.includes("smt") ||
+          idx === copyButtons.length - 1;
+
+        const valueToCopy = isContentBtn
+          ? currentContent
+          : VCB_CONFIG.accountNumber;
+        copyText(valueToCopy, btn);
+      });
+    });
+
     let qrBox = document.getElementById("vcb-qr-widget");
     const qrUrl = buildVietQRUrl(contentText);
 
@@ -230,12 +242,20 @@
     }
   }
 
-  function init() {
-    enhanceTransferUI();
-    const observer = new MutationObserver(() => {
+  let scheduled = false;
+  function scheduleEnhance() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
       enhanceTransferUI();
     });
+  }
+
+  function init() {
+    enhanceTransferUI();
     if (document.body) {
+      const observer = new MutationObserver(scheduleEnhance);
       observer.observe(document.body, { childList: true, subtree: true });
     }
   }
