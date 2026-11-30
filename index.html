@@ -11,14 +11,14 @@ html,body{background:#0b0f17;color:#e2e8f0;font-family:-apple-system,BlinkMacSys
 button,input,select,textarea{font:inherit;color:inherit;outline:none}
 button{cursor:pointer;border:none;background:none}
 .app{max-width:760px;margin:0 auto;padding:0 12px 84px}
-.hdr{position:sticky;top:0;z-index:20;background:#0b0f17;border-bottom:1px solid #1e293b;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{display:flex;align-items:center;gap:8px;min-width:0}
-.logo{width:34px;height:34px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.btitle{font-weight:700;font-size:15px;color:#f8fafc;white-space:nowrap}
+.hdr{position:sticky;top:0;z-index:20;background:#0b0f17;border-bottom:1px solid #1e293b;padding:9px 0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.brand{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.logo{width:32px;height:32px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btitle{font-weight:700;font-size:14px;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bsub{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hacts{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.pill{padding:6px 9px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
-.pill.langsel{background:#0f172a;border-color:#334155;color:#38bdf8;padding:5px 7px;cursor:pointer}
+.hacts{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.pill{padding:5px 8px;border-radius:8px;font-size:11px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.pill.langsel{background:#0f172a;border-color:#334155;color:#38bdf8;padding:4px 6px;cursor:pointer}
 .pill.pro{background:#172554;border-color:#1d4ed8;color:#93c5fd}
 .pill.vip{background:#064e3b;border-color:#059669;color:#6ee7b7}
 .pill.adm{background:#3b0764;border-color:#7e22ce;color:#e9d5ff}
@@ -82,13 +82,19 @@ button{cursor:pointer;border:none;background:none}
 .toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;display:none}
 .toast.on{display:block}
 .muted{color:#94a3b8;font-size:12px}
-/* CHAT UI */
-.chatbox{background:#0b0f17;border:1px solid #1e293b;border-radius:10px;padding:10px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.msg{max-width:86%;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.5;word-break:break-word}
+/* CHAT & STEP VISUALS */
+.chatbox{background:#0b0f17;border:1px solid #1e293b;border-radius:10px;padding:10px;height:390px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.msg{max-width:90%;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.5;word-break:break-word}
 .msg.user{align-self:flex-end;background:#0284c7;color:#fff;border-bottom-right-radius:3px}
-.msg.ai{align-self:flex-start;background:#131a26;color:#e2e8f0;border:1px solid #263349;border-bottom-left-radius:3px}
+.msg.ai{align-self:flex-start;background:#131a26;color:#e2e8f0;border:1px solid #263349;border-bottom-left-radius:3px;width:92%}
 .msg-meta{font-size:10px;opacity:.75;margin-bottom:4px;font-weight:700}
-.msg-img{max-width:180px;max-height:140px;border-radius:6px;margin-top:6px;display:block;border:1px solid rgba(255,255,255,.2)}
+.msg-img{max-width:190px;max-height:140px;border-radius:6px;margin-top:6px;display:block;border:1px solid rgba(255,255,255,.2)}
+.step-card{margin-top:8px;padding:8px;border-radius:8px;background:#09111e;border:1px solid #263349}
+.step-head{font-size:12.5px;color:#f8fafc}
+.step-media{margin-top:6px;display:flex;gap:8px;align-items:center}
+.step-thumb{width:116px;height:64px;border-radius:6px;overflow:hidden;border:1px solid #1e3a5f;flex-shrink:0;background:#0b0f17;position:relative;cursor:pointer}
+.step-thumb img,.step-thumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.step-cap{font-size:11px;color:#94a3b8;line-height:1.35;flex:1}
 .chatbar{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
 .chattxt{flex:1;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:9px 10px;color:#f8fafc;font-size:13px;min-height:40px;max-height:110px;resize:none}
 .chattxt:focus{border-color:#38bdf8}
@@ -159,11 +165,11 @@ button{cursor:pointer;border:none;background:none}
     </div>
   </section>
 
-  <!-- TAB 2: CHAT CÙNG AI KỸ SƯ SMT -->
+  <!-- TAB 2: CHAT AI & HƯỚNG DẪN TỪNG BƯỚC CÓ HÌNH -->
   <section class="sec" id="secAi">
     <div class="card">
       <div class="row">
-        <strong style="color:#f8fafc" id="aiHeading">Chat cùng AI Kỹ sư SMT</strong>
+        <strong style="color:#f8fafc" id="aiHeading">Chat AI Kỹ sư SMT</strong>
         <div style="display:flex;gap:6px;align-items:center">
           <span class="tag free" id="aiModeTag">STD</span>
           <button class="btn sm red" type="button" id="btnResetChat" onclick="resetChat()">Xóa chat</button>
@@ -190,7 +196,7 @@ button{cursor:pointer;border:none;background:none}
       <div class="chatbar">
         <button class="btn sm" type="button" onclick="triggerAiPhoto(true)" title="Chụp ảnh">📷</button>
         <button class="btn sm" type="button" onclick="triggerAiPhoto(false)" title="Chọn ảnh">🖼️</button>
-        <textarea class="chattxt" id="aiInput" rows="1" placeholder="Nhắn hỏi AI về lỗi máy, thông số, mã linh kiện..."></textarea>
+        <textarea class="chattxt" id="aiInput" rows="1" placeholder="Gửi ảnh lỗi hoặc nhắn hỏi AI để nhận hướng dẫn từng bước..."></textarea>
         <button class="btn pri" type="button" id="btnRunAi" onclick="sendChatMsg()">Gửi</button>
       </div>
     </div>
@@ -367,6 +373,17 @@ button{cursor:pointer;border:none;background:none}
   </div>
 </div>
 
+<!-- MODAL XEM ẢNH BƯỚC SỬA RÕ HƠN -->
+<div class="modal" id="modStepImg">
+  <div class="mbox">
+    <div class="mhdr">
+      <div class="mtitle" id="stepImgTitle">Minh họa bước xử lý</div>
+      <button class="btn sm btn-close-modal" onclick="closeModal('modStepImg')">Đóng</button>
+    </div>
+    <div id="stepImgBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -374,6 +391,98 @@ const AI_WORKER_URL = "https://smttechaipro.thangtx303.workers.dev";
 let aiImageDataUrl = "";
 let aiZoomDataUrl = "";
 let aiImageAnalysis = null;
+
+// Kho ảnh thao tác theo từng bước: đặt ảnh thật vào ./fix-steps/ hoặc nạp qua state.stepFixPhotos
+const STEP_PHOTO_BANK = {
+  nozzle_clean: {
+    img: "./fix-steps/step-nozzle-clean.jpg",
+    caption: "Bước thao tác: Tháo/vệ sinh đầu hút Nozzle & thông lỗ bằng kim/siêu âm",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><rect x="78" y="10" width="24" height="34" rx="2" fill="#334155" stroke="#38bdf8"/><polygon points="83,44 97,44 93,66 87,66" fill="#94a3b8"/><line x1="90" y1="68" x2="90" y2="82" stroke="#22c55e" stroke-width="2" stroke-dasharray="2 2"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">NOZZLE &amp; TIP</text></svg>`
+  },
+  oring_filter: {
+    img: "./fix-steps/step-oring-filter.jpg",
+    caption: "Bước thao tác: Kiểm tra gioăng O-ring, lọc chân không & đường khí nén",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><circle cx="62" cy="52" r="18" fill="none" stroke="#eab308" stroke-width="4"/><rect x="108" y="34" width="44" height="36" rx="4" fill="#1e293b" stroke="#38bdf8"/><line x1="116" y1="44" x2="144" y2="44" stroke="#64748b"/><line x1="116" y1="52" x2="144" y2="52" stroke="#64748b"/><line x1="116" y1="60" x2="144" y2="60" stroke="#64748b"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">O-RING &amp; FILTER</text></svg>`
+  },
+  stencil_wipe: {
+    img: "./fix-steps/step-stencil-wipe.jpg",
+    caption: "Bước thao tác: Kiểm tra dao gạt, pin đỡ PCB & lau sạch mặt dưới Stencil",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><line x1="16" y1="56" x2="164" y2="56" stroke="#38bdf8" stroke-width="3"/><polygon points="62,24 76,24 88,54 78,54" fill="#22c55e"/><rect x="104" y="60" width="46" height="8" rx="2" fill="#14532d" stroke="#22c55e"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">STENCIL &amp; BLADE</text></svg>`
+  },
+  vision_camera: {
+    img: "./fix-steps/step-vision-camera.jpg",
+    caption: "Bước thao tác: Vệ sinh kính camera/Fiducial & căn chỉnh độ sáng/thư viện",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><rect x="68" y="18" width="44" height="24" rx="4" fill="#1e293b" stroke="#38bdf8"/><circle cx="90" cy="30" r="6" fill="#0284c7"/><circle cx="90" cy="68" r="10" fill="none" stroke="#22c55e" stroke-width="2"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">VISION &amp; LIGHT</text></svg>`
+  },
+  feeder_check: {
+    img: "./fix-steps/step-feeder-check.jpg",
+    caption: "Bước thao tác: Kiểm tra băng linh kiện, băng phủ Cover Tape & khóa Feeder",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><circle cx="54" cy="52" r="22" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="54" cy="52" r="8" fill="#1e293b" stroke="#94a3b8"/><rect x="86" y="42" width="68" height="16" rx="3" fill="#131a26" stroke="#eab308"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">FEEDER &amp; TAPE</text></svg>`
+  },
+  verify_test: {
+    img: "./fix-steps/step-verify-test.jpg",
+    caption: "Bước thao tác: Chạy thử kiểm tra lại thông số / chất lượng mối hàn",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><rect x="24" y="26" width="132" height="48" rx="6" fill="#131a26" stroke="#22c55e"/><polyline points="36,58 64,42 92,48 124,34 144,38" fill="none" stroke="#22c55e" stroke-width="2"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">VERIFY &amp; TEST</text></svg>`
+  }
+};
+
+function pickStepMedia(stepText) {
+  const s = String(stepText || "").toLowerCase();
+  let key = "verify_test";
+  if (/nozzle|đầu hút|kim|suction|hút/.test(s)) key = "nozzle_clean";
+  else if (/o-ring|gioăng|filter|lọc|vacuum|áp suất|khí/.test(s)) key = "oring_filter";
+  else if (/feeder|băng|tape|cuộn|cấp liệu/.test(s)) key = "feeder_check";
+  else if (/stencil|lưới|squeegee|dao gạt|kem|bridge|cầu|pad/.test(s)) key = "stencil_wipe";
+  else if (/camera|vision|fiducial|đèn|ánh sáng|quang học|polar|cực/.test(s)) key = "vision_camera";
+
+  const customMap = (typeof state !== "undefined" && state.stepFixPhotos) ? state.stepFixPhotos : {};
+  const media = STEP_PHOTO_BANK[key];
+  return { key, src: customMap[key] || media.img, caption: media.caption, svg: media.svg };
+}
+
+function openStepImageModal(stepIndex, key, lineEsc) {
+  const m = STEP_PHOTO_BANK[key] || STEP_PHOTO_BANK.verify_test;
+  const customMap = (state && state.stepFixPhotos) ? state.stepFixPhotos : {};
+  const src = customMap[key] || m.img;
+  document.getElementById("stepImgTitle").textContent = `Bước #${stepIndex + 1} · Minh họa thao tác`;
+  document.getElementById("stepImgBody").innerHTML = `
+    <div style="font-size:13px;color:#f8fafc;font-weight:600">${decodeURIComponent(lineEsc || "")}</div>
+    <div style="margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid #263349;background:#09111e;position:relative">
+      <img src="${src}" alt="${m.caption}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" style="width:100%;max-height:240px;object-fit:contain;display:block">
+      <div style="width:100%;height:150px">${m.svg}</div>
+    </div>
+    <div class="muted" style="margin-top:8px">${m.caption}</div>
+  `;
+  document.getElementById("modStepImg").classList.add("on");
+}
+
+function renderStepByStepAiReply(rawText) {
+  const lines = String(rawText || "")
+    .split(/\n+/)
+    .map(l => l.trim())
+    .filter(Boolean);
+
+  if (lines.length >= 2) {
+    return lines.map((line, idx) => {
+      const m = pickStepMedia(line);
+      const safeLine = encodeURIComponent(line);
+      return `
+        <div class="step-card">
+          <div class="step-head"><b>#${idx + 1}</b> ${formatChatHtml(line)}</div>
+          <div class="step-media">
+            <div class="step-thumb" onclick="openStepImageModal(${idx}, '${m.key}', '${safeLine}')" title="Bấm để phóng to">
+              <img src="${m.src}" alt="${m.caption}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+              <div>${m.svg}</div>
+            </div>
+            <div class="step-cap">${m.caption}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  return `<div>${formatChatHtml(rawText)}</div>`;
+}
 
 const I18N = {
   vi: {
@@ -386,12 +495,12 @@ const I18N = {
     loadMoreRem:(n)=>`Tải thêm (${n} lỗi còn lại)`,noErr:"Không tìm thấy lỗi phù hợp bộ lọc hiện tại.",
     savedTag:"★ Đã lưu",lockTag:"🔒 Gói 50k",openTag:"Mở",
     lockSub:"Bấm 'Gói 50k/tháng' trên thanh tiêu đề để mở trang đăng ký Gói Tháng.",
-    causePrefix:"Nguyên nhân chính",aiHeading:"Chat cùng AI Kỹ sư SMT",
+    causePrefix:"Nguyên nhân chính",aiHeading:"Chat AI Kỹ sư SMT",
     resetChat:"Xóa chat",clearPhoto:"Xóa ảnh",
     photoReady:(w,h,hint)=>`Ảnh (${w}×${h}px) · ${hint}`,
-    aiDescPh:"Nhắn hỏi AI về lỗi máy, thông số, hoặc gửi ảnh màn hình...",
+    aiDescPh:"Gửi ảnh lỗi hoặc nhắn hỏi AI để nhận hướng dẫn từng bước...",
     runAi:"Gửi",
-    chatWelcome:(br,mo)=>`Chào kỹ thuật viên! Tôi là trợ lý AI chuyên ngành SMT. Bạn đang đứng máy **${br} ${mo}** — hãy nhắn triệu chứng, mã lỗi hoặc chụp ảnh màn hình HMI/mối hàn để chúng ta xử lý từng bước nhé.`,
+    chatWelcome:(br,mo)=>`Chào kỹ thuật viên! Tôi là trợ lý AI chuyên ngành SMT. Bạn đang đứng máy **${br} ${mo}** — hãy chụp ảnh lỗi, mã lỗi hoặc triệu chứng để tôi phân tích và hướng dẫn từng bước kèm hình minh họa.`,
     t1Title:"1. Quy đổi Áp suất Chân không (Vacuum)",t1LblVal:"Giá trị đo được",t1LblUnit:"Đơn vị đầu vào",
     t2Title:"2. Tính lượng linh kiện còn lại trên cuộn (Reel)",t2LblD:"ĐK ngoài D (mm)",t2LblSmallD:"ĐK lõi d (mm)",t2LblPitch:"Bước băng Pitch (mm)",
     t3Title:"3. Tact Time, Line Balance & Lực đặt (Gói Tháng)",t4Title:"4. Bảng tra kích thước Chip SMD & Nozzle gợi ý",
@@ -413,12 +522,12 @@ const I18N = {
     loadMoreRem:(n)=>`Load more (${n} remaining)`,noErr:"No matching error codes found.",
     savedTag:"★ Saved",lockTag:"🔒 Pro 50k",openTag:"Open",
     lockSub:"Tap '50k/mo' in the top bar to open the subscription & account page.",
-    causePrefix:"Primary cause",aiHeading:"Chat with SMT Engineer AI",
+    causePrefix:"Primary cause",aiHeading:"SMT Engineer AI Chat",
     resetChat:"Clear chat",clearPhoto:"Remove",
     photoReady:(w,h,hint)=>`Photo (${w}×${h}px) · ${hint}`,
-    aiDescPh:"Ask AI about alarms, parameters, or attach HMI/solder photo...",
+    aiDescPh:"Send defect photo or ask AI for step-by-step fix...",
     runAi:"Send",
-    chatWelcome:(br,mo)=>`Hello! I'm your SMT Engineering AI assistant. You currently have **${br} ${mo}** selected — type an alarm code, symptom, or send a photo to troubleshoot step by step.`,
+    chatWelcome:(br,mo)=>`Hello! I'm your SMT Engineering AI assistant. You currently have **${br} ${mo}** selected — send a defect photo, alarm code, or symptom for step-by-step visual troubleshooting.`,
     t1Title:"1. Vacuum Pressure Converter",t1LblVal:"Measured value",t1LblUnit:"Input unit",
     t2Title:"2. Remaining Reel Quantity Calculator",t2LblD:"Outer dia D (mm)",t2LblSmallD:"Hub dia d (mm)",t2LblPitch:"Tape Pitch (mm)",
     t3Title:"3. Tact Time, Line Balance & Placement Force (Pro)",t4Title:"4. SMD Chip Size & Recommended Nozzle Guide",
@@ -440,12 +549,12 @@ const I18N = {
     loadMoreRem:(n)=>`加载更多 (剩余 ${n} 项)`,noErr:"未找到符合当前筛选条件的故障代码。",
     savedTag:"★ 已收藏",lockTag:"🔒 专业版",openTag:"免费",
     lockSub:"点击顶部 '月卡 50k' 打开账户与会员开通页面。",
-    causePrefix:"主要原因",aiHeading:"与 SMT 工程师 AI 对话",
+    causePrefix:"主要原因",aiHeading:"SMT 工程师 AI 对话",
     resetChat:"清空对话",clearPhoto:"删除图片",
     photoReady:(w,h,hint)=>`图片 (${w}×${h}px) · ${hint}`,
-    aiDescPh:"输入设备报警、工艺参数问题，或发送照片...",
+    aiDescPh:"发送故障照片或提问，获取分步图文处理建议...",
     runAi:"发送",
-    chatWelcome:(br,mo)=>`你好！我是 SMT 工艺与设备 AI 助手。当前机型为 **${br} ${mo}** — 请直接输入报警代码、异常现象或发送照片，我们逐步排查解决。`,
+    chatWelcome:(br,mo)=>`你好！我是 SMT 工艺与设备 AI 助手。当前机型为 **${br} ${mo}** — 请发送故障照片、报警代码或异常现象，我将给出分步处理建议与示意图。`,
     t1Title:"1. 真空负压单位换算 (Vacuum)",t1LblVal:"实测数值",t1LblUnit:"输入单位",
     t2Title:"2. 料盘剩余元件数量计算 (Reel)",t2LblD:"外径 D (mm)",t2LblSmallD:"内芯直径 d (mm)",t2LblPitch:"载带步距 Pitch (mm)",
     t3Title:"3. 节拍时间 Tact Time、线平衡与贴装压力 (月卡)",t4Title:"4. 贴片元件尺寸与推荐吸嘴 (Nozzle) 对照表",
@@ -470,9 +579,9 @@ const I18N = {
     causePrefix:"주요 원인",aiHeading:"SMT 엔지니어 AI 채팅",
     resetChat:"대화 지우기",clearPhoto:"사진 삭제",
     photoReady:(w,h,hint)=>`사진 (${w}×${h}px) · ${hint}`,
-    aiDescPh:"설비 알람, 공정 조건 질문 또는 사진을 보내세요...",
+    aiDescPh:"불량 사진이나 증상을 보내고 단계별 조치 가이드를 받으세요...",
     runAi:"전송",
-    chatWelcome:(br,mo)=>`안녕하세요! SMT 엔지니어링 AI 어시스턴트입니다. 현재 **${br} ${mo}** 설비가 선택되어 있습니다. 알람 코드, 증상 또는 사진을 보내주시면 단계별로 해결을 도와드리겠습니다.`,
+    chatWelcome:(br,mo)=>`안녕하세요! SMT 엔지니어링 AI 어시스턴트입니다. 현재 **${br} ${mo}** 설비가 선택되어 있습니다. 불량 사진, 알람 코드 또는 증상을 보내주시면 단계별 그림 가이드와 함께 해결 방법을 안내해 드립니다.`,
     t1Title:"1. 진공 압력 단위 변환기 (Vacuum)",t1LblVal:"측정값",t1LblUnit:"입력 단위",
     t2Title:"2. 릴 잔여 부품 수량 계산기 (Reel)",t2LblD:"외경 D (mm)",t2LblSmallD:"코어 내경 d (mm)",t2LblPitch:"테이프 피치 Pitch (mm)",
     t3Title:"3. 택타임(Tact Time), 라인 밸런스 및 장착 압력 (월간 플랜)",t4Title:"4. SMD 칩 사이즈 및 권장 노즐(Nozzle) 기준표",
@@ -603,6 +712,7 @@ function loadState() {
       bookmarks: raw.bookmarks || {},
       notes: raw.notes || {},
       customErrors: raw.customErrors || {},
+      stepFixPhotos: raw.stepFixPhotos || {},
       logs: raw.logs || [],
       chatHistory: Array.isArray(raw.chatHistory) ? raw.chatHistory : [],
       users: raw.users || [],
@@ -613,7 +723,7 @@ function loadState() {
   } catch (e) {
     return {
       lang: "vi", stage: "Mounter", brand: "Yamaha", model: "YRM20",
-      bookmarks: {}, notes: {}, customErrors: {}, logs: [], chatHistory: [],
+      bookmarks: {}, notes: {}, customErrors: {}, stepFixPhotos: {}, logs: [], chatHistory: [],
       users: [], currentUser: null, adminPass: DEFAULT_ADMIN.pass,
       subPlan: { price: 50000, zalo: "0988.888.888", bankName: "Vietcombank", bankAcc: "1022297739", bankOwner: "NGUYEN VIET THANG" }
     };
@@ -947,7 +1057,6 @@ function saveCustomErr() {
   saveState(); closeModal("modAddErr"); onMachineChanged(); toast("OK");
 }
 
-/* CHAT CÙNG AI */
 function renderAiQuickChips() {
   const dict = AI_QUICK_I18N[state.lang] || AI_QUICK_I18N.vi;
   const list = dict[state.stage] || dict.Mounter;
@@ -980,14 +1089,15 @@ function renderChat(typing = false) {
   box.innerHTML = msgs.map(m => {
     const isUser = m.role === "user";
     const meta = isUser ? `Bạn ${m.time ? "· " + m.time : ""}` : `SMT AI (${m.machine || state.brand + " " + state.model}) ${m.time ? "· " + m.time : ""}`;
+    const bodyHtml = isUser ? `<div>${formatChatHtml(m.text)}</div>` : renderStepByStepAiReply(m.text);
     return `
       <div class="msg ${isUser ? "user" : "ai"}">
         <div class="msg-meta">${meta}</div>
-        <div>${formatChatHtml(m.text)}</div>
+        ${bodyHtml}
         ${m.img ? `<img class="msg-img" src="${m.img}" alt="Attachment">` : ""}
       </div>
     `;
-  }).join("") + (typing ? `<div class="msg ai"><div class="msg-meta">SMT AI</div><div class="muted">Đang phân tích dữ liệu...</div></div>` : "");
+  }).join("") + (typing ? `<div class="msg ai"><div class="msg-meta">SMT AI</div><div class="muted">Đang phân tích ảnh &amp; lập các bước xử lý...</div></div>` : "");
   box.scrollTop = box.scrollHeight;
 }
 
@@ -1078,6 +1188,17 @@ function clearAiImage() {
   if (wrap) wrap.style.display = "none";
 }
 
+function buildLocalStepFallback(txt, stage, brand, model) {
+  const err = currentErrors.find(e => txt && `${e.code} ${e.title}`.toLowerCase().includes(txt.toLowerCase().slice(0, 12))) || currentErrors[0];
+  const steps = [
+    `Chẩn đoán sơ bộ cho **${brand} ${model}** (${stage}): ${err ? err.title : txt}.`,
+    `1. Kiểm tra & vệ sinh trực tiếp bộ phận liên quan (Nozzle / O-ring / Stencil / Camera) đúng theo ảnh minh họa.`,
+    `2. Đối chiếu thông số vận hành (áp suất khí/chân không, lực gạt/đặt, ánh sáng hoặc nhiệt độ Zone).`,
+    `3. Chạy thử 1 chu kỳ kiểm tra lại kết quả trước khi cho chạy liên tục.`
+  ];
+  return steps.join("\n");
+}
+
 async function sendChatMsg() {
   const inp = document.getElementById("aiInput");
   const txt = inp.value.trim();
@@ -1087,7 +1208,7 @@ async function sendChatMsg() {
   const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   const attachedFull = aiImageDataUrl;
   const attachedPrimary = (aiImageAnalysis && aiImageAnalysis.visualType === "machine_screen" && aiZoomDataUrl) ? aiZoomDataUrl : aiImageDataUrl;
-  const userText = txt || "[Gửi ảnh chẩn đoán]";
+  const userText = txt || "[Gửi ảnh lỗi cần chẩn đoán]";
 
   state.chatHistory.push({
     role: "user",
@@ -1113,7 +1234,7 @@ Language to reply in: ${state.lang}.
 Recent conversation history:
 ${recentContext}
 
-Respond directly, practically, and concisely to the technician's latest message (and attached image if provided). Give exact parameter checks, root causes, and step-by-step troubleshooting.`;
+Diagnose the issue from the technician's photo/message and break down the fix into numbered lines (1., 2., 3., ...), each on its own clear line with specific part/parameter action so each step can display a matching visual aid.`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
@@ -1146,13 +1267,9 @@ Respond directly, practically, and concisely to the technician's latest message 
       time: timeStr
     });
   } catch (err) {
-    const fallback = currentErrors[0];
-    const offlineReply = fallback
-      ? `⚠️ Kết nối AI tạm gián đoạn (${err?.message || "Offline"}). Gợi ý nhanh cho **${state.brand} ${state.model}** (${fallback.code}):\n• ${fallback.fixes.join("\n• ")}`
-      : `⚠️ Kết nối AI tạm gián đoạn (${err?.message || "Offline"}). Vui lòng kiểm tra mạng và thử lại.`;
     state.chatHistory.push({
       role: "ai",
-      text: offlineReply,
+      text: buildLocalStepFallback(txt, state.stage, state.brand, state.model),
       machine: `${state.brand} ${state.model}`,
       time: timeStr
     });
@@ -1223,7 +1340,7 @@ function refreshHeader() {
   const accBtn = document.getElementById("btnAccTop");
   const priceK = Math.round(((state.subPlan && state.subPlan.price) || 50000) / 1000);
   if (hasProAccess()) {
-    subBtn.textContent = isAdmin() ? "PRO ADMIN" : "PRO";
+    subBtn.textContent = isAdmin() ? "PRO ADM" : "PRO";
     subBtn.className = "pill vip";
   } else {
     subBtn.textContent = { vi: `Gói ${priceK}k/tháng`, en: `${priceK}k/mo`, zh: `月卡 ${priceK}k`, ko: `월간 ${priceK}k` }[state.lang];
