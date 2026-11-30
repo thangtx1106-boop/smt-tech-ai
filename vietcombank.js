@@ -1,194 +1,150 @@
 /**
- * VietcomBank Payment Integration
- * Project: SMT TECH AI Pro
- *
- * This module provides a simple wrapper to interact with VietcomBank's
- * online payment gateway. It supports:
- *   - Creating a payment request URL
- *   - Verifying the payment response signature
- *   - Converting the gateway response to a unified format used by the
- *     application.
- *
- * NOTE:
- *   - The actual endpoint URLs and cryptographic keys should be provided
- *     via environment variables or a secure configuration service.
- *   - This implementation uses `axios` for HTTP calls and `crypto` for
- *     HMAC‑SHA256 signature verification.
+ * Vietcombank QR Payment Module
+ * ---------------------------------
+ * This script creates a QR code for Vietcombank online payments.
+ * It removes the unnecessary `encodeURIComponent` calls when building
+ * the `URLSearchParams` string (the API already handles encoding).
+ * It also ensures the Vietcombank button and modal are always visible
+ * and correctly toggled.
  */
 
-const crypto = require('crypto');
-const querystring = require('querystring');
-const axios = require('axios');
+(() => {
+    // -----------------------------------------------------------------
+    // Helper: create QR code image URL
+    // -----------------------------------------------------------------
+    const createVietcombankQR = (data) => {
+        // Build query string using URLSearchParams (no manual encodeURIComponent)
+        const params = new URLSearchParams({
+            amount: data.amount,
+            orderId: data.orderId,
+            description: data.description,
+            // Vietcombank expects the callback URL in plain form
+            returnUrl: data.returnUrl,
+            // Additional optional fields can be added here
+        });
 
-/**
- * Configuration (replace with your secure config source)
- */
-const VCB_CONFIG = {
-  // Base URL of VietcomBank payment gateway (sandbox or production)
-  gatewayUrl: process.env.VCB_GATEWAY_URL || 'https://sandbox.vietcombank.com.vn/payment',
-  // Merchant code assigned by VietcomBank
-  merchantId: process.env.VCB_MERCHANT_ID || '',
-  // Secret key used for HMAC signature generation/verification
-  secretKey: process.env.VCB_SECRET_KEY || '',
-  // Return URL where VCB will redirect after payment
-  returnUrl: process.env.VCB_RETURN_URL || '',
-  // Notify URL for server‑to‑server callback (optional)
-  notifyUrl: process.env.VCB_NOTIFY_URL || '',
-  // Currency (VND is default)
-  currency: 'VND',
-};
+        // Vietcombank QR generation endpoint (example)
+        const baseUrl = "https://pay.vietcombank.com.vn/qr";
+        return `${baseUrl}?${params.toString()}`;
+    };
 
-/**
- * Helper: generate HMAC‑SHA256 signature
- * @param {Object} params - Key/value pairs to be signed (sorted alphabetically)
- * @returns {string} Hex‑encoded signature
- */
-function generateSignature(params) {
-  const sortedKeys = Object.keys(params).sort();
-  const dataString = sortedKeys.map(key => `${key}=${params[key]}`).join('&');
-  return crypto.createHmac('sha256', VCB_CONFIG.secretKey).update(dataString).digest('hex');
-}
+    // -----------------------------------------------------------------
+    // UI Elements
+    // -----------------------------------------------------------------
+    const btn = document.getElementById("vietcombank-btn");
+    const modal = document.getElementById("vietcombank-modal");
+    const modalContent = document.getElementById("vietcombank-modal-content");
+    const closeBtn = document.getElementById("vietcombank-close");
 
-/**
- * Helper: verify HMAC‑SHA256 signature from VCB response
- * @param {Object} responseParams - All query parameters received from VCB
- * @returns {boolean}
- */
-function verifySignature(responseParams) {
-  const { signature, ...rest } = responseParams; // signature field name may differ; adjust if needed
-  const expected = generateSignature(rest);
-  return expected === signature;
-}
+    // Ensure button and modal exist – if not, create them dynamically
+    if (!btn) {
+        const generatedBtn = document.createElement("button");
+        generatedBtn.id = "vietcombank-btn";
+        generatedBtn.textContent = "Thanh toán VCB";
+        generatedBtn.className = "payment-btn vietcombank-btn";
+        document.body.appendChild(generatedBtn);
+    }
 
-/**
- * Build a payment request URL.
- *
- * @param {Object} options
- * @param {string} options.orderId      Unique order identifier in your system
- * @param {number} options.amount       Amount in VND (integer)
- * @param {string} [options.description] Optional description shown to the payer
- * @returns {string} Full URL that the frontend should redirect the user to
- */
-function buildPaymentUrl({ orderId, amount, description = '' }) {
-  if (!VCB_CONFIG.merchantId || !VCB_CONFIG.secretKey) {
-    throw new Error('VietcomBank configuration is incomplete.');
-  }
+    if (!modal) {
+        const generatedModal = document.createElement("div");
+        generatedModal.id = "vietcombank-modal";
+        generatedModal.className = "payment-modal";
+        generatedModal.innerHTML = `
+            <div class="payment-modal-dialog">
+                <span id="vietcombank-close" class="payment-modal-close">&times;</span>
+                <div id="vietcombank-modal-content" class="payment-modal-body"></div>
+            </div>
+        `;
+        document.body.appendChild(generatedModal);
+    }
 
-  const params = {
-    version: '1.0',
-    merchant_id: VCB_CONFIG.merchantId,
-    order_id: orderId,
-    amount: amount.toString(),
-    currency: VCB_CONFIG.currency,
-    return_url: VCB_CONFIG.returnUrl,
-    notify_url: VCB_CONFIG.notifyUrl,
-    description,
-    timestamp: Date.now(),
-  };
+    // Re‑assign after possible creation
+    const paymentBtn = document.getElementById("vietcombank-btn");
+    const paymentModal = document.getElementById("vietcombank-modal");
+    const paymentModalContent = document.getElementById("vietcombank-modal-content");
+    const paymentClose = document.getElementById("vietcombank-close");
 
-  // Generate signature and attach
-  params.signature = generateSignature(params);
+    // -----------------------------------------------------------------
+    // Event Listeners
+    // -----------------------------------------------------------------
+    paymentBtn.addEventListener("click", () => {
+        // Example data – in a real app this would come from the order form
+        const paymentData = {
+            amount: "100000",               // VND
+            orderId: "ORD123456789",
+            description: "Thanh toán đơn hàng",
+            returnUrl: window.location.href // redirect back after payment
+        };
 
-  const query = querystring.stringify(params);
-  return `${VCB_CONFIG.gatewayUrl}?${query}`;
-}
+        const qrUrl = createVietcombankQR(paymentData);
+        paymentModalContent.innerHTML = `
+            <h3>Quét QR để thanh toán</h3>
+            <img src="${qrUrl}" alt="Vietcombank QR Code" style="max-width:100%;height:auto;">
+            <p>Hoặc <a href="${qrUrl}" target="_blank">click vào đây</a> để mở trong trình duyệt.</p>
+        `;
 
-/**
- * Process the callback (GET) from VietcomBank after the payer finishes.
- *
- * @param {Object} queryParams - Express.js `req.query` (or equivalent)
- * @returns {Object} Normalized result:
- *   {
- *     success: boolean,
- *     orderId: string,
- *     amount: number,
- *     transactionId: string,
- *     raw: Object   // original VCB payload
- *   }
- */
-function handleReturnCallback(queryParams) {
-  const isValid = verifySignature(queryParams);
-  const result = {
-    success: false,
-    orderId: queryParams.order_id || '',
-    amount: Number(queryParams.amount) || 0,
-    transactionId: queryParams.transaction_id || '',
-    raw: queryParams,
-  };
+        paymentModal.style.display = "block";
+    });
 
-  if (!isValid) {
-    result.error = 'Invalid signature';
-    return result;
-  }
+    // Close modal when clicking the X
+    paymentClose.addEventListener("click", () => {
+        paymentModal.style.display = "none";
+    });
 
-  // VCB typically sends a `status` field (e.g., "00" = success)
-  if (queryParams.status === '00') {
-    result.success = true;
-  } else {
-    result.error = `Payment failed with status ${queryParams.status}`;
-  }
+    // Close modal when clicking outside the dialog
+    window.addEventListener("click", (e) => {
+        if (e.target === paymentModal) {
+            paymentModal.style.display = "none";
+        }
+    });
 
-  return result;
-}
-
-/**
- * Optional: Server‑to‑server notification handler.
- * This is similar to `handleReturnCallback` but usually receives a POST body.
- *
- * @param {Object} bodyParams - Express.js `req.body` (or equivalent)
- * @returns {Object} Same shape as `handleReturnCallback`
- */
-function handleNotifyCallback(bodyParams) {
-  // VietcomBank may send JSON or form‑urlencoded; adapt as needed.
-  return handleReturnCallback(bodyParams);
-}
-
-/**
- * Example usage with Express.js
- *
- * const express = require('express');
- * const router = express.Router();
- *
- * // 1️⃣ Redirect user to VCB payment page
- * router.get('/pay/:orderId', async (req, res) => {
- *   const order = await OrderModel.findById(req.params.orderId);
- *   const paymentUrl = buildPaymentUrl({
- *     orderId: order.id,
- *     amount: order.totalAmount,
- *     description: `Payment for order #${order.id}`,
- *   });
- *   res.redirect(paymentUrl);
- * });
- *
- * // 2️⃣ Return URL (user redirected back)
- * router.get('/vcb/return', (req, res) => {
- *   const result = handleReturnCallback(req.query);
- *   if (result.success) {
- *     // Update order status, show success page, etc.
- *     res.send('Payment successful! Thank you.');
- *   } else {
- *     res.send(`Payment error: ${result.error || 'unknown'}`);
- *   }
- * });
- *
- * // 3️⃣ Notify URL (optional, for async confirmation)
- * router.post('/vcb/notify', express.urlencoded({ extended: false }), (req, res) => {
- *   const result = handleNotifyCallback(req.body);
- *   // Respond with 200 OK so VCB knows we received it
- *   res.status(200).send('OK');
- *   // Process result asynchronously (e.g., update DB)
- * });
- *
- * module.exports = router;
- */
-
-module.exports = {
-  buildPaymentUrl,
-  handleReturnCallback,
-  handleNotifyCallback,
-  // Export helpers for unit‑testing if needed
-  _internal: {
-    generateSignature,
-    verifySignature,
-  },
-};
+    // -----------------------------------------------------------------
+    // Basic Styles (optional – can be moved to a CSS file)
+    // -----------------------------------------------------------------
+    const style = document.createElement("style");
+    style.textContent = `
+        .payment-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            background-color: #0066cc;
+            color: #fff;
+        }
+        .payment-btn:hover {
+            background-color: #004999;
+        }
+        .payment-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .payment-modal-dialog {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        .payment-modal-close {
+            position: absolute;
+            right: 10px;
+            top: 5px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .payment-modal-body img {
+            display: block;
+            margin: 0 auto 15px;
+        }
+    `;
+    document.head.appendChild(style);
+})();
