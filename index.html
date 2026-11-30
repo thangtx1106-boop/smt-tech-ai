@@ -82,6 +82,16 @@ button{cursor:pointer;border:none;background:none}
 .toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;display:none}
 .toast.on{display:block}
 .muted{color:#94a3b8;font-size:12px}
+/* CHAT UI */
+.chatbox{background:#0b0f17;border:1px solid #1e293b;border-radius:10px;padding:10px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.msg{max-width:86%;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.5;word-break:break-word}
+.msg.user{align-self:flex-end;background:#0284c7;color:#fff;border-bottom-right-radius:3px}
+.msg.ai{align-self:flex-start;background:#131a26;color:#e2e8f0;border:1px solid #263349;border-bottom-left-radius:3px}
+.msg-meta{font-size:10px;opacity:.75;margin-bottom:4px;font-weight:700}
+.msg-img{max-width:180px;max-height:140px;border-radius:6px;margin-top:6px;display:block;border:1px solid rgba(255,255,255,.2)}
+.chatbar{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
+.chattxt{flex:1;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:9px 10px;color:#f8fafc;font-size:13px;min-height:40px;max-height:110px;resize:none}
+.chattxt:focus{border-color:#38bdf8}
 </style>
 </head>
 <body>
@@ -149,61 +159,41 @@ button{cursor:pointer;border:none;background:none}
     </div>
   </section>
 
-  <!-- TAB 2: AI CHẨN ĐOÁN -->
+  <!-- TAB 2: CHAT CÙNG AI KỸ SƯ SMT -->
   <section class="sec" id="secAi">
     <div class="card">
       <div class="row">
-        <strong style="color:#f8fafc" id="aiHeading">AI Chụp & Chẩn đoán theo Công đoạn & Máy</strong>
-        <span class="tag free" id="aiModeTag">TIÊU CHUẨN</span>
-      </div>
-      <p class="muted" style="margin-top:4px" id="aiCtx">Thiết bị đang phân tích: Mounter · Yamaha · YRM20</p>
-      <div style="margin-top:8px">
-        <label class="lbl" id="lblAiQuick">Triệu chứng nhanh theo công đoạn</label>
-        <div class="chips" id="aiQuickChips"></div>
-      </div>
-      <div style="margin-top:8px">
-        <label class="lbl" id="lblAiPhoto">Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình máy</label>
-        <div class="row" style="gap:6px">
-          <button class="btn sm pri" type="button" id="btnSnapPhoto" onclick="triggerAiPhoto(true)">📷 Chụp ảnh lỗi</button>
-          <button class="btn sm" type="button" id="btnPickPhoto" onclick="triggerAiPhoto(false)">🖼️ Chọn ảnh từ máy</button>
-          <button class="btn sm red" type="button" id="btnClearAiImg" style="display:none" onclick="clearAiImage()">Xóa ảnh</button>
+        <strong style="color:#f8fafc" id="aiHeading">Chat cùng AI Kỹ sư SMT</strong>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="tag free" id="aiModeTag">STD</span>
+          <button class="btn sm red" type="button" id="btnResetChat" onclick="resetChat()">Xóa chat</button>
         </div>
-        <input type="file" id="aiImage" accept="image/*" capture="environment" style="display:none">
-        <div class="muted" id="aiImgMeta" style="margin-top:4px">Chưa chọn ảnh nào.</div>
-        <div id="aiImgPreviewWrap" style="display:none;margin-top:8px">
-          <div class="grid2">
-            <div>
-              <div class="muted" style="margin-bottom:3px" id="lblPrevFull">Ảnh gốc toàn cảnh</div>
-              <img id="aiImgPreview" alt="SMT Defect Preview" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #263349;display:block">
-            </div>
-            <div id="aiZoomPreviewBox" style="display:none">
-              <div class="muted" style="margin-bottom:3px;color:#38bdf8" id="lblPrevZoom">Vùng trung tâm phóng nét (Auto Zoom)</div>
-              <img id="aiZoomPreview" alt="Zoomed Region" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #0284c7;display:block">
-            </div>
+      </div>
+      <p class="muted" style="margin-top:4px" id="aiCtx">Đang hỗ trợ: Mounter · Yamaha · YRM20</p>
+
+      <div class="chips" id="aiQuickChips"></div>
+
+      <div class="chatbox" id="chatBox"></div>
+
+      <div id="aiImgPreviewWrap" style="display:none;margin-top:8px;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:8px">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:8px">
+            <img id="aiImgPreview" alt="Preview" style="width:52px;height:42px;object-fit:cover;border-radius:6px;border:1px solid #38bdf8">
+            <div class="muted" id="aiImgMeta">Ảnh đã sẵn sàng</div>
           </div>
+          <button class="btn sm red" type="button" id="btnClearAiImg" onclick="clearAiImage()">Xóa ảnh</button>
         </div>
       </div>
-      <div style="margin-top:8px">
-        <label class="lbl" id="lblAiDesc">Mô tả chi tiết hiện tượng / Mã báo lỗi trên màn hình</label>
-        <textarea class="txt" id="aiInput" placeholder="Nhập hiện tượng thực tế hoặc bấm phân tích trực tiếp ảnh vừa chụp..."></textarea>
+
+      <input type="file" id="aiImage" accept="image/*" capture="environment" style="display:none">
+
+      <div class="chatbar">
+        <button class="btn sm" type="button" onclick="triggerAiPhoto(true)" title="Chụp ảnh">📷</button>
+        <button class="btn sm" type="button" onclick="triggerAiPhoto(false)" title="Chọn ảnh">🖼️</button>
+        <textarea class="chattxt" id="aiInput" rows="1" placeholder="Nhắn hỏi AI về lỗi máy, thông số, mã linh kiện..."></textarea>
+        <button class="btn pri" type="button" id="btnRunAi" onclick="sendChatMsg()">Gửi</button>
       </div>
-      <div class="grid2" style="margin-top:8px">
-        <div>
-          <label class="lbl" id="lblAiComp">Mã linh kiện / Stencil / Zone</label>
-          <input class="inp" id="aiComp" placeholder="Vd: 0201, QFN-48, Stencil 0.1mm, Zone 7">
-        </div>
-        <div>
-          <label class="lbl" id="lblAiFreq">Tần suất xảy ra</label>
-          <select class="sel" id="aiFreq">
-            <option value="continuous" id="optFreqCont">Liên tục (Dừng máy)</option>
-            <option value="intermittent" id="optFreqInt">Ngắt quãng / Ngẫu nhiên</option>
-            <option value="after_changeover" id="optFreqChg">Sau khi đổi mã hàng (Changeover)</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn pri full" id="btnRunAi" style="margin-top:10px" onclick="runAiDiag()">Phân tích ảnh & nguyên nhân lỗi</button>
     </div>
-    <div id="aiResult"></div>
   </section>
 
   <!-- TAB 3: CÔNG CỤ SMT -->
@@ -327,7 +317,7 @@ button{cursor:pointer;border:none;background:none}
 <nav class="nav">
   <div class="navin">
     <button class="nbtn on" data-tab="secLookup"><span class="nico">🔍</span><span id="navLookup">Tra cứu</span></button>
-    <button class="nbtn" data-tab="secAi"><span class="nico">🤖</span><span id="navAi">AI Chẩn đoán</span></button>
+    <button class="nbtn" data-tab="secAi"><span class="nico">💬</span><span id="navAi">Chat AI</span></button>
     <button class="nbtn" data-tab="secTools"><span class="nico">🛠️</span><span id="navTools">Công cụ SMT</span></button>
     <button class="nbtn" data-tab="secLog"><span class="nico">📋</span><span id="navLog">Nhật ký</span></button>
   </div>
@@ -389,29 +379,25 @@ const I18N = {
   vi: {
     htmlLang:"vi",hdrSub:"5 Công đoạn · 31 Hãng · 100+ Máy",lblBrand:"Hãng sản xuất",lblModel:"Dòng / Loại máy",
     machineMeta:(st,br,mo,cnt)=>`Đang chọn: ${st} · ${br} ${mo} (${cnt} lỗi)`,
-    aiCtx:(lbl,br,mo)=>`Thiết bị đang phân tích: ${lbl} · ${br} · ${mo}`,
+    aiCtx:(lbl,br,mo)=>`Đang hỗ trợ trực tiếp: ${lbl} · ${br} · ${mo}`,
     saveMachine:"Lưu máy mặc định",addErr:"+ Thêm lỗi",
     searchPh:"Tìm mã lỗi, triệu chứng (vd: vacuum, nozzle, tomb, bridge, fiducial...)",clear:"Xóa",
     allGroups:"Tất cả nhóm",accAll:"Tất cả",accFree:"Miễn phí",accPro:"Gói Tháng 50k",accBm:"Đã lưu ★",
     loadMoreRem:(n)=>`Tải thêm (${n} lỗi còn lại)`,noErr:"Không tìm thấy lỗi phù hợp bộ lọc hiện tại.",
     savedTag:"★ Đã lưu",lockTag:"🔒 Gói 50k",openTag:"Mở",
     lockSub:"Bấm 'Gói 50k/tháng' trên thanh tiêu đề để mở trang đăng ký Gói Tháng.",
-    causePrefix:"Nguyên nhân chính",aiHeading:"AI Chụp & Nhận diện lỗi theo Công đoạn & Máy",
-    lblAiQuick:"Triệu chứng nhanh theo công đoạn",lblAiPhoto:"Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình báo lỗi máy",
-    snapPhoto:"📷 Chụp ảnh lỗi",pickPhoto:"🖼️ Chọn ảnh từ máy",clearPhoto:"Xóa ảnh",noPhoto:"Chưa chọn ảnh nào.",
-    photoReady:(w,h,hint)=>`Đã sẵn sàng ảnh (${w}×${h}px) · ${hint}`,
-    lblPrevFull:"Ảnh gốc toàn cảnh",lblPrevZoom:"Vùng trung tâm phóng nét (Auto Zoom)",
-    lblAiDesc:"Mô tả hiện tượng / Mã lỗi màn hình (có thể để trống nếu đã chụp ảnh)",
-    aiDescPh:"Nhập thêm triệu chứng hoặc bấm phân tích ngay ảnh vừa chụp...",
-    lblAiComp:"Mã linh kiện / Stencil / Zone",lblAiFreq:"Tần suất xảy ra",
-    freqCont:"Liên tục (Dừng máy)",freqInt:"Ngắt quãng / Ngẫu nhiên",freqChg:"Sau khi đổi mã hàng (Changeover)",
-    runAi:"Quét ảnh & Chẩn đoán nguyên nhân lỗi",
+    causePrefix:"Nguyên nhân chính",aiHeading:"Chat cùng AI Kỹ sư SMT",
+    resetChat:"Xóa chat",clearPhoto:"Xóa ảnh",
+    photoReady:(w,h,hint)=>`Ảnh (${w}×${h}px) · ${hint}`,
+    aiDescPh:"Nhắn hỏi AI về lỗi máy, thông số, hoặc gửi ảnh màn hình...",
+    runAi:"Gửi",
+    chatWelcome:(br,mo)=>`Chào kỹ thuật viên! Tôi là trợ lý AI chuyên ngành SMT. Bạn đang đứng máy **${br} ${mo}** — hãy nhắn triệu chứng, mã lỗi hoặc chụp ảnh màn hình HMI/mối hàn để chúng ta xử lý từng bước nhé.`,
     t1Title:"1. Quy đổi Áp suất Chân không (Vacuum)",t1LblVal:"Giá trị đo được",t1LblUnit:"Đơn vị đầu vào",
     t2Title:"2. Tính lượng linh kiện còn lại trên cuộn (Reel)",t2LblD:"ĐK ngoài D (mm)",t2LblSmallD:"ĐK lõi d (mm)",t2LblPitch:"Bước băng Pitch (mm)",
     t3Title:"3. Tact Time, Line Balance & Lực đặt (Gói Tháng)",t4Title:"4. Bảng tra kích thước Chip SMD & Nozzle gợi ý",
     logFormTitle:"Ghi nhật ký bảo trì / Xử lý lỗi ca làm việc",lblLogLine:"Line / Vị trí máy",lblLogCode:"Mã lỗi / Hiện tượng",
     lblLogFix:"Biện pháp đã khắc phục & Linh kiện thay thế",lblLogDown:"Thời gian dừng máy (phút)",btnAddLog:"Lưu vào Nhật ký",
-    logHistTitle:"Lịch sử xử lý",navLookup:"Tra cứu",navAi:"AI Chẩn đoán",navTools:"Công cụ SMT",navLog:"Nhật ký",
+    logHistTitle:"Lịch sử xử lý",navLookup:"Tra cứu",navAi:"Chat AI",navTools:"Công cụ SMT",navLog:"Nhật ký",
     close:"Đóng",subTitle:"Mở trang Gói Tháng 50k",addErrTitle:"Thêm lỗi thực tế vào kho máy",
     lblAeCode:"Mã lỗi",lblAeCat:"Nhóm lỗi",lblAeTitle:"Tên sự cố / Thông báo lỗi",
     lblAeCause:"Nguyên nhân chính (mỗi dòng 1 ý)",lblAeFix:"Các bước khắc phục (mỗi dòng 1 bước)",
@@ -420,29 +406,25 @@ const I18N = {
   en: {
     htmlLang:"en",hdrSub:"5 Stages · 31 Brands · 100+ Models",lblBrand:"Manufacturer / Brand",lblModel:"Machine Series / Model",
     machineMeta:(st,br,mo,cnt)=>`Selected: ${st} · ${br} ${mo} (${cnt} issues)`,
-    aiCtx:(lbl,br,mo)=>`Analyzing: ${lbl} · ${br} · ${mo}`,
+    aiCtx:(lbl,br,mo)=>`Assisting on: ${lbl} · ${br} · ${mo}`,
     saveMachine:"Save Default",addErr:"+ Add Issue",
     searchPh:"Search alarm code, symptom (e.g. vacuum, nozzle, tomb, bridge, fiducial...)",clear:"Clear",
     allGroups:"All categories",accAll:"All",accFree:"Free",accPro:"Monthly 50k",accBm:"Saved ★",
     loadMoreRem:(n)=>`Load more (${n} remaining)`,noErr:"No matching error codes found.",
     savedTag:"★ Saved",lockTag:"🔒 Pro 50k",openTag:"Open",
     lockSub:"Tap '50k/mo' in the top bar to open the subscription & account page.",
-    causePrefix:"Primary cause",aiHeading:"AI Photo Defect & Alarm Detection by Stage",
-    lblAiQuick:"Quick symptoms by SMT stage",lblAiPhoto:"Capture or upload SMT defect / machine alarm screen photo",
-    snapPhoto:"📷 Capture Defect",pickPhoto:"🖼️ Choose Image",clearPhoto:"Remove",noPhoto:"No photo selected.",
-    photoReady:(w,h,hint)=>`Photo ready (${w}×${h}px) · ${hint}`,
-    lblPrevFull:"Full Original Photo",lblPrevZoom:"Sharpened Center Crop (Auto Zoom)",
-    lblAiDesc:"Symptom description / Screen alarm code (optional if photo attached)",
-    aiDescPh:"Add symptom notes or tap analyze directly on the captured image...",
-    lblAiComp:"Component / Stencil / Zone",lblAiFreq:"Occurrence frequency",
-    freqCont:"Continuous (Line Stop)",freqInt:"Intermittent / Random",freqChg:"After Product Changeover",
-    runAi:"Scan Photo & Diagnose Defect",
+    causePrefix:"Primary cause",aiHeading:"Chat with SMT Engineer AI",
+    resetChat:"Clear chat",clearPhoto:"Remove",
+    photoReady:(w,h,hint)=>`Photo (${w}×${h}px) · ${hint}`,
+    aiDescPh:"Ask AI about alarms, parameters, or attach HMI/solder photo...",
+    runAi:"Send",
+    chatWelcome:(br,mo)=>`Hello! I'm your SMT Engineering AI assistant. You currently have **${br} ${mo}** selected — type an alarm code, symptom, or send a photo to troubleshoot step by step.`,
     t1Title:"1. Vacuum Pressure Converter",t1LblVal:"Measured value",t1LblUnit:"Input unit",
     t2Title:"2. Remaining Reel Quantity Calculator",t2LblD:"Outer dia D (mm)",t2LblSmallD:"Hub dia d (mm)",t2LblPitch:"Tape Pitch (mm)",
     t3Title:"3. Tact Time, Line Balance & Placement Force (Pro)",t4Title:"4. SMD Chip Size & Recommended Nozzle Guide",
     logFormTitle:"Shift Maintenance & Troubleshooting Log",lblLogLine:"Line / Machine Station",lblLogCode:"Alarm Code / Symptom",
     lblLogFix:"Corrective Action & Replaced Parts",lblLogDown:"Downtime (minutes)",btnAddLog:"Save to Log",
-    logHistTitle:"Service History",navLookup:"Lookup",navAi:"AI Diag",navTools:"SMT Tools",navLog:"Logs",
+    logHistTitle:"Service History",navLookup:"Lookup",navAi:"Chat AI",navTools:"SMT Tools",navLog:"Logs",
     close:"Close",subTitle:"Open Monthly Plan",addErrTitle:"Add Custom Field Issue",
     lblAeCode:"Alarm Code",lblAeCat:"Category",lblAeTitle:"Issue Title / Alarm Message",
     lblAeCause:"Root Causes (one per line)",lblAeFix:"Corrective Steps (one per line)",
@@ -451,29 +433,25 @@ const I18N = {
   zh: {
     htmlLang:"zh-CN",hdrSub:"5大工序 · 31个品牌 · 100+机型",lblBrand:"设备品牌",lblModel:"设备型号",
     machineMeta:(st,br,mo,cnt)=>`当前选择: ${st} · ${br} ${mo} (${cnt}项故障)`,
-    aiCtx:(lbl,br,mo)=>`当前分析设备: ${lbl} · ${br} · ${mo}`,
+    aiCtx:(lbl,br,mo)=>`当前支持设备: ${lbl} · ${br} · ${mo}`,
     saveMachine:"设为默认机型",addErr:"+ 添加故障",
     searchPh:"搜索报警代码或症状 (如: vacuum 真空, nozzle 吸嘴, tombstone 立碑, bridge 连锡, fiducial 基准点...)",clear:"清除",
     allGroups:"全部分类",accAll:"全部",accFree:"免费",accPro:"月卡 50k",accBm:"已收藏 ★",
     loadMoreRem:(n)=>`加载更多 (剩余 ${n} 项)`,noErr:"未找到符合当前筛选条件的故障代码。",
     savedTag:"★ 已收藏",lockTag:"🔒 专业版",openTag:"免费",
     lockSub:"点击顶部 '月卡 50k' 打开账户与会员开通页面。",
-    causePrefix:"主要原因",aiHeading:"AI 拍照识别缺陷与设备报警诊断",
-    lblAiQuick:"按工序快速选择常见不良",lblAiPhoto:"拍摄或上传 SMT 不良焊点 / 设备报警屏幕照片",
-    snapPhoto:"📷 拍摄不良照片",pickPhoto:"🖼️ 从相册选择",clearPhoto:"删除图片",noPhoto:"尚未选择图片。",
-    photoReady:(w,h,hint)=>`图片已就绪 (${w}×${h}px) · ${hint}`,
-    lblPrevFull:"原始全景照片",lblPrevZoom:"中心区域增强放大 (Auto Zoom)",
-    lblAiDesc:"故障现象描述 / 屏幕报警代码 (已拍照可直接点击分析)",
-    aiDescPh:"输入现场异常现象，或直接点击下方按钮识别照片中的缺陷...",
-    lblAiComp:"元件封装 / 钢网 / 温区",lblAiFreq:"发生频率",
-    freqCont:"持续发生 (停机)",freqInt:"间歇性 / 随机出现",freqChg:"换线后出现 (Changeover)",
-    runAi:"扫描照片并诊断故障原因",
+    causePrefix:"主要原因",aiHeading:"与 SMT 工程师 AI 对话",
+    resetChat:"清空对话",clearPhoto:"删除图片",
+    photoReady:(w,h,hint)=>`图片 (${w}×${h}px) · ${hint}`,
+    aiDescPh:"输入设备报警、工艺参数问题，或发送照片...",
+    runAi:"发送",
+    chatWelcome:(br,mo)=>`你好！我是 SMT 工艺与设备 AI 助手。当前机型为 **${br} ${mo}** — 请直接输入报警代码、异常现象或发送照片，我们逐步排查解决。`,
     t1Title:"1. 真空负压单位换算 (Vacuum)",t1LblVal:"实测数值",t1LblUnit:"输入单位",
     t2Title:"2. 料盘剩余元件数量计算 (Reel)",t2LblD:"外径 D (mm)",t2LblSmallD:"内芯直径 d (mm)",t2LblPitch:"载带步距 Pitch (mm)",
     t3Title:"3. 节拍时间 Tact Time、线平衡与贴装压力 (月卡)",t4Title:"4. 贴片元件尺寸与推荐吸嘴 (Nozzle) 对照表",
     logFormTitle:"班次维修与异常处理记录",lblLogLine:"产线 / 机台工位",lblLogCode:"报警代码 / 异常现象",
     lblLogFix:"处理对策与更换备件",lblLogDown:"停机时间 (分钟)",btnAddLog:"保存到维修日志",
-    logHistTitle:"历史处理记录",navLookup:"故障查询",navAi:"AI 诊断",navTools:"SMT 工具",navLog:"维修日志",
+    logHistTitle:"历史处理记录",navLookup:"故障查询",navAi:"AI 对话",navTools:"SMT 工具",navLog:"维修日志",
     close:"关闭",subTitle:"前往月卡开通页",addErrTitle:"添加现场实战故障案例",
     lblAeCode:"报警代码",lblAeCat:"故障分类",lblAeTitle:"故障名称 / 报警信息",
     lblAeCause:"主要原因 (每行一条)",lblAeFix:"解决步骤 (每行一步)",
@@ -482,29 +460,25 @@ const I18N = {
   ko: {
     htmlLang:"ko",hdrSub:"5대 공정 · 31개 브랜드 · 100+ 설비",lblBrand:"제조사 / 브랜드",lblModel:"설비 모델",
     machineMeta:(st,br,mo,cnt)=>`선택됨: ${st} · ${br} ${mo} (${cnt}개 알람)`,
-    aiCtx:(lbl,br,mo)=>`분석 대상 설비: ${lbl} · ${br} · ${mo}`,
+    aiCtx:(lbl,br,mo)=>`지원 설비: ${lbl} · ${br} · ${mo}`,
     saveMachine:"기본 설비 저장",addErr:"+ 알람 추가",
     searchPh:"알람 코드, 불량 증상 검색 (예: vacuum 진공, nozzle 노즐, tombstone 맨해튼, bridge 브릿지, fiducial 마크...)",clear:"지우기",
     allGroups:"전체 분류",accAll:"전체",accFree:"무료",accPro:"월간 50k",accBm:"저장됨 ★",
     loadMoreRem:(n)=>`더 보기 (${n}개 남음)`,noErr:"현재 필터 조건에 맞는 알람 코드가 없습니다.",
     savedTag:"★ 저장됨",lockTag:"🔒 프로 50k",openTag:"무료",
     lockSub:"상단 바의 '월간 50k' 버튼을 눌러 구독 및 계정 페이지를 여세요.",
-    causePrefix:"주요 원인",aiHeading:"AI 불량 촬영 및 설비 알람 진단",
-    lblAiQuick:"공정별 주요 불량 증상 빠른 선택",lblAiPhoto:"SMT 불량 기판 또는 설비 알람 화면 촬영/업로드",
-    snapPhoto:"📷 불량 사진 촬영",pickPhoto:"🖼️ 갤러리에서 선택",clearPhoto:"사진 삭제",noPhoto:"선택된 사진이 없습니다.",
-    photoReady:(w,h,hint)=>`사진 준비 완료 (${w}×${h}px) · ${hint}`,
-    lblPrevFull:"원본 전체 사진",lblPrevZoom:"중앙 영역 선명 확대 (Auto Zoom)",
-    lblAiDesc:"상세 증상 설명 / 화면 알람 코드 (사진 첨부 시 생략 가능)",
-    aiDescPh:"현장 증상을 입력하거나 촬영된 사진으로 바로 분석을 실행하세요...",
-    lblAiComp:"부품 코드 / 스텐실 / 존(Zone)",lblAiFreq:"발생 빈도",
-    freqCont:"지속 발생 (라인 정지)",freqInt:"간헐적 / 불규칙 발생",freqChg:"모델 변경 후 발생 (Changeover)",
-    runAi:"사진 스캔 및 불량 원인 진단",
+    causePrefix:"주요 원인",aiHeading:"SMT 엔지니어 AI 채팅",
+    resetChat:"대화 지우기",clearPhoto:"사진 삭제",
+    photoReady:(w,h,hint)=>`사진 (${w}×${h}px) · ${hint}`,
+    aiDescPh:"설비 알람, 공정 조건 질문 또는 사진을 보내세요...",
+    runAi:"전송",
+    chatWelcome:(br,mo)=>`안녕하세요! SMT 엔지니어링 AI 어시스턴트입니다. 현재 **${br} ${mo}** 설비가 선택되어 있습니다. 알람 코드, 증상 또는 사진을 보내주시면 단계별로 해결을 도와드리겠습니다.`,
     t1Title:"1. 진공 압력 단위 변환기 (Vacuum)",t1LblVal:"측정값",t1LblUnit:"입력 단위",
     t2Title:"2. 릴 잔여 부품 수량 계산기 (Reel)",t2LblD:"외경 D (mm)",t2LblSmallD:"코어 내경 d (mm)",t2LblPitch:"테이프 피치 Pitch (mm)",
     t3Title:"3. 택타임(Tact Time), 라인 밸런스 및 장착 압력 (월간 플랜)",t4Title:"4. SMD 칩 사이즈 및 권장 노즐(Nozzle) 기준표",
     logFormTitle:"교대 근무 설비 보전 / 트러블슈팅 일지",lblLogLine:"라인 / 설비 위치",lblLogCode:"알람 코드 / 불량 현상",
     lblLogFix:"조치 내용 및 교체 부품",lblLogDown:"정지 시간 (분)",btnAddLog:"보전 일지에 저장",
-    logHistTitle:"조치 이력",navLookup:"알람 조회",navAi:"AI 진단",navTools:"SMT 도구",navLog:"보전 일지",
+    logHistTitle:"조치 이력",navLookup:"알람 조회",navAi:"AI 채팅",navTools:"SMT 도구",navLog:"보전 일지",
     close:"닫기",subTitle:"월간 플랜 페이지 열기",addErrTitle:"현장 실전 알람 사례 추가",
     lblAeCode:"알람 코드",lblAeCat:"분류",lblAeTitle:"불량명 / 알람 메시지",
     lblAeCause:"주요 원인 (줄바꿈으로 구분)",lblAeFix:"조치 절차 (줄바꿈으로 구분)",
@@ -528,32 +502,32 @@ const VARIANT_LABELS = {
 
 const AI_QUICK_I18N = {
   vi:{
-    Printer:["Thiếu kem pad 0201","Cầu kem chân IC","Lỗi đọc Fiducial","Lem kem mặt dưới Stencil"],
-    SPI:["Báo thiếu thể tích <65%","Báo cầu kem Bridge","Lệch Offset X/Y cao","Nhiều False Call"],
+    Printer:["Thiếu kem pad 0201","Cầu kem chân IC","Lỗi đọc Fiducial","Chỉnh lực dao gạt chuẩn?"],
+    SPI:["Thiếu thể tích <65%","Báo cầu kem Bridge","Lệch Offset X/Y cao","Giảm False Call SPI?"],
     Mounter:["Hút chân không yếu","Lỗi camera nhận linh kiện","Gắn dựng đứng Tombstone","Feeder không tiến băng"],
-    Reflow:["Nhiệt Zone không lên","Hàn lạnh Cold Joint","Bắn bi thiếc Solder Ball","Kẹt PCB trong lò"],
-    AOI:["Báo lỗi giả quá nhiều","Lệch cực tính / Pin 1","Bong chân IC QFP","Lỗi đọc mã vạch PCB"]
+    Reflow:["Nhiệt Zone không lên","Hàn lạnh Cold Joint","Bắn bi thiếc Solder Ball","Chỉnh Profile SAC305?"],
+    AOI:["Báo lỗi giả quá nhiều","Lệch cực tính / Pin 1","Bong chân IC QFP","Chỉnh ROI giảm báo giả?"]
   },
   en:{
-    Printer:["Insufficient paste on 0201","IC lead solder bridging","Fiducial recognition failure","Stencil underside smearing"],
-    SPI:["Low solder volume <65%","SPI solder bridge alarm","High X/Y paste offset","Excessive SPI false calls"],
-    Mounter:["Low nozzle vacuum error","Component vision error","Chip tombstoning defect","Feeder tape advance jam"],
-    Reflow:["Zone heater temp drop","Cold solder joint","Solder balling defect","PCB conveyor jam in oven"],
-    AOI:["High AOI false call rate","Reversed polarity / Pin 1","QFP lifted IC lead","PCB barcode read error"]
+    Printer:["Insufficient paste 0201","IC lead bridging","Fiducial failure","Optimal squeegee pressure?"],
+    SPI:["Low volume <65%","SPI bridge alarm","High X/Y offset","Reduce SPI false calls?"],
+    Mounter:["Low nozzle vacuum","Component vision error","Chip tombstoning","Feeder tape jam"],
+    Reflow:["Zone temp drop","Cold solder joint","Solder balling","SAC305 profile setup?"],
+    AOI:["High false call rate","Reversed polarity","QFP lifted lead","Tune ROI for false calls?"]
   },
   zh:{
-    Printer:["0201焊盘少锡","IC引脚连锡桥接","Fiducial基准点识别失败","钢网底部渗锡脏污"],
-    SPI:["锡膏体积不足 <65%","SPI 桥接连锡报警","X/Y 印刷偏移过大","SPI 误报率过高"],
-    Mounter:["吸嘴真空负压不足","元件视觉识别失败","片式元件立碑 Tombstone","飞达 Feeder 进料卡带"],
-    Reflow:["温区加热温度上不去","冷焊 / 虚焊 Cold Joint","锡珠飞溅 Solder Ball","炉内卡板 Conveyor Jam"],
-    AOI:["AOI 误报率过高","极性反向 / Pin 1 错误","QFP 引脚翘起虚焊","PCB 条码读取失败"]
+    Printer:["0201焊盘少锡","IC引脚连锡","基准点识别失败","刮刀压力怎么调?"],
+    SPI:["体积不足 <65%","SPI 桥接报警","X/Y 偏移过大","如何降低 SPI 误报?"],
+    Mounter:["吸嘴真空不足","元件视觉识别失败","片式元件立碑","飞达进料卡带"],
+    Reflow:["温区温度上不去","冷焊 / 虚焊","锡珠飞溅","SAC305 炉温曲线设置?"],
+    AOI:["AOI 误报率过高","极性反向","QFP 引脚翘起","如何优化检测框?"]
   },
   ko:{
-    Printer:["0201 패드 납 부족","IC 리드 솔더 브릿지","Fiducial 마크 인식 불량","스텐실 하면 납 번짐"],
-    SPI:["납 체적 부족 <65%","SPI 브릿지 알람","X/Y 인쇄 오프셋 과다","SPI 가성 불량 과다"],
-    Mounter:["노즐 진공 압력 부족","부품 비전 인식 에러","칩 툼스톤(맨해튼) 불량","피더 테이프 이송 걸림"],
-    Reflow:["히터 존 온도 상승 불량","냉납 (Cold Joint)","솔더볼 (Solder Ball) 발생","리플로우 내부 PCB 걸림"],
-    AOI:["AOI 가성 불량 과다","극성 역삽 / Pin 1 오류","QFP 리드 들뜸 (Lifted Lead)","PCB 바코드 리딩 에러"]
+    Printer:["0201 패드 납 부족","IC 리드 브릿지","피듀셜 인식 불량","적정 스퀴지 압력은?"],
+    SPI:["체적 부족 <65%","SPI 브릿지 알람","X/Y 오프셋 과다","SPI 가성 불량 줄이는 법?"],
+    Mounter:["노즐 진공 부족","부품 비전 인식 에러","칩 툼스톤 불량","피더 테이프 걸림"],
+    Reflow:["히터 존 온도 저하","냉납 (Cold Joint)","솔더볼 발생","SAC305 프로파일 기준?"],
+    AOI:["AOI 가성 불량 과다","극성 역삽","QFP 리드 들뜸","검사 ROI 튜닝 방법?"]
   }
 };
 
@@ -630,6 +604,7 @@ function loadState() {
       notes: raw.notes || {},
       customErrors: raw.customErrors || {},
       logs: raw.logs || [],
+      chatHistory: Array.isArray(raw.chatHistory) ? raw.chatHistory : [],
       users: raw.users || [],
       currentUser: raw.currentUser || null,
       adminPass: raw.adminPass || DEFAULT_ADMIN.pass,
@@ -638,7 +613,7 @@ function loadState() {
   } catch (e) {
     return {
       lang: "vi", stage: "Mounter", brand: "Yamaha", model: "YRM20",
-      bookmarks: {}, notes: {}, customErrors: {}, logs: [],
+      bookmarks: {}, notes: {}, customErrors: {}, logs: [], chatHistory: [],
       users: [], currentUser: null, adminPass: DEFAULT_ADMIN.pass,
       subPlan: { price: 50000, zalo: "0988.888.888", bankName: "Vietcombank", bankAcc: "1022297739", bankOwner: "NGUYEN VIET THANG" }
     };
@@ -687,21 +662,9 @@ function applyLanguageUI() {
   document.querySelector(".acc-lbl-pro").textContent = tr.accPro;
   document.querySelector(".acc-lbl-bm").textContent = tr.accBm;
   document.getElementById("aiHeading").textContent = tr.aiHeading;
-  document.getElementById("lblAiQuick").textContent = tr.lblAiQuick;
-  document.getElementById("lblAiPhoto").textContent = tr.lblAiPhoto;
-  document.getElementById("btnSnapPhoto").textContent = tr.snapPhoto;
-  document.getElementById("btnPickPhoto").textContent = tr.pickPhoto;
+  document.getElementById("btnResetChat").textContent = tr.resetChat;
   document.getElementById("btnClearAiImg").textContent = tr.clearPhoto;
-  document.getElementById("lblPrevFull").textContent = tr.lblPrevFull;
-  document.getElementById("lblPrevZoom").textContent = tr.lblPrevZoom;
-  if (!aiImageDataUrl) document.getElementById("aiImgMeta").textContent = tr.noPhoto;
-  document.getElementById("lblAiDesc").textContent = tr.lblAiDesc;
   document.getElementById("aiInput").placeholder = tr.aiDescPh;
-  document.getElementById("lblAiComp").textContent = tr.lblAiComp;
-  document.getElementById("lblAiFreq").textContent = tr.lblAiFreq;
-  document.getElementById("optFreqCont").textContent = tr.freqCont;
-  document.getElementById("optFreqInt").textContent = tr.freqInt;
-  document.getElementById("optFreqChg").textContent = tr.freqChg;
   document.getElementById("btnRunAi").textContent = tr.runAi;
   document.getElementById("t1Title").textContent = tr.t1Title;
   document.getElementById("t1LblVal").textContent = tr.t1LblVal;
@@ -740,6 +703,7 @@ function applyLanguageUI() {
   refreshHeader();
   renderStageBar();
   onMachineChanged();
+  renderChat();
   calcVac();
   calcReel();
   renderProTools();
@@ -815,6 +779,7 @@ function onMachineChanged() {
   document.getElementById("aiCtx").textContent = t().aiCtx(getStageLabel(state.stage), state.brand, state.model);
   renderCatChips();
   renderAiQuickChips();
+  if (!state.chatHistory.length) renderChat();
   applyFilters();
 }
 
@@ -920,13 +885,23 @@ function openDetail(id) {
       <div class="row" style="margin-top:8px">
         <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? "★" : "☆"}</button>
         <div style="display:flex;gap:6px">
+          <button class="btn sm pri" onclick="askAiFromError('${e.id}')">💬 ${t().navAi}</button>
           <button class="btn sm" onclick="sendErrToLog('${e.id}')">+ ${t().navLog}</button>
-          <button class="btn sm pri" onclick="saveErrNote('${e.id}')">${t().btnAddLog}</button>
+          <button class="btn sm grn" onclick="saveErrNote('${e.id}')">OK</button>
         </div>
       </div>
     </div>
   `;
   document.getElementById("modDetail").classList.add("on");
+}
+
+function askAiFromError(id) {
+  const e = currentErrors.find(x => x.id === id);
+  if (!e) return;
+  closeModal("modDetail");
+  switchTab("secAi");
+  document.getElementById("aiInput").value = `${e.code}: ${e.title}`;
+  sendChatMsg();
 }
 
 function toggleBm(id) {
@@ -972,14 +947,55 @@ function saveCustomErr() {
   saveState(); closeModal("modAddErr"); onMachineChanged(); toast("OK");
 }
 
+/* CHAT CÙNG AI */
 function renderAiQuickChips() {
   const dict = AI_QUICK_I18N[state.lang] || AI_QUICK_I18N.vi;
   const list = dict[state.stage] || dict.Mounter;
   document.getElementById("aiQuickChips").innerHTML = list.map(q =>
-    `<button class="chip" onclick="document.getElementById('aiInput').value='${q.replace(/'/g, "\\'")}'">${q}</button>`
+    `<button class="chip" onclick="quickAskChat('${q.replace(/'/g, "\\'")}')">${q}</button>`
   ).join("");
   document.getElementById("aiModeTag").textContent = hasProAccess() ? "PRO" : "STD";
   document.getElementById("aiModeTag").className = `tag ${hasProAccess() ? "free" : "lock"}`;
+}
+
+function quickAskChat(text) {
+  document.getElementById("aiInput").value = text;
+  sendChatMsg();
+}
+
+function formatChatHtml(raw) {
+  return String(raw || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+    .replace(/\n/g, "<br>");
+}
+
+function renderChat(typing = false) {
+  const box = document.getElementById("chatBox");
+  if (!box) return;
+  const welcome = { role: "ai", text: t().chatWelcome(state.brand, state.model), time: "" };
+  const msgs = state.chatHistory.length ? state.chatHistory : [welcome];
+  box.innerHTML = msgs.map(m => {
+    const isUser = m.role === "user";
+    const meta = isUser ? `Bạn ${m.time ? "· " + m.time : ""}` : `SMT AI (${m.machine || state.brand + " " + state.model}) ${m.time ? "· " + m.time : ""}`;
+    return `
+      <div class="msg ${isUser ? "user" : "ai"}">
+        <div class="msg-meta">${meta}</div>
+        <div>${formatChatHtml(m.text)}</div>
+        ${m.img ? `<img class="msg-img" src="${m.img}" alt="Attachment">` : ""}
+      </div>
+    `;
+  }).join("") + (typing ? `<div class="msg ai"><div class="msg-meta">SMT AI</div><div class="muted">Đang phân tích dữ liệu...</div></div>` : "");
+  box.scrollTop = box.scrollHeight;
+}
+
+function resetChat() {
+  state.chatHistory = [];
+  saveState();
+  clearAiImage();
+  renderChat();
 }
 
 function triggerAiPhoto(useCamera) {
@@ -1003,10 +1019,10 @@ function analyzeImageVisualFeatures(ctx, w, h) {
   const isScreen = (uiBlueGreyPx / total) > 0.12 || ((beigeFramePx / total) > 0.18 && (greenMaskPx / total) < 0.08) || (darkPx / total > 0.45);
   const visualType = isScreen ? "machine_screen" : ((greenMaskPx / total) > 0.12 ? "pcb_solder" : "defect_photo");
   const hints = {
-    vi: visualType === "machine_screen" ? "Nhận diện màn hình cảnh báo máy (HMI Screen)" : "Đã quét vùng chi tiết lỗi SMT",
-    en: visualType === "machine_screen" ? "Machine HMI alarm screen detected" : "SMT defect region scanned",
-    zh: visualType === "machine_screen" ? "已识别设备报警屏幕 (HMI Screen)" : "已完成 SMT 缺陷区域扫描",
-    ko: visualType === "machine_screen" ? "설비 알람 HMI 화면 감지됨" : "SMT 불량 영역 스캔 완료"
+    vi: visualType === "machine_screen" ? "Màn hình cảnh báo máy (HMI)" : "Ảnh chi tiết lỗi SMT",
+    en: visualType === "machine_screen" ? "Machine HMI alarm screen" : "SMT defect photo",
+    zh: visualType === "machine_screen" ? "设备报警屏幕 (HMI)" : "SMT 缺陷照片",
+    ko: visualType === "machine_screen" ? "설비 알람 화면 (HMI)" : "SMT 불량 사진"
   };
   return { visualType, hintText: hints[state.lang] || hints.vi };
 }
@@ -1026,7 +1042,7 @@ function buildEnhancedCenterCrop(img, srcW, srcH) {
   return zCanvas.toDataURL("image/jpeg", 0.9);
 }
 
-function compressAiImage(file, maxSide = 1440, quality = 0.88) {
+function compressAiImage(file, maxSide = 1280, quality = 0.85) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("File read error"));
@@ -1056,46 +1072,95 @@ function compressAiImage(file, maxSide = 1440, quality = 0.88) {
 
 function clearAiImage() {
   aiImageDataUrl = ""; aiZoomDataUrl = ""; aiImageAnalysis = null;
-  document.getElementById("aiImage").value = "";
-  document.getElementById("aiImgPreviewWrap").style.display = "none";
-  document.getElementById("aiZoomPreviewBox").style.display = "none";
-  document.getElementById("btnClearAiImg").style.display = "none";
-  document.getElementById("aiImgMeta").textContent = t().noPhoto;
+  const inp = document.getElementById("aiImage");
+  if (inp) inp.value = "";
+  const wrap = document.getElementById("aiImgPreviewWrap");
+  if (wrap) wrap.style.display = "none";
 }
 
-async function runAiDiag() {
-  const txt = document.getElementById("aiInput").value.trim();
-  const comp = document.getElementById("aiComp").value.trim() || "Standard";
-  const freq = document.getElementById("aiFreq").value;
-  if (!txt && !aiImageDataUrl) { toast(t().lblAiDesc); return; }
+async function sendChatMsg() {
+  const inp = document.getElementById("aiInput");
+  const txt = inp.value.trim();
+  if (!txt && !aiImageDataUrl) return;
+
+  const now = new Date();
+  const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  const attachedFull = aiImageDataUrl;
+  const attachedPrimary = (aiImageAnalysis && aiImageAnalysis.visualType === "machine_screen" && aiZoomDataUrl) ? aiZoomDataUrl : aiImageDataUrl;
+  const userText = txt || "[Gửi ảnh chẩn đoán]";
+
+  state.chatHistory.push({
+    role: "user",
+    text: userText,
+    img: attachedFull || "",
+    machine: `${state.brand} ${state.model}`,
+    time: timeStr
+  });
+  if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
+  saveState();
+
+  inp.value = "";
+  clearAiImage();
+  renderChat(true);
 
   const btn = document.getElementById("btnRunAi");
-  const resBox = document.getElementById("aiResult");
   if (btn) btn.disabled = true;
-  resBox.innerHTML = `<div class="card"><p class="muted">Gemini Vision AI (${state.brand} ${state.model})...</p></div>`;
+
+  const recentContext = state.chatHistory.slice(-6).map(m => `${m.role === "user" ? "Technician" : "SMT AI"}: ${m.text}`).join("\n");
+  const prompt = `You are a Senior SMT Process & Equipment Engineer.
+Current Machine: Stage=${state.stage}, Brand=${state.brand}, Model=${state.model}.
+Language to reply in: ${state.lang}.
+Recent conversation history:
+${recentContext}
+
+Respond directly, practically, and concisely to the technician's latest message (and attached image if provided). Give exact parameter checks, root causes, and step-by-step troubleshooting.`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
-  const primaryImage = (aiImageAnalysis && aiImageAnalysis.visualType === "machine_screen" && aiZoomDataUrl) ? aiZoomDataUrl : aiImageDataUrl;
-  const prompt = `Senior SMT Engineer (${state.stage} - ${state.brand} ${state.model}). Analyze attached HMI screen or PCB defect image and operator note: "${txt || "(From photo)"}". Component/Zone: ${comp}, Frequency: ${freq}. Reply in ${state.lang} with 1. Detected Alarm/Defect, 2. Root Causes, 3. Step-by-step Fix.`;
 
   try {
     const resp = await fetch(AI_WORKER_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
-      body: JSON.stringify({ imageDataUrl: primaryImage, image: primaryImage, fullImageDataUrl: aiImageDataUrl, zoomImageDataUrl: aiZoomDataUrl, prompt, stage: state.stage, brand: state.brand, model: state.model, comp, freq, lang: state.lang })
+      body: JSON.stringify({
+        imageDataUrl: attachedPrimary,
+        image: attachedPrimary,
+        fullImageDataUrl: attachedFull,
+        zoomImageDataUrl: attachedPrimary,
+        prompt,
+        stage: state.stage,
+        brand: state.brand,
+        model: state.model,
+        lang: state.lang
+      })
     });
     const rawText = await resp.text();
     const data = rawText ? JSON.parse(rawText) : {};
     if (!resp.ok || !data.reply) throw new Error(data.error || `HTTP ${resp.status}`);
-    const safeReply = String(data.reply).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\*\*(.*?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
-    resBox.innerHTML = `<div class="card"><div class="row"><strong style="color:#38bdf8">Gemini Vision · ${state.brand} ${state.model}</strong><span class="tag free">AI OK</span></div><div class="kv"><div style="font-size:13px;line-height:1.55">${safeReply}</div></div></div>`;
+
+    state.chatHistory.push({
+      role: "ai",
+      text: String(data.reply),
+      machine: `${state.brand} ${state.model}`,
+      time: timeStr
+    });
   } catch (err) {
-    const fallback = currentErrors.slice(0, 2);
-    resBox.innerHTML = `<div class="card"><div class="row"><strong style="color:#38bdf8">${state.brand} ${state.model}</strong><span class="tag lock">${err?.message || "Offline"}</span></div>${fallback.map(m => `<div class="kv"><div class="kvt">${m.code} — ${m.cat}</div><ul class="list">${m.fixes.map(f => `<li>${f}</li>`).join("")}</ul></div>`).join("")}</div>`;
+    const fallback = currentErrors[0];
+    const offlineReply = fallback
+      ? `⚠️ Kết nối AI tạm gián đoạn (${err?.message || "Offline"}). Gợi ý nhanh cho **${state.brand} ${state.model}** (${fallback.code}):\n• ${fallback.fixes.join("\n• ")}`
+      : `⚠️ Kết nối AI tạm gián đoạn (${err?.message || "Offline"}). Vui lòng kiểm tra mạng và thử lại.`;
+    state.chatHistory.push({
+      role: "ai",
+      text: offlineReply,
+      machine: `${state.brand} ${state.model}`,
+      time: timeStr
+    });
   } finally {
     clearTimeout(timer);
+    if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
+    saveState();
+    renderChat(false);
     if (btn) btn.disabled = false;
   }
 }
@@ -1176,6 +1241,7 @@ function refreshHeader() {
 function switchTab(tabId) {
   document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", s.id === tabId));
   document.querySelectorAll(".nbtn").forEach(b => b.classList.toggle("on", b.dataset.tab === tabId));
+  if (tabId === "secAi") renderChat();
   if (tabId === "secTools") { calcVac(); calcReel(); renderProTools(); }
   if (tabId === "secLog") renderLogs();
 }
@@ -1189,18 +1255,15 @@ document.getElementById("inpSearch").addEventListener("input", () => { clearTime
 document.getElementById("catChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; activeCat = b.dataset.cat; pageLimit = 20; renderCatChips(); applyFilters(); });
 document.getElementById("accChips").addEventListener("click", e => { const b = e.target.closest("[data-acc]"); if (!b) return; activeAcc = b.dataset.acc; pageLimit = 20; document.querySelectorAll("#accChips .chip").forEach(c => c.classList.toggle("on", c.dataset.acc === activeAcc)); applyFilters(); });
 document.getElementById("errList").addEventListener("click", e => { const card = e.target.closest("[data-eid]"); if (card) openDetail(card.dataset.eid); });
+document.getElementById("aiInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChatMsg(); } });
 document.getElementById("aiImage").addEventListener("change", async e => {
   const file = e.target.files?.[0];
   if (!file) { clearAiImage(); return; }
-  document.getElementById("aiImgMeta").textContent = "...";
   try {
-    const res = await compressAiImage(file, 1440, 0.88);
+    const res = await compressAiImage(file, 1280, 0.85);
     aiImageDataUrl = res.dataUrl; aiZoomDataUrl = res.zoomDataUrl; aiImageAnalysis = res.visual;
     document.getElementById("aiImgPreview").src = aiImageDataUrl;
-    document.getElementById("aiZoomPreview").src = aiZoomDataUrl;
-    document.getElementById("aiZoomPreviewBox").style.display = "block";
     document.getElementById("aiImgPreviewWrap").style.display = "block";
-    document.getElementById("btnClearAiImg").style.display = "inline-flex";
     document.getElementById("aiImgMeta").textContent = t().photoReady(res.width, res.height, res.visual.hintText);
     toast(res.visual.hintText);
   } catch (err) { clearAiImage(); toast(err.message || "Error"); }
