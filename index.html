@@ -18,6 +18,7 @@ button{cursor:pointer;border:none;background:none}
 .bsub{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hacts{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .pill{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap}
+.pill.lang{background:#0f172a;border-color:#334155;color:#38bdf8;padding:6px 8px}
 .pill.pro{background:#172554;border-color:#1d4ed8;color:#93c5fd}
 .pill.vip{background:#064e3b;border-color:#059669;color:#6ee7b7}
 .pill.adm{background:#3b0764;border-color:#7e22ce;color:#e9d5ff}
@@ -88,6 +89,8 @@ button{cursor:pointer;border:none;background:none}
 .muted{color:#94a3b8;font-size:12px}
 .bankrow{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #1e293b;font-size:13px}
 .bankrow:last-child{border-bottom:none}
+.qrbox{margin-top:10px;padding:10px;border-radius:8px;border:1px solid #1e3a5f;background:#09111e;text-align:center}
+.qrbox img{width:176px;height:176px;max-width:100%;border-radius:8px;background:#ffffff;padding:6px;margin:8px auto;display:block}
 </style>
 </head>
 <body>
@@ -101,6 +104,7 @@ button{cursor:pointer;border:none;background:none}
       </div>
     </div>
     <div class="hacts">
+      <button class="pill lang" id="btnLangTop" onclick="toggleLang()" title="Đổi ngôn ngữ / Switch language">EN</button>
       <button class="pill pro" id="btnSubTop" onclick="openSubModal()">Gói 50k/tháng</button>
       <button class="pill" id="btnAccTop" onclick="openAuthModal()">Tài khoản</button>
     </div>
@@ -111,19 +115,19 @@ button{cursor:pointer;border:none;background:none}
   <div class="card">
     <div class="grid2">
       <div>
-        <label class="lbl">Hãng sản xuất (<span id="brandCount">0</span> hãng)</label>
+        <label class="lbl" id="lblBrand">Hãng sản xuất (<span id="brandCount">0</span> hãng)</label>
         <select class="sel" id="selBrand"></select>
       </div>
       <div>
-        <label class="lbl">Dòng / Loại máy (<span id="modelCount">0</span> máy)</label>
+        <label class="lbl" id="lblModel">Dòng / Loại máy (<span id="modelCount">0</span> máy)</label>
         <select class="sel" id="selModel"></select>
       </div>
     </div>
     <div class="row" style="margin-top:8px">
       <span class="muted" id="machineMeta">Đang chọn: Mounter · Yamaha YRM20</span>
       <div style="display:flex;gap:6px">
-        <button class="btn sm" onclick="saveDefaultMachine()">Lưu máy mặc định</button>
-        <button class="btn sm pri" onclick="openAddErrModal()">+ Thêm lỗi</button>
+        <button class="btn sm" id="btnSaveMachine" onclick="saveDefaultMachine()">Lưu máy mặc định</button>
+        <button class="btn sm pri" id="btnOpenAddErr" onclick="openAddErrModal()">+ Thêm lỗi</button>
       </div>
     </div>
   </div>
@@ -133,14 +137,14 @@ button{cursor:pointer;border:none;background:none}
     <div class="card">
       <div class="row" style="gap:6px">
         <input class="inp" id="inpSearch" placeholder="Tìm mã lỗi, triệu chứng (vd: vacuum, nozzle, tomb, bridge, fiducial...)" style="flex:1">
-        <button class="btn sm" onclick="clearSearch()">Xóa</button>
+        <button class="btn sm" id="btnClearSearch" onclick="clearSearch()">Xóa</button>
       </div>
       <div class="chips" id="catChips"></div>
       <div class="chips" id="accChips">
-        <button class="chip on" data-acc="all">Tất cả (<span id="cntAll">0</span>)</button>
-        <button class="chip" data-acc="free">Miễn phí (<span id="cntFree">0</span>)</button>
-        <button class="chip" data-acc="pro">Gói Tháng 50k (<span id="cntPro">0</span>)</button>
-        <button class="chip" data-acc="bm">Đã lưu ★ (<span id="cntBm">0</span>)</button>
+        <button class="chip on" data-acc="all"><span class="acc-lbl-all">Tất cả</span> (<span id="cntAll">0</span>)</button>
+        <button class="chip" data-acc="free"><span class="acc-lbl-free">Miễn phí</span> (<span id="cntFree">0</span>)</button>
+        <button class="chip" data-acc="pro"><span class="acc-lbl-pro">Gói Tháng 50k</span> (<span id="cntPro">0</span>)</button>
+        <button class="chip" data-acc="bm"><span class="acc-lbl-bm">Đã lưu ★</span> (<span id="cntBm">0</span>)</button>
       </div>
     </div>
 
@@ -154,19 +158,19 @@ button{cursor:pointer;border:none;background:none}
   <section class="sec" id="secAi">
     <div class="card">
       <div class="row">
-        <strong style="color:#f8fafc">AI Chụp & Chẩn đoán theo Công đoạn & Máy</strong>
+        <strong style="color:#f8fafc" id="aiHeading">AI Chụp & Chẩn đoán theo Công đoạn & Máy</strong>
         <span class="tag free" id="aiModeTag">TIÊU CHUẨN</span>
       </div>
       <p class="muted" style="margin-top:4px" id="aiCtx">Thiết bị đang phân tích: Mounter · Yamaha · YRM20</p>
       <div style="margin-top:8px">
-        <label class="lbl">Triệu chứng nhanh theo công đoạn</label>
+        <label class="lbl" id="lblAiQuick">Triệu chứng nhanh theo công đoạn</label>
         <div class="chips" id="aiQuickChips"></div>
       </div>
       <div style="margin-top:8px">
-        <label class="lbl">Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình máy</label>
+        <label class="lbl" id="lblAiPhoto">Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình máy</label>
         <div class="row" style="gap:6px">
-          <button class="btn sm pri" type="button" onclick="triggerAiPhoto(true)">📷 Chụp ảnh lỗi</button>
-          <button class="btn sm" type="button" onclick="triggerAiPhoto(false)">🖼️ Chọn ảnh từ máy</button>
+          <button class="btn sm pri" type="button" id="btnSnapPhoto" onclick="triggerAiPhoto(true)">📷 Chụp ảnh lỗi</button>
+          <button class="btn sm" type="button" id="btnPickPhoto" onclick="triggerAiPhoto(false)">🖼️ Chọn ảnh từ máy</button>
           <button class="btn sm red" type="button" id="btnClearAiImg" style="display:none" onclick="clearAiImage()">Xóa ảnh</button>
         </div>
         <input type="file" id="aiImage" accept="image/*" capture="environment" style="display:none">
@@ -176,16 +180,16 @@ button{cursor:pointer;border:none;background:none}
         </div>
       </div>
       <div style="margin-top:8px">
-        <label class="lbl">Mô tả chi tiết hiện tượng / Mã báo lỗi trên màn hình</label>
+        <label class="lbl" id="lblAiDesc">Mô tả chi tiết hiện tượng / Mã báo lỗi trên màn hình</label>
         <textarea class="txt" id="aiInput" placeholder="Nhập hiện tượng thực tế hoặc bấm phân tích trực tiếp ảnh vừa chụp..."></textarea>
       </div>
       <div class="grid2" style="margin-top:8px">
         <div>
-          <label class="lbl">Mã linh kiện / Stencil / Zone</label>
+          <label class="lbl" id="lblAiComp">Mã linh kiện / Stencil / Zone</label>
           <input class="inp" id="aiComp" placeholder="Vd: 0201, QFN-48, Stencil 0.1mm, Zone 7">
         </div>
         <div>
-          <label class="lbl">Tần suất xảy ra</label>
+          <label class="lbl" id="lblAiFreq">Tần suất xảy ra</label>
           <select class="sel" id="aiFreq">
             <option value="continuous">Liên tục (Dừng máy)</option>
             <option value="intermittent">Ngắt quãng / Ngẫu nhiên</option>
@@ -201,14 +205,14 @@ button{cursor:pointer;border:none;background:none}
   <!-- TAB 3: CÔNG CỤ SMT -->
   <section class="sec" id="secTools">
     <div class="card">
-      <strong style="color:#f8fafc">1. Quy đổi Áp suất Chân không (Vacuum)</strong>
+      <strong style="color:#f8fafc" id="t1Title">1. Quy đổi Áp suất Chân không (Vacuum)</strong>
       <div class="grid2" style="margin-top:8px">
         <div>
-          <label class="lbl">Giá trị đo được</label>
+          <label class="lbl" id="t1LblVal">Giá trị đo được</label>
           <input class="inp" type="number" id="vacVal" value="-65" oninput="calcVac()">
         </div>
         <div>
-          <label class="lbl">Đơn vị đầu vào</label>
+          <label class="lbl" id="t1LblUnit">Đơn vị đầu vào</label>
           <select class="sel" id="vacUnit" onchange="calcVac()">
             <option value="kpa">kPa (vd: -65)</option>
             <option value="mbar">mbar / hPa</option>
@@ -221,18 +225,18 @@ button{cursor:pointer;border:none;background:none}
     </div>
 
     <div class="card">
-      <strong style="color:#f8fafc">2. Tính lượng linh kiện còn lại trên cuộn (Reel)</strong>
+      <strong style="color:#f8fafc" id="t2Title">2. Tính lượng linh kiện còn lại trên cuộn (Reel)</strong>
       <div class="grid3" style="margin-top:8px">
         <div>
-          <label class="lbl">ĐK ngoài D (mm)</label>
+          <label class="lbl" id="t2LblD">ĐK ngoài D (mm)</label>
           <input class="inp" type="number" id="rD" value="145" oninput="calcReel()">
         </div>
         <div>
-          <label class="lbl">ĐK lõi d (mm)</label>
+          <label class="lbl" id="t2LblSmallD">ĐK lõi d (mm)</label>
           <input class="inp" type="number" id="rd" value="60" oninput="calcReel()">
         </div>
         <div>
-          <label class="lbl">Bước băng Pitch (mm)</label>
+          <label class="lbl" id="t2LblPitch">Bước băng Pitch (mm)</label>
           <select class="sel" id="rPitch" onchange="calcReel()">
             <option value="2">2 mm (0201/0402)</option>
             <option value="4" selected>4 mm (0603/0805)</option>
@@ -247,16 +251,16 @@ button{cursor:pointer;border:none;background:none}
 
     <div class="card">
       <div class="row">
-        <strong style="color:#f8fafc">3. Tact Time, Line Balance & Lực đặt (Gói Tháng)</strong>
+        <strong style="color:#f8fafc" id="t3Title">3. Tact Time, Line Balance & Lực đặt (Gói Tháng)</strong>
         <span class="tag lock" id="proToolTag">50K/THÁNG</span>
       </div>
       <div id="proToolBody" style="margin-top:8px"></div>
     </div>
 
     <div class="card">
-      <strong style="color:#f8fafc">4. Bảng tra kích thước Chip SMD & Nozzle gợi ý</strong>
+      <strong style="color:#f8fafc" id="t4Title">4. Bảng tra kích thước Chip SMD & Nozzle gợi ý</strong>
       <table class="tbl">
-        <thead><tr><th>Mã Inch</th><th>Metric</th><th>Kích thước (mm)</th><th>Nozzle chuẩn</th><th>Lực đặt</th></tr></thead>
+        <thead><tr><th>Inch</th><th>Metric</th><th>Size (mm)</th><th>Nozzle</th><th>Force</th></tr></thead>
         <tbody>
           <tr><td>01005</td><td>0402M</td><td>0.4 × 0.2</td><td>Ø0.25 / 0.3 mm</td><td>0.8–1.2 N</td></tr>
           <tr><td>0201</td><td>0603M</td><td>0.6 × 0.3</td><td>Ø0.35 / 0.4 mm</td><td>1.0–1.5 N</td></tr>
@@ -272,37 +276,37 @@ button{cursor:pointer;border:none;background:none}
   <!-- TAB 4: NHẬT KÝ SỬA CHỮA -->
   <section class="sec" id="secLog">
     <div class="card">
-      <strong style="color:#f8fafc">Ghi nhật ký bảo trì / Xử lý lỗi ca làm việc</strong>
+      <strong style="color:#f8fafc" id="logFormTitle">Ghi nhật ký bảo trì / Xử lý lỗi ca làm việc</strong>
       <div class="grid2" style="margin-top:8px">
         <div>
-          <label class="lbl">Line / Vị trí máy</label>
+          <label class="lbl" id="lblLogLine">Line / Vị trí máy</label>
           <input class="inp" id="logLine" placeholder="Vd: Line 03 - Mounter 2">
         </div>
         <div>
-          <label class="lbl">Mã lỗi / Hiện tượng</label>
+          <label class="lbl" id="lblLogCode">Mã lỗi / Hiện tượng</label>
           <input class="inp" id="logCode" placeholder="Vd: ERR-042 Vacuum Head 4">
         </div>
       </div>
       <div style="margin-top:8px">
-        <label class="lbl">Biện pháp đã khắc phục & Linh kiện thay thế</label>
+        <label class="lbl" id="lblLogFix">Biện pháp đã khắc phục & Linh kiện thay thế</label>
         <textarea class="txt" id="logFix" placeholder="Vd: Thay van điện từ SV4, vệ sinh filter chân không và hiệu chuẩn lại chiều cao Z..."></textarea>
       </div>
       <div class="grid2" style="margin-top:8px">
         <div>
-          <label class="lbl">Thời gian dừng máy (phút)</label>
+          <label class="lbl" id="lblLogDown">Thời gian dừng máy (phút)</label>
           <input class="inp" type="number" id="logDown" value="15">
         </div>
         <div style="display:flex;align-items:flex-end">
-          <button class="btn grn full" onclick="addLog()">Lưu vào Nhật ký</button>
+          <button class="btn grn full" id="btnAddLog" onclick="addLog()">Lưu vào Nhật ký</button>
         </div>
       </div>
     </div>
 
     <div class="card">
       <div class="row">
-        <strong style="color:#f8fafc">Lịch sử xử lý (<span id="logCount">0</span> bản ghi)</strong>
+        <strong style="color:#f8fafc"><span id="logHistTitle">Lịch sử xử lý</span> (<span id="logCount">0</span>)</strong>
         <select class="sel" id="logFilterStage" style="width:auto;padding:5px 8px;font-size:12px" onchange="renderLogs()">
-          <option value="ALL">Tất cả công đoạn</option>
+          <option value="ALL">All stages / Tất cả</option>
           <option value="Printer">Printer</option>
           <option value="SPI">SPI</option>
           <option value="Mounter">Mounter</option>
@@ -318,10 +322,10 @@ button{cursor:pointer;border:none;background:none}
 <!-- BOTTOM NAV -->
 <nav class="nav">
   <div class="navin">
-    <button class="nbtn on" data-tab="secLookup"><span class="nico">🔍</span><span>Tra cứu</span></button>
-    <button class="nbtn" data-tab="secAi"><span class="nico">🤖</span><span>AI Chẩn đoán</span></button>
-    <button class="nbtn" data-tab="secTools"><span class="nico">🛠️</span><span>Công cụ SMT</span></button>
-    <button class="nbtn" data-tab="secLog"><span class="nico">📋</span><span>Nhật ký</span></button>
+    <button class="nbtn on" data-tab="secLookup"><span class="nico">🔍</span><span id="navLookup">Tra cứu</span></button>
+    <button class="nbtn" data-tab="secAi"><span class="nico">🤖</span><span id="navAi">AI Chẩn đoán</span></button>
+    <button class="nbtn" data-tab="secTools"><span class="nico">🛠️</span><span id="navTools">Công cụ SMT</span></button>
+    <button class="nbtn" data-tab="secLog"><span class="nico">📋</span><span id="navLog">Nhật ký</span></button>
   </div>
 </nav>
 
@@ -330,7 +334,7 @@ button{cursor:pointer;border:none;background:none}
   <div class="mbox">
     <div class="mhdr">
       <div class="mtitle" id="mdTitle">Chi tiết mã lỗi</div>
-      <button class="btn sm" onclick="closeModal('modDetail')">Đóng</button>
+      <button class="btn sm btn-close-modal" onclick="closeModal('modDetail')">Đóng</button>
     </div>
     <div id="mdBody"></div>
   </div>
@@ -340,8 +344,8 @@ button{cursor:pointer;border:none;background:none}
 <div class="modal" id="modSub">
   <div class="mbox">
     <div class="mhdr">
-      <div class="mtitle">Gói Tháng SMT TECH AI Pro</div>
-      <button class="btn sm" onclick="closeModal('modSub')">Đóng</button>
+      <div class="mtitle" id="subModalTitle">Gói Tháng SMT TECH AI Pro</div>
+      <button class="btn sm btn-close-modal" onclick="closeModal('modSub')">Đóng</button>
     </div>
     <div id="subBody"></div>
   </div>
@@ -352,7 +356,7 @@ button{cursor:pointer;border:none;background:none}
   <div class="mbox">
     <div class="mhdr">
       <div class="mtitle" id="authTitle">Tài khoản Kỹ thuật viên</div>
-      <button class="btn sm" onclick="closeModal('modAuth')">Đóng</button>
+      <button class="btn sm btn-close-modal" onclick="closeModal('modAuth')">Đóng</button>
     </div>
     <div id="authBody"></div>
   </div>
@@ -362,32 +366,32 @@ button{cursor:pointer;border:none;background:none}
 <div class="modal" id="modAddErr">
   <div class="mbox">
     <div class="mhdr">
-      <div class="mtitle">Thêm lỗi thực tế vào kho máy</div>
-      <button class="btn sm" onclick="closeModal('modAddErr')">Đóng</button>
+      <div class="mtitle" id="addErrModalTitle">Thêm lỗi thực tế vào kho máy</div>
+      <button class="btn sm btn-close-modal" onclick="closeModal('modAddErr')">Đóng</button>
     </div>
     <div class="grid2">
       <div>
-        <label class="lbl">Mã lỗi</label>
+        <label class="lbl" id="lblAeCode">Mã lỗi</label>
         <input class="inp" id="aeCode" placeholder="Vd: ALM-2045">
       </div>
       <div>
-        <label class="lbl">Nhóm lỗi</label>
+        <label class="lbl" id="lblAeCat">Nhóm lỗi</label>
         <select class="sel" id="aeCat"></select>
       </div>
     </div>
     <div style="margin-top:8px">
-      <label class="lbl">Tên sự cố / Thông báo lỗi</label>
+      <label class="lbl" id="lblAeTitle">Tên sự cố / Thông báo lỗi</label>
       <input class="inp" id="aeTitle" placeholder="Vd: Lỗi nhận diện Fiducial mark trên PCB tối màu">
     </div>
     <div style="margin-top:8px">
-      <label class="lbl">Nguyên nhân chính (mỗi dòng 1 ý)</label>
+      <label class="lbl" id="lblAeCause">Nguyên nhân chính (mỗi dòng 1 ý)</label>
       <textarea class="txt" id="aeCause" placeholder="Đèn chiếu camera bẩn&#10;Ngưỡng Threshold chưa phù hợp"></textarea>
     </div>
     <div style="margin-top:8px">
-      <label class="lbl">Các bước khắc phục (mỗi dòng 1 bước)</label>
+      <label class="lbl" id="lblAeFix">Các bước khắc phục (mỗi dòng 1 bước)</label>
       <textarea class="txt" id="aeFix" placeholder="Lau sạch kính đèn Coaxial/Ring&#10;Chỉnh lại thông số Lighting và Fiducial ROI"></textarea>
     </div>
-    <button class="btn pri full" style="margin-top:10px" onclick="saveCustomErr()">Lưu vào danh sách máy này</button>
+    <button class="btn pri full" id="btnSaveCustomErr" style="margin-top:10px" onclick="saveCustomErr()">Lưu vào danh sách máy này</button>
   </div>
 </div>
 
@@ -396,6 +400,151 @@ button{cursor:pointer;border:none;background:none}
 <script>
 const AI_WORKER_URL = "https://smttechaipro.thangtx303.workers.dev";
 let aiImageDataUrl = "";
+
+const I18N = {
+  vi: {
+    htmlLang: "vi",
+    langBtn: "EN",
+    hdrSub: "5 Công đoạn · 31 Hãng · 100+ Máy",
+    lblBrand: "Hãng sản xuất",
+    lblModel: "Dòng / Loại máy",
+    machineMeta: (st, br, mo, cnt) => `Đang chọn: ${st} · ${br} ${mo} (${cnt} lỗi)`,
+    aiCtx: (lbl, br, mo) => `Thiết bị đang phân tích: ${lbl} · ${br} · ${mo}`,
+    saveMachine: "Lưu máy mặc định",
+    addErr: "+ Thêm lỗi",
+    searchPh: "Tìm mã lỗi, triệu chứng (vd: vacuum, nozzle, tomb, bridge, fiducial...)",
+    clear: "Xóa",
+    accAll: "Tất cả",
+    accFree: "Miễn phí",
+    accPro: "Gói Tháng 50k",
+    accBm: "Đã lưu ★",
+    loadMore: "Tải thêm lỗi",
+    loadMoreRem: (n) => `Tải thêm (${n} lỗi còn lại)`,
+    noErr: "Không tìm thấy lỗi phù hợp bộ lọc hiện tại.",
+    aiHeading: "AI Chụp & Chẩn đoán theo Công đoạn & Máy",
+    lblAiQuick: "Triệu chứng nhanh theo công đoạn",
+    lblAiPhoto: "Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình máy",
+    snapPhoto: "📷 Chụp ảnh lỗi",
+    pickPhoto: "🖼️ Chọn ảnh từ máy",
+    clearPhoto: "Xóa ảnh",
+    noPhoto: "Chưa chọn ảnh nào.",
+    photoReady: (w, h) => `Đã sẵn sàng ảnh (${w}×${h}px).`,
+    lblAiDesc: "Mô tả chi tiết hiện tượng / Mã báo lỗi trên màn hình",
+    aiDescPh: "Nhập hiện tượng thực tế hoặc bấm phân tích trực tiếp ảnh vừa chụp...",
+    lblAiComp: "Mã linh kiện / Stencil / Zone",
+    lblAiFreq: "Tần suất xảy ra",
+    runAi: "Phân tích ảnh & nguyên nhân lỗi",
+    t1Title: "1. Quy đổi Áp suất Chân không (Vacuum)",
+    t1LblVal: "Giá trị đo được",
+    t1LblUnit: "Đơn vị đầu vào",
+    t2Title: "2. Tính lượng linh kiện còn lại trên cuộn (Reel)",
+    t2LblD: "ĐK ngoài D (mm)",
+    t2LblSmallD: "ĐK lõi d (mm)",
+    t2LblPitch: "Bước băng Pitch (mm)",
+    t3Title: "3. Tact Time, Line Balance & Lực đặt (Gói Tháng)",
+    t4Title: "4. Bảng tra kích thước Chip SMD & Nozzle gợi ý",
+    logFormTitle: "Ghi nhật ký bảo trì / Xử lý lỗi ca làm việc",
+    lblLogLine: "Line / Vị trí máy",
+    lblLogCode: "Mã lỗi / Hiện tượng",
+    lblLogFix: "Biện pháp đã khắc phục & Linh kiện thay thế",
+    lblLogDown: "Thời gian dừng máy (phút)",
+    btnAddLog: "Lưu vào Nhật ký",
+    logHistTitle: "Lịch sử xử lý",
+    navLookup: "Tra cứu",
+    navAi: "AI Chẩn đoán",
+    navTools: "Công cụ SMT",
+    navLog: "Nhật ký",
+    close: "Đóng",
+    subTitle: "Gói Tháng SMT TECH AI Pro",
+    accTitle: "Tài khoản Kỹ thuật viên",
+    addErrTitle: "Thêm lỗi thực tế vào kho máy",
+    lblAeCode: "Mã lỗi",
+    lblAeCat: "Nhóm lỗi",
+    lblAeTitle: "Tên sự cố / Thông báo lỗi",
+    lblAeCause: "Nguyên nhân chính (mỗi dòng 1 ý)",
+    lblAeFix: "Các bước khắc phục (mỗi dòng 1 bước)",
+    btnSaveCustomErr: "Lưu vào danh sách máy này",
+    qrHeading: "Quét mã VietQR chuyển khoản 50.000 VNĐ",
+    btnConfirmVcb: "Tôi đã chuyển khoản 50.000đ",
+    vcbConfirmed: (c) => `Đã ghi nhận xác nhận với nội dung: <b>${c}</b>. Vui lòng giữ biên lai để đối soát kích hoạt gói Pro.`,
+    copied: (lbl) => `Đã sao chép ${lbl}`
+  },
+  en: {
+    htmlLang: "en",
+    langBtn: "VI",
+    hdrSub: "5 Stages · 31 Brands · 100+ Models",
+    lblBrand: "Manufacturer / Brand",
+    lblModel: "Machine Series / Model",
+    machineMeta: (st, br, mo, cnt) => `Selected: ${st} · ${br} ${mo} (${cnt} issues)`,
+    aiCtx: (lbl, br, mo) => `Analyzing: ${lbl} · ${br} · ${mo}`,
+    saveMachine: "Save Default",
+    addErr: "+ Add Issue",
+    searchPh: "Search error code, symptom (e.g. vacuum, nozzle, tomb, bridge, fiducial...)",
+    clear: "Clear",
+    accAll: "All",
+    accFree: "Free",
+    accPro: "Monthly 50k",
+    accBm: "Saved ★",
+    loadMore: "Load more",
+    loadMoreRem: (n) => `Load more (${n} remaining)`,
+    noErr: "No matching error codes found for current filters.",
+    aiHeading: "AI Photo & Diagnostic by Stage & Machine",
+    lblAiQuick: "Quick symptoms by stage",
+    lblAiPhoto: "Capture or upload SMT defect / machine screen photo",
+    snapPhoto: "📷 Take Photo",
+    pickPhoto: "🖼️ Choose Photo",
+    clearPhoto: "Remove",
+    noPhoto: "No photo selected.",
+    photoReady: (w, h) => `Photo ready (${w}×${h}px).`,
+    lblAiDesc: "Detailed symptom description / Screen error code",
+    aiDescPh: "Enter actual symptom or analyze the captured photo directly...",
+    lblAiComp: "Component / Stencil / Zone",
+    lblAiFreq: "Occurrence frequency",
+    runAi: "Analyze Photo & Root Cause",
+    t1Title: "1. Vacuum Pressure Converter",
+    t1LblVal: "Measured value",
+    t1LblUnit: "Input unit",
+    t2Title: "2. Remaining Reel Quantity Calculator",
+    t2LblD: "Outer dia D (mm)",
+    t2LblSmallD: "Hub dia d (mm)",
+    t2LblPitch: "Tape Pitch (mm)",
+    t3Title: "3. Tact Time, Line Balance & Placement Force (Monthly)",
+    t4Title: "4. SMD Chip Size & Recommended Nozzle Guide",
+    logFormTitle: "Shift Maintenance & Troubleshooting Log",
+    lblLogLine: "Line / Machine Station",
+    lblLogCode: "Error Code / Symptom",
+    lblLogFix: "Action Taken & Replaced Parts",
+    lblLogDown: "Downtime (minutes)",
+    btnAddLog: "Save to Log",
+    logHistTitle: "Service History",
+    navLookup: "Lookup",
+    navAi: "AI Diag",
+    navTools: "SMT Tools",
+    navLog: "Logs",
+    close: "Close",
+    subTitle: "SMT TECH AI Pro Monthly Plan",
+    accTitle: "Technician Account",
+    addErrTitle: "Add Custom Field Issue",
+    lblAeCode: "Error Code",
+    lblAeCat: "Category",
+    lblAeTitle: "Issue Title / Alarm Message",
+    lblAeCause: "Root Causes (one per line)",
+    lblAeFix: "Troubleshooting Steps (one per line)",
+    btnSaveCustomErr: "Save to this machine",
+    qrHeading: "Scan VietQR to transfer 50,000 VND",
+    btnConfirmVcb: "I have transferred 50,000 VND",
+    vcbConfirmed: (c) => `Confirmation noted with reference: <b>${c}</b>. Keep your receipt for Pro activation.`,
+    copied: (lbl) => `Copied ${lbl}`
+  }
+};
+
+const STAGE_LABELS_EN = {
+  Printer: "Printer (Solder Paste)",
+  SPI: "SPI (3D Paste Inspection)",
+  Mounter: "Mounter (Pick & Place)",
+  Reflow: "Reflow Oven",
+  AOI: "AOI / AXI"
+};
 
 const CATALOG = {
   Printer: {
@@ -514,6 +663,7 @@ function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
     return {
+      lang: raw.lang === "en" ? "en" : "vi",
       stage: raw.stage || "Mounter",
       brand: raw.brand || "Yamaha",
       model: raw.model || "YRM20",
@@ -537,6 +687,7 @@ function loadState() {
     };
   } catch (e) {
     return {
+      lang: "vi",
       stage: "Mounter", brand: "Yamaha", model: "YRM20",
       bookmarks: {}, notes: {}, customErrors: {}, logs: [],
       users: [], currentUser: null, adminPass: DEFAULT_ADMIN.pass,
@@ -553,6 +704,101 @@ function loadState() {
 
 function saveState() {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function t() {
+  return I18N[state.lang] || I18N.vi;
+}
+
+function getStageLabel(stageKey) {
+  if (state.lang === "en" && STAGE_LABELS_EN[stageKey]) return STAGE_LABELS_EN[stageKey];
+  return CATALOG[stageKey]?.label || stageKey;
+}
+
+function toggleLang() {
+  state.lang = state.lang === "vi" ? "en" : "vi";
+  saveState();
+  applyLanguageUI();
+  toast(state.lang === "en" ? "Switched to English" : "Đã chuyển sang Tiếng Việt");
+}
+
+function applyLanguageUI() {
+  const tr = t();
+  document.documentElement.lang = tr.htmlLang;
+  document.getElementById("btnLangTop").textContent = tr.langBtn;
+  document.getElementById("hdrSub").textContent = tr.hdrSub;
+  document.getElementById("btnSaveMachine").textContent = tr.saveMachine;
+  document.getElementById("btnOpenAddErr").textContent = tr.addErr;
+  document.getElementById("inpSearch").placeholder = tr.searchPh;
+  document.getElementById("btnClearSearch").textContent = tr.clear;
+
+  const allEl = document.querySelector(".acc-lbl-all");
+  const freeEl = document.querySelector(".acc-lbl-free");
+  const proEl = document.querySelector(".acc-lbl-pro");
+  const bmEl = document.querySelector(".acc-lbl-bm");
+  if (allEl) allEl.textContent = tr.accAll;
+  if (freeEl) freeEl.textContent = tr.accFree;
+  if (proEl) proEl.textContent = tr.accPro;
+  if (bmEl) bmEl.textContent = tr.accBm;
+
+  document.getElementById("aiHeading").textContent = tr.aiHeading;
+  document.getElementById("lblAiQuick").textContent = tr.lblAiQuick;
+  document.getElementById("lblAiPhoto").textContent = tr.lblAiPhoto;
+  document.getElementById("btnSnapPhoto").textContent = tr.snapPhoto;
+  document.getElementById("btnPickPhoto").textContent = tr.pickPhoto;
+  document.getElementById("btnClearAiImg").textContent = tr.clearPhoto;
+  if (!aiImageDataUrl) document.getElementById("aiImgMeta").textContent = tr.noPhoto;
+  document.getElementById("lblAiDesc").textContent = tr.lblAiDesc;
+  document.getElementById("aiInput").placeholder = tr.aiDescPh;
+  document.getElementById("lblAiComp").textContent = tr.lblAiComp;
+  document.getElementById("lblAiFreq").textContent = tr.lblAiFreq;
+  document.getElementById("btnRunAi").textContent = tr.runAi;
+
+  document.getElementById("t1Title").textContent = tr.t1Title;
+  document.getElementById("t1LblVal").textContent = tr.t1LblVal;
+  document.getElementById("t1LblUnit").textContent = tr.t1LblUnit;
+  document.getElementById("t2Title").textContent = tr.t2Title;
+  document.getElementById("t2LblD").textContent = tr.t2LblD;
+  document.getElementById("t2LblSmallD").textContent = tr.t2LblSmallD;
+  document.getElementById("t2LblPitch").textContent = tr.t2LblPitch;
+  document.getElementById("t3Title").textContent = tr.t3Title;
+  document.getElementById("t4Title").textContent = tr.t4Title;
+
+  document.getElementById("logFormTitle").textContent = tr.logFormTitle;
+  document.getElementById("lblLogLine").textContent = tr.lblLogLine;
+  document.getElementById("lblLogCode").textContent = tr.lblLogCode;
+  document.getElementById("lblLogFix").textContent = tr.lblLogFix;
+  document.getElementById("lblLogDown").textContent = tr.lblLogDown;
+  document.getElementById("btnAddLog").textContent = tr.btnAddLog;
+  document.getElementById("logHistTitle").textContent = tr.logHistTitle;
+
+  document.getElementById("navLookup").textContent = tr.navLookup;
+  document.getElementById("navAi").textContent = tr.navAi;
+  document.getElementById("navTools").textContent = tr.navTools;
+  document.getElementById("navLog").textContent = tr.navLog;
+
+  document.querySelectorAll(".btn-close-modal").forEach(b => { b.textContent = tr.close; });
+  document.getElementById("subModalTitle").textContent = tr.subTitle;
+  document.getElementById("addErrModalTitle").textContent = tr.addErrTitle;
+  document.getElementById("lblAeCode").textContent = tr.lblAeCode;
+  document.getElementById("lblAeCat").textContent = tr.lblAeCat;
+  document.getElementById("lblAeTitle").textContent = tr.lblAeTitle;
+  document.getElementById("lblAeCause").textContent = tr.lblAeCause;
+  document.getElementById("lblAeFix").textContent = tr.lblAeFix;
+  document.getElementById("btnSaveCustomErr").textContent = tr.btnSaveCustomErr;
+
+  const bCnt = document.getElementById("brandCount")?.textContent || "0";
+  const mCnt = document.getElementById("modelCount")?.textContent || "0";
+  document.getElementById("lblBrand").innerHTML = `${tr.lblBrand} (<span id="brandCount">${bCnt}</span>)`;
+  document.getElementById("lblModel").innerHTML = `${tr.lblModel} (<span id="modelCount">${mCnt}</span>)`;
+
+  refreshHeader();
+  renderStageBar();
+  onMachineChanged();
+  calcVac();
+  calcReel();
+  renderProTools();
+  renderLogs();
 }
 
 function isAdmin() {
@@ -579,11 +825,27 @@ function toast(msg) {
 }
 
 function copyText(txt, label) {
+  const msg = t().copied(label);
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => toast(`Đã sao chép ${label}`)).catch(() => toast(`Nội dung: ${txt}`));
+    navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => toast(`${msg}: ${txt}`));
   } else {
-    toast(`Nội dung: ${txt}`);
+    toast(`${msg}: ${txt}`);
   }
+}
+
+function buildVietQRUrl(transferNote, priceNum) {
+  const params = new URLSearchParams({
+    amount: String(priceNum || 50000),
+    addInfo: transferNote,
+    accountName: state.subPlan.bankOwner || "NGUYEN VIET THANG"
+  });
+  return `https://img.vietqr.io/image/VCB-${state.subPlan.bankAcc || "1022297739"}-compact2.png?${params.toString()}`;
+}
+
+function confirmVcbTransfer(note) {
+  const el = document.getElementById("vcbConfirmMsg");
+  if (el) el.innerHTML = t().vcbConfirmed(note);
+  toast(state.lang === "en" ? "Transfer confirmation noted" : "Đã ghi nhận xác nhận chuyển khoản");
 }
 
 function getTemplatesForStage(stage) {
@@ -637,7 +899,7 @@ function buildErrorsForMachine(stage, brand, model) {
 function renderStageBar() {
   const bar = document.getElementById("stageBar");
   bar.innerHTML = Object.keys(CATALOG).map(k =>
-    `<button class="stbtn ${state.stage === k ? "on" : ""}" data-stage="${k}">${CATALOG[k].label}</button>`
+    `<button class="stbtn ${state.stage === k ? "on" : ""}" data-stage="${k}">${getStageLabel(k)}</button>`
   ).join("");
 }
 
@@ -663,8 +925,8 @@ function onMachineChanged() {
   activeCat = "ALL";
   pageLimit = 20;
   currentErrors = buildErrorsForMachine(state.stage, state.brand, state.model);
-  document.getElementById("machineMeta").textContent = `Đang chọn: ${state.stage} · ${state.brand} ${state.model} (${currentErrors.length} lỗi)`;
-  document.getElementById("aiCtx").textContent = `Thiết bị đang phân tích: ${CATALOG[state.stage].label} · ${state.brand} · ${state.model}`;
+  document.getElementById("machineMeta").textContent = t().machineMeta(state.stage, state.brand, state.model, currentErrors.length);
+  document.getElementById("aiCtx").textContent = t().aiCtx(getStageLabel(state.stage), state.brand, state.model);
   renderCatChips();
   renderAiQuickChips();
   applyFilters();
@@ -672,13 +934,14 @@ function onMachineChanged() {
 
 function saveDefaultMachine() {
   saveState();
-  toast(`Đã lưu mặc định: ${state.brand} ${state.model}`);
+  toast(state.lang === "en" ? `Saved default: ${state.brand} ${state.model}` : `Đã lưu mặc định: ${state.brand} ${state.model}`);
 }
 
 function renderCatChips() {
   const cats = ["ALL", ...new Set(currentErrors.map(e => e.cat))];
+  const allTxt = state.lang === "en" ? "All groups" : "Tất cả nhóm";
   document.getElementById("catChips").innerHTML = cats.map(c =>
-    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${c === "ALL" ? "Tất cả nhóm" : c}</button>`
+    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${c === "ALL" ? allTxt : c}</button>`
   ).join("");
 }
 
@@ -715,9 +978,10 @@ function applyFilters() {
 function renderErrorList(proOk) {
   const box = document.getElementById("errList");
   const slice = filteredErrors.slice(0, pageLimit);
+  const tr = t();
 
   if (!slice.length) {
-    box.innerHTML = `<div class="card" style="text-align:center"><p class="muted">Không tìm thấy lỗi phù hợp bộ lọc hiện tại.</p></div>`;
+    box.innerHTML = `<div class="card" style="text-align:center"><p class="muted">${tr.noErr}</p></div>`;
     document.getElementById("moreWrap").style.display = "none";
     return;
   }
@@ -725,6 +989,14 @@ function renderErrorList(proOk) {
   box.innerHTML = slice.map(e => {
     const locked = e.pro && !proOk;
     const isBm = !!state.bookmarks[e.id];
+    const savedTag = state.lang === "en" ? "★ Saved" : "★ Đã lưu";
+    const lockTag = state.lang === "en" ? "🔒 Pro 50k" : "🔒 Gói 50k";
+    const openTag = state.lang === "en" ? "Open" : "Mở";
+    const lockSub = state.lang === "en"
+      ? "Upgrade to Monthly 50,000 VND plan to view full root causes & procedures."
+      : "Đăng ký Gói Tháng 50.000đ/tháng để xem toàn bộ nguyên nhân & quy trình xử lý chuyên sâu.";
+    const causeSub = state.lang === "en" ? `Top cause: ${e.causes[0]}` : `Nguyên nhân chính: ${e.causes[0]}`;
+
     return `
       <div class="item" data-eid="${e.id}">
         <div class="row">
@@ -733,12 +1005,12 @@ function renderErrorList(proOk) {
             <span class="muted">${e.cat}</span>
           </div>
           <div style="display:flex;align-items:center;gap:5px">
-            ${isBm ? `<span class="tag bm">★ Đã lưu</span>` : ""}
-            ${locked ? `<span class="tag lock">🔒 Gói 50k</span>` : `<span class="tag free">Mở</span>`}
+            ${isBm ? `<span class="tag bm">${savedTag}</span>` : ""}
+            ${locked ? `<span class="tag lock">${lockTag}</span>` : `<span class="tag free">${openTag}</span>`}
           </div>
         </div>
         <div class="ititle">${e.title}</div>
-        <div class="isub">${locked ? "Đăng ký Gói Tháng 50.000đ/tháng để xem toàn bộ nguyên nhân & quy trình xử lý chuyên sâu." : `Nguyên nhân chính: ${e.causes[0]}`}</div>
+        <div class="isub">${locked ? lockSub : causeSub}</div>
       </div>
     `;
   }).join("");
@@ -747,7 +1019,7 @@ function renderErrorList(proOk) {
   const wrap = document.getElementById("moreWrap");
   if (remain > 0) {
     wrap.style.display = "block";
-    document.getElementById("btnMore").textContent = `Tải thêm (${remain} lỗi còn lại)`;
+    document.getElementById("btnMore").textContent = tr.loadMoreRem(remain);
   } else {
     wrap.style.display = "none";
   }
@@ -770,7 +1042,7 @@ function openDetail(id) {
   const locked = e.pro && !hasProAccess();
   if (locked) {
     openSubModal();
-    toast("Mã lỗi chuyên sâu thuộc Gói Tháng 50.000đ/tháng");
+    toast(state.lang === "en" ? "Pro diagnostic requires Monthly Plan" : "Mã lỗi chuyên sâu thuộc Gói Tháng 50.000đ/tháng");
     return;
   }
   const isBm = !!state.bookmarks[e.id];
@@ -778,27 +1050,27 @@ function openDetail(id) {
   document.getElementById("mdTitle").textContent = `${e.code} · ${e.brand} ${e.model}`;
   document.getElementById("mdBody").innerHTML = `
     <div style="font-weight:700;color:#f8fafc;font-size:14px">${e.title}</div>
-    <div class="muted" style="margin-top:2px">Công đoạn: ${e.stage} · Nhóm: ${e.cat}</div>
+    <div class="muted" style="margin-top:2px">${state.lang === "en" ? "Stage" : "Công đoạn"}: ${e.stage} · ${state.lang === "en" ? "Group" : "Nhóm"}: ${e.cat}</div>
     <div class="kv">
-      <div class="kvt">Nguyên nhân thường gặp</div>
+      <div class="kvt">${state.lang === "en" ? "Common Causes" : "Nguyên nhân thường gặp"}</div>
       <ul class="list">${e.causes.map(c => `<li>${c}</li>`).join("")}</ul>
     </div>
     <div class="kv">
-      <div class="kvt">Các bước xử lý chuẩn kỹ thuật</div>
+      <div class="kvt">${state.lang === "en" ? "Troubleshooting Steps" : "Các bước xử lý chuẩn kỹ thuật"}</div>
       <ol class="list">${e.fixes.map(f => `<li>${f}</li>`).join("")}</ol>
     </div>
     <div class="kv">
-      <div class="kvt">Phân tích chuyên sâu & Phòng ngừa</div>
+      <div class="kvt">${state.lang === "en" ? "Deep Analysis & Prevention" : "Phân tích chuyên sâu & Phòng ngừa"}</div>
       <div style="font-size:13px;color:#cbd5e1">${e.deep}</div>
     </div>
     <div class="kv">
-      <div class="kvt">Ghi chú kinh nghiệm riêng của bạn</div>
-      <textarea class="txt" id="mdNoteInp" placeholder="Ghi lại thông số đã chỉnh thành công trên chuyền của bạn...">${note}</textarea>
+      <div class="kvt">${state.lang === "en" ? "Personal Notes" : "Ghi chú kinh nghiệm riêng của bạn"}</div>
+      <textarea class="txt" id="mdNoteInp" placeholder="${state.lang === "en" ? "Record parameters tuned on your line..." : "Ghi lại thông số đã chỉnh thành công trên chuyền của bạn..."}">${note}</textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? "★ Bỏ lưu" : "☆ Lưu dấu trang"}</button>
+        <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? (state.lang === "en" ? "★ Unsave" : "★ Bỏ lưu") : (state.lang === "en" ? "☆ Save" : "☆ Lưu dấu trang")}</button>
         <div style="display:flex;gap:6px">
-          <button class="btn sm" onclick="sendErrToLog('${e.id}')">+ Ghi Nhật ký</button>
-          <button class="btn sm pri" onclick="saveErrNote('${e.id}')">Lưu ghi chú</button>
+          <button class="btn sm" onclick="sendErrToLog('${e.id}')">${state.lang === "en" ? "+ To Log" : "+ Ghi Nhật ký"}</button>
+          <button class="btn sm pri" onclick="saveErrNote('${e.id}')">${state.lang === "en" ? "Save Note" : "Lưu ghi chú"}</button>
         </div>
       </div>
     </div>
@@ -812,14 +1084,14 @@ function toggleBm(id) {
   saveState();
   applyFilters();
   openDetail(id);
-  toast(state.bookmarks[id] ? "Đã lưu mã lỗi" : "Đã bỏ lưu mã lỗi");
+  toast(state.bookmarks[id] ? (state.lang === "en" ? "Saved" : "Đã lưu mã lỗi") : (state.lang === "en" ? "Unsaved" : "Đã bỏ lưu mã lỗi"));
 }
 
 function saveErrNote(id) {
   const val = document.getElementById("mdNoteInp").value.trim();
   if (val) state.notes[id] = val; else delete state.notes[id];
   saveState();
-  toast("Đã lưu ghi chú riêng");
+  toast(state.lang === "en" ? "Note saved" : "Đã lưu ghi chú riêng");
 }
 
 function sendErrToLog(id) {
@@ -829,11 +1101,11 @@ function sendErrToLog(id) {
   switchTab("secLog");
   document.getElementById("logCode").value = `${e.code} - ${e.title}`;
   document.getElementById("logFix").value = e.fixes[0] || "";
-  toast("Đã chuyển thông tin sang Nhật ký");
+  toast(state.lang === "en" ? "Sent to Maintenance Log" : "Đã chuyển thông tin sang Nhật ký");
 }
 
 function openAddErrModal() {
-  const cats = [...new Set(getTemplatesForStage(state.stage).map(t => t.cat)), "Khác"];
+  const cats = [...new Set(getTemplatesForStage(state.stage).map(t => t.cat)), state.lang === "en" ? "Other" : "Khác"];
   document.getElementById("aeCat").innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
   document.getElementById("aeCode").value = "";
   document.getElementById("aeTitle").value = "";
@@ -848,7 +1120,7 @@ function saveCustomErr() {
   const title = document.getElementById("aeTitle").value.trim();
   const causes = document.getElementById("aeCause").value.split("\n").map(s => s.trim()).filter(Boolean);
   const fixes = document.getElementById("aeFix").value.split("\n").map(s => s.trim()).filter(Boolean);
-  if (!title) { toast("Vui lòng nhập tên sự cố"); return; }
+  if (!title) { toast(state.lang === "en" ? "Please enter issue title" : "Vui lòng nhập tên sự cố"); return; }
 
   const key = `${state.stage}|${state.brand}|${state.model}`;
   if (!state.customErrors[key]) state.customErrors[key] = [];
@@ -859,7 +1131,7 @@ function saveCustomErr() {
     model: state.model,
     cat,
     code,
-    title: `[Tự thêm] ${title}`,
+    title: `[Custom] ${title}`,
     causes: causes.length ? causes : ["Chưa nhập nguyên nhân chi tiết"],
     fixes: fixes.length ? fixes : ["Kiểm tra thực tế tại chuyền"],
     pro: false,
@@ -868,7 +1140,7 @@ function saveCustomErr() {
   saveState();
   closeModal("modAddErr");
   onMachineChanged();
-  toast("Đã thêm lỗi mới vào máy");
+  toast(state.lang === "en" ? "Custom issue added" : "Đã thêm lỗi mới vào máy");
 }
 
 const AI_QUICK = {
@@ -884,7 +1156,9 @@ function renderAiQuickChips() {
   document.getElementById("aiQuickChips").innerHTML = list.map(q =>
     `<button class="chip" onclick="document.getElementById('aiInput').value='${q}'">${q}</button>`
   ).join("");
-  document.getElementById("aiModeTag").textContent = hasProAccess() ? "CHUYÊN SÂU PRO" : "TIÊU CHUẨN";
+  document.getElementById("aiModeTag").textContent = hasProAccess()
+    ? (state.lang === "en" ? "PRO DEEP" : "CHUYÊN SÂU PRO")
+    : (state.lang === "en" ? "STANDARD" : "TIÊU CHUẨN");
   document.getElementById("aiModeTag").className = `tag ${hasProAccess() ? "free" : "lock"}`;
 }
 
@@ -932,7 +1206,7 @@ function clearAiImage() {
   if (img) img.removeAttribute("src");
   if (wrap) wrap.style.display = "none";
   if (clrBtn) clrBtn.style.display = "none";
-  if (meta) meta.textContent = "Chưa chọn ảnh nào.";
+  if (meta) meta.textContent = t().noPhoto;
 }
 
 function renderLocalAiFallback(txt, comp, freq, extraErr = "") {
@@ -944,32 +1218,32 @@ function renderLocalAiFallback(txt, comp, freq, extraErr = "") {
   ).slice(0, 3);
 
   const fallback = matched.length ? matched : currentErrors.slice(0, 2);
-  const prob1 = freq === "after_changeover" ? "84% (Liên quan thiết lập chương trình / đồ gá sau đổi mã)" : freq === "continuous" ? "88% (Lỗi phần cứng / cảm biến / thông số trực tiếp)" : "76% (Dao động cơ khí / vật tư tiêu hao)";
+  const prob1 = freq === "after_changeover" ? "84% (Changeover / recipe setup)" : freq === "continuous" ? "88% (Hardware / sensor / direct setting)" : "76% (Mechanical / consumables)";
   const proOk = hasProAccess();
 
   document.getElementById("aiResult").innerHTML = `
     <div class="card">
       <div class="row">
-        <strong style="color:#38bdf8">Chẩn đoán nội bộ · ${state.brand} ${state.model}</strong>
-        <span class="tag lock">Dự phòng</span>
+        <strong style="color:#38bdf8">${state.lang === "en" ? "Local Diagnostic" : "Chẩn đoán nội bộ"} · ${state.brand} ${state.model}</strong>
+        <span class="tag lock">${state.lang === "en" ? "Fallback" : "Dự phòng"}</span>
       </div>
-      ${extraErr ? `<div class="muted" style="color:#fcd34d;margin-top:4px">Lưu ý: ${extraErr}</div>` : ""}
+      ${extraErr ? `<div class="muted" style="color:#fcd34d;margin-top:4px">${state.lang === "en" ? "Note" : "Lưu ý"}: ${extraErr}</div>` : ""}
       <div class="kv">
-        <div class="kvt">Đánh giá bối cảnh (${comp})</div>
-        <div style="font-size:13px">Xác suất nguyên nhân gốc: <b>${prob1}</b>. Công đoạn <b>${state.stage}</b> cần ưu tiên kiểm tra theo thứ tự từ vật tư tiêu hao → cảm biến → hiệu chuẩn cơ khí.</div>
+        <div class="kvt">${state.lang === "en" ? "Context Assessment" : "Đánh giá bối cảnh"} (${comp})</div>
+        <div style="font-size:13px">${state.lang === "en" ? "Estimated root-cause probability" : "Xác suất nguyên nhân gốc"}: <b>${prob1}</b>.</div>
       </div>
       ${fallback.map((m, i) => `
         <div class="kv">
-          <div class="kvt">Khả năng #${i+1}: ${m.code} — ${m.cat}</div>
+          <div class="kvt">#${i+1}: ${m.code} — ${m.cat}</div>
           <div style="font-weight:600;margin-bottom:4px">${m.title}</div>
           <ul class="list">${m.fixes.map(f => `<li>${f}</li>`).join("")}</ul>
         </div>
       `).join("")}
       <div class="kv">
-        <div class="kvt">Phân tích chuyên sâu & Ngăn ngừa tái diễn</div>
+        <div class="kvt">${state.lang === "en" ? "Deep Analysis & Prevention" : "Phân tích chuyên sâu & Ngăn ngừa tái diễn"}</div>
         ${proOk
-          ? `<div style="font-size:13px;color:#6ee7b7">${fallback[0].deep} Kiểm tra thêm độ ổn định khí nén (0.50–0.55 MPa) và lưu thông số chuẩn vào Golden Recipe.</div>`
-          : `<div style="font-size:13px;color:#fcd34d">🔒 Mở Gói Tháng 50.000đ/tháng để xem khuyến nghị thông số định lượng, dung sai hiệu chuẩn và quy trình phòng ngừa tái diễn. <button class="btn sm amb" style="margin-top:6px" onclick="openSubModal()">Đăng ký mở khóa</button></div>`
+          ? `<div style="font-size:13px;color:#6ee7b7">${fallback[0].deep}</div>`
+          : `<div style="font-size:13px;color:#fcd34d">${state.lang === "en" ? "🔒 Unlock Monthly Plan (50,000 VND/mo) for quantitative calibration & prevention." : "🔒 Mở Gói Tháng 50.000đ/tháng để xem khuyến nghị thông số định lượng, dung sai hiệu chuẩn và quy trình phòng ngừa tái diễn."} <button class="btn sm amb" style="margin-top:6px" onclick="openSubModal()">${state.lang === "en" ? "Upgrade Now" : "Đăng ký mở khóa"}</button></div>`
         }
       </div>
     </div>
@@ -978,14 +1252,17 @@ function renderLocalAiFallback(txt, comp, freq, extraErr = "") {
 
 async function runAiDiag() {
   const txt = document.getElementById("aiInput").value.trim();
-  const comp = document.getElementById("aiComp").value.trim() || "Tiêu chuẩn";
+  const comp = document.getElementById("aiComp").value.trim() || "Standard";
   const freq = document.getElementById("aiFreq").value;
-  if (!txt && !aiImageDataUrl) { toast("Hãy chụp/chọn ảnh hoặc nhập mô tả lỗi"); return; }
+  if (!txt && !aiImageDataUrl) {
+    toast(state.lang === "en" ? "Please capture/select a photo or enter symptoms" : "Hãy chụp/chọn ảnh hoặc nhập mô tả lỗi");
+    return;
+  }
 
   const btn = document.getElementById("btnRunAi");
   const resBox = document.getElementById("aiResult");
   if (btn) btn.disabled = true;
-  resBox.innerHTML = `<div class="card"><p class="muted">Đang gửi ${aiImageDataUrl ? "ảnh + " : ""}dữ liệu tới Gemini (${state.brand} ${state.model})...</p></div>`;
+  resBox.innerHTML = `<div class="card"><p class="muted">${state.lang === "en" ? "Sending request to Gemini..." : "Đang gửi dữ liệu tới Gemini..."}</p></div>`;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 25000);
@@ -1002,7 +1279,8 @@ async function runAiDiag() {
         brand: state.brand,
         model: state.model,
         comp,
-        freq
+        freq,
+        lang: state.lang
       })
     });
 
@@ -1011,7 +1289,7 @@ async function runAiDiag() {
     try {
       data = rawText ? JSON.parse(rawText) : {};
     } catch (_) {
-      throw new Error(rawText.includes("524") ? "Cloudflare quá thời gian chờ (524)" : (rawText.slice(0, 140) || `HTTP ${resp.status}`));
+      throw new Error(rawText.includes("524") ? "Cloudflare timeout (524)" : (rawText.slice(0, 140) || `HTTP ${resp.status}`));
     }
 
     if (!resp.ok || !data.reply) {
@@ -1027,19 +1305,19 @@ async function runAiDiag() {
     resBox.innerHTML = `
       <div class="card">
         <div class="row">
-          <strong style="color:#38bdf8">Kết quả Gemini · ${state.brand} ${state.model}</strong>
+          <strong style="color:#38bdf8">Gemini · ${state.brand} ${state.model}</strong>
           <span class="tag free">Gemini Live</span>
         </div>
         <div class="kv">
-          <div class="kvt">Ngữ cảnh (${state.stage} · ${comp} · ${freq}${aiImageDataUrl ? " · Có ảnh" : ""})</div>
+          <div class="kvt">${state.stage} · ${comp} · ${freq}${aiImageDataUrl ? " · Photo" : ""}</div>
           <div style="font-size:13px;color:#e2e8f0">${safeReply}</div>
         </div>
       </div>
     `;
   } catch (err) {
     const msg = err?.name === "AbortError"
-      ? "Quá thời gian chờ 25 giây"
-      : (err?.message || "Không gọi được Worker");
+      ? (state.lang === "en" ? "Request timed out (25s)" : "Quá thời gian chờ 25 giây")
+      : (err?.message || "Worker error");
     renderLocalAiFallback(txt || comp, comp, freq, msg);
   } finally {
     clearTimeout(timer);
@@ -1060,10 +1338,14 @@ function calcVac() {
   const inhg = kpa / 3.38639;
   const mmhg = kpa / 0.133322;
   const ok = Math.abs(kpa) >= 55;
+  const statusMsg = ok
+    ? (state.lang === "en" ? "✓ Meets standard vacuum threshold (≥ 55 kPa)" : "✓ Đạt ngưỡng hút chuẩn cho đa số đầu Nozzle SMT (≥ 55 kPa)")
+    : (state.lang === "en" ? "⚠ Low vacuum (< 55 kPa): check filter/O-ring" : "⚠ Áp suất thấp (< 55 kPa): dễ rơi linh kiện, cần kiểm tra lọc/O-ring");
+
   document.getElementById("vacOut").innerHTML = `
     <div style="font-size:13px">
       <b>${kpa.toFixed(1)} kPa</b> = <b>${mbar.toFixed(0)} mbar</b> = <b>${inhg.toFixed(2)} inHg</b> = <b>${mmhg.toFixed(0)} mmHg</b>
-      <div style="margin-top:4px;color:${ok ? "#6ee7b7" : "#fca5a5"}">${ok ? "✓ Đạt ngưỡng hút chuẩn cho đa số đầu Nozzle SMT (≥ 55 kPa)" : "⚠ Áp suất thấp (< 55 kPa): dễ rơi linh kiện, cần kiểm tra lọc/O-ring"}</div>
+      <div style="margin-top:4px;color:${ok ? "#6ee7b7" : "#fca5a5"}">${statusMsg}</div>
     </div>
   `;
 }
@@ -1073,14 +1355,14 @@ function calcReel() {
   const d = parseFloat(document.getElementById("rd").value);
   const p = parseFloat(document.getElementById("rPitch").value);
   if (!D || !d || !p || D <= d) {
-    document.getElementById("reelOut").innerHTML = `<span class="muted">Đường kính ngoài D phải lớn hơn đường kính lõi d.</span>`;
+    document.getElementById("reelOut").innerHTML = `<span class="muted">${state.lang === "en" ? "Outer diameter D must be greater than hub d." : "Đường kính ngoài D phải lớn hơn đường kính lõi d."}</span>`;
     return;
   }
   const t = p <= 4 ? 0.45 : 0.65;
   const lenMm = (Math.PI * (D * D - d * d)) / (4 * t);
   const pcs = Math.floor(lenMm / p);
   document.getElementById("reelOut").innerHTML = `
-    <div style="font-size:13px">Ước tính còn khoảng <b style="color:#38bdf8;font-size:15px">${pcs.toLocaleString("vi-VN")} linh kiện</b> (chiều dài băng ~${(lenMm / 1000).toFixed(1)} m)</div>
+    <div style="font-size:13px">${state.lang === "en" ? "Estimated remaining" : "Ước tính còn khoảng"} <b style="color:#38bdf8;font-size:15px">${pcs.toLocaleString("vi-VN")} ${state.lang === "en" ? "pcs" : "linh kiện"}</b> (~${(lenMm / 1000).toFixed(1)} m)</div>
   `;
 }
 
@@ -1088,28 +1370,28 @@ function renderProTools() {
   const box = document.getElementById("proToolBody");
   const tag = document.getElementById("proToolTag");
   if (!hasProAccess()) {
-    tag.textContent = "50K/THÁNG";
+    tag.textContent = state.lang === "en" ? "50K/MO" : "50K/THÁNG";
     tag.className = "tag lock";
     box.innerHTML = `
-      <p class="muted">Tính toán CPH thực tế, cân bằng chuyền (Line Balance) và thời gian chạy hết lô hàng thuộc Gói Tháng 50.000đ/tháng.</p>
-      <button class="btn sm amb" style="margin-top:8px" onclick="openSubModal()">Đăng ký Gói 50.000đ/tháng</button>
+      <p class="muted">${state.lang === "en" ? "CPH, line balance & batch run time are included in the Monthly Plan." : "Tính toán CPH thực tế, cân bằng chuyền (Line Balance) và thời gian chạy hết lô hàng thuộc Gói Tháng 50.000đ/tháng."}</p>
+      <button class="btn sm amb" style="margin-top:8px" onclick="openSubModal()">${state.lang === "en" ? "Get Monthly Plan" : "Đăng ký Gói 50.000đ/tháng"}</button>
     `;
     return;
   }
-  tag.textContent = "ĐÃ MỞ KHÓA";
+  tag.textContent = state.lang === "en" ? "UNLOCKED" : "ĐÃ MỞ KHÓA";
   tag.className = "tag free";
   box.innerHTML = `
     <div class="grid3">
       <div>
-        <label class="lbl">Số điểm gắn / PCB</label>
+        <label class="lbl">${state.lang === "en" ? "Parts / PCB" : "Số điểm gắn / PCB"}</label>
         <input class="inp" type="number" id="ptParts" value="320" oninput="calcLine()">
       </div>
       <div>
-        <label class="lbl">Cycle Time máy chậm nhất (s)</label>
+        <label class="lbl">${state.lang === "en" ? "Bottleneck Cycle (s)" : "Cycle Time máy chậm nhất (s)"}</label>
         <input class="inp" type="number" id="ptCycle" value="24" oninput="calcLine()">
       </div>
       <div>
-        <label class="lbl">Số lượng PCB cần chạy</label>
+        <label class="lbl">${state.lang === "en" ? "Batch Qty (PCB)" : "Số lượng PCB cần chạy"}</label>
         <input class="inp" type="number" id="ptQty" value="1500" oninput="calcLine()">
       </div>
     </div>
@@ -1127,7 +1409,7 @@ function calcLine() {
   const hrs = (qty * cyc) / 3600;
   const el = document.getElementById("lineOut");
   if (el) {
-    el.innerHTML = `<div style="font-size:13px">Sản lượng lý thuyết: <b>${uph} PCB/giờ</b> · Tốc độ thực: <b>${cph.toLocaleString("vi-VN")} CPH</b> · Thời gian hoàn thành ${qty} bo: <b>${hrs.toFixed(2)} giờ</b></div>`;
+    el.innerHTML = `<div style="font-size:13px">UPH: <b>${uph} PCB/h</b> · <b>${cph.toLocaleString("vi-VN")} CPH</b> · ${state.lang === "en" ? "Est. time" : "Thời gian"}: <b>${hrs.toFixed(2)}h</b></div>`;
   }
 }
 
@@ -1136,7 +1418,7 @@ function addLog() {
   const code = document.getElementById("logCode").value.trim();
   const fix = document.getElementById("logFix").value.trim();
   const down = parseInt(document.getElementById("logDown").value, 10) || 0;
-  if (!code || !fix) { toast("Vui lòng nhập mã lỗi và cách khắc phục"); return; }
+  if (!code || !fix) { toast(state.lang === "en" ? "Enter error code and fix" : "Vui lòng nhập mã lỗi và cách khắc phục"); return; }
 
   const now = new Date();
   const time = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
@@ -1154,7 +1436,7 @@ function addLog() {
   document.getElementById("logCode").value = "";
   document.getElementById("logFix").value = "";
   renderLogs();
-  toast("Đã lưu nhật ký xử lý");
+  toast(state.lang === "en" ? "Log entry saved" : "Đã lưu nhật ký xử lý");
 }
 
 function renderLogs() {
@@ -1163,14 +1445,14 @@ function renderLogs() {
   document.getElementById("logCount").textContent = list.length;
   const box = document.getElementById("logList");
   if (!list.length) {
-    box.innerHTML = `<p class="muted" style="margin-top:8px">Chưa có bản ghi nào.</p>`;
+    box.innerHTML = `<p class="muted" style="margin-top:8px">${state.lang === "en" ? "No log records yet." : "Chưa có bản ghi nào."}</p>`;
     return;
   }
   box.innerHTML = list.map(l => `
     <div class="kv">
       <div class="row">
         <div><span class="code">${l.stage}</span> <b>${l.machine}</b> · <span class="muted">${l.line}</span></div>
-        <span class="muted">${l.time} (${l.down}p)</span>
+        <span class="muted">${l.time} (${l.down}m)</span>
       </div>
       <div style="font-weight:700;margin-top:4px;color:#f8fafc">${l.code}</div>
       <div style="font-size:13px;color:#cbd5e1;margin-top:2px">${l.fix}</div>
@@ -1182,58 +1464,67 @@ function openSubModal() {
   const pro = hasProAccess();
   const until = getActiveSubUntil();
   const days = pro && until ? Math.max(1, Math.ceil((until - Date.now()) / 86400000)) : 0;
-  const expStr = until ? new Date(until).toLocaleDateString("vi-VN") : "Chưa kích hoạt";
-  const price = Number(state.subPlan.price || 50000).toLocaleString("vi-VN");
-  const userTag = state.currentUser ? state.currentUser.email : "Chưa đăng nhập";
+  const expStr = until ? new Date(until).toLocaleDateString("vi-VN") : (state.lang === "en" ? "Not active" : "Chưa kích hoạt");
+  const priceNum = Number(state.subPlan.price || 50000);
+  const price = priceNum.toLocaleString("vi-VN");
+  const userTag = state.currentUser ? state.currentUser.email : (state.lang === "en" ? "Not signed in" : "Chưa đăng nhập");
   const transferNote = state.currentUser ? `SMT ${state.currentUser.email}` : "SMT + Email đăng ký của bạn";
   const zaloNum = (state.subPlan.zalo || "0988888888").replace(/\D/g, "");
+  const qrUrl = buildVietQRUrl(transferNote, priceNum);
+  const safeNoteArg = transferNote.replace(/'/g, "\\'");
 
   document.getElementById("subBody").innerHTML = `
     <div class="grid2">
-      <div class="stat"><b>${pro ? "ĐÃ MỞ PRO" : "GÓI MIỄN PHÍ"}</b><span>Trạng thái tài khoản</span></div>
-      <div class="stat"><b>${pro ? (isAdmin() ? "ADMIN VĨNH VIỄN" : `${days} ngày (${expStr})`) : "0 ngày"}</b><span>Thời hạn sử dụng</span></div>
+      <div class="stat"><b>${pro ? (state.lang === "en" ? "PRO ACTIVE" : "ĐÃ MỞ PRO") : (state.lang === "en" ? "FREE PLAN" : "GÓI MIỄN PHÍ")}</b><span>${state.lang === "en" ? "Account Status" : "Trạng thái tài khoản"}</span></div>
+      <div class="stat"><b>${pro ? (isAdmin() ? "ADMIN" : `${days}d (${expStr})`) : (state.lang === "en" ? "0 days" : "0 ngày")}</b><span>${state.lang === "en" ? "Validity" : "Thời hạn sử dụng"}</span></div>
     </div>
 
     <div class="kv">
-      <div class="kvt">Quyền lợi Gói Tháng (${price}đ / 30 ngày)</div>
+      <div class="kvt">${state.lang === "en" ? `Monthly Plan Benefits (${price} VND / 30 days)` : `Quyền lợi Gói Tháng (${price}đ / 30 ngày)`}</div>
       <ul class="list">
-        <li>Mở khóa toàn bộ <b>2.700+ mã lỗi SMT</b> của cả 5 công đoạn & 100+ dòng máy</li>
-        <li>Mở khóa phân tích <b>AI Chẩn đoán Chuyên sâu</b> & thông số hiệu chuẩn</li>
-        <li>Mở khóa công cụ tính <b>Tact Time, CPH & Line Balance</b></li>
+        <li>${state.lang === "en" ? "Unlock all <b>2,700+ SMT error codes</b> across 5 stages & 100+ models" : "Mở khóa toàn bộ <b>2.700+ mã lỗi SMT</b> của cả 5 công đoạn & 100+ dòng máy"}</li>
+        <li>${state.lang === "en" ? "Unlock <b>Deep AI Diagnostics</b> & calibration tolerances" : "Mở khóa phân tích <b>AI Chẩn đoán Chuyên sâu</b> & thông số hiệu chuẩn"}</li>
+        <li>${state.lang === "en" ? "Unlock <b>Tact Time, CPH & Line Balance</b> tools" : "Mở khóa công cụ tính <b>Tact Time, CPH & Line Balance</b>"}</li>
       </ul>
     </div>
 
     <div class="kv" style="border-color:#0284c7">
-      <div class="kvt">Thông tin chuyển khoản nâng cấp</div>
-      <div class="bankrow"><span class="muted">Ngân hàng:</span><b>${state.subPlan.bankName}</b></div>
+      <div class="kvt">${state.lang === "en" ? "Vietcombank Transfer Details" : "Thông tin chuyển khoản nâng cấp"}</div>
+      <div class="bankrow"><span class="muted">${state.lang === "en" ? "Bank" : "Ngân hàng"}:</span><b>${state.subPlan.bankName}</b></div>
       <div class="bankrow">
-        <span class="muted">Số tài khoản:</span>
+        <span class="muted">${state.lang === "en" ? "Account No." : "Số tài khoản"}:</span>
         <div>
           <b style="color:#38bdf8;font-size:14px">${state.subPlan.bankAcc}</b>
-          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${state.subPlan.bankAcc}','số tài khoản')">Copy</button>
+          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${state.subPlan.bankAcc}','${state.lang === "en" ? "account number" : "số tài khoản"}')">Copy</button>
         </div>
       </div>
-      <div class="bankrow"><span class="muted">Chủ tài khoản:</span><b>${state.subPlan.bankOwner}</b></div>
-      <div class="bankrow"><span class="muted">Số tiền:</span><b style="color:#6ee7b7">${price} VNĐ / 30 ngày</b></div>
+      <div class="bankrow"><span class="muted">${state.lang === "en" ? "Account Holder" : "Chủ tài khoản"}:</span><b>${state.subPlan.bankOwner}</b></div>
+      <div class="bankrow"><span class="muted">${state.lang === "en" ? "Amount" : "Số tiền"}:</span><b style="color:#6ee7b7">${price} VNĐ / 30 ${state.lang === "en" ? "days" : "ngày"}</b></div>
       <div class="bankrow">
-        <span class="muted">Nội dung CK:</span>
+        <span class="muted">${state.lang === "en" ? "Reference" : "Nội dung CK"}:</span>
         <div>
           <code class="code">${transferNote}</code>
-          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${transferNote}','nội dung CK')">Copy</button>
+          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${safeNoteArg}','${state.lang === "en" ? "transfer reference" : "nội dung CK"}')">Copy</button>
         </div>
+      </div>
+      <div class="qrbox">
+        <div style="font-size:12px;font-weight:700;color:#93c5fd">${t().qrHeading}</div>
+        <img src="${qrUrl}" alt="VietQR Vietcombank">
+        <button type="button" class="btn pri full" onclick="confirmVcbTransfer('${safeNoteArg}')">${t().btnConfirmVcb}</button>
+        <div id="vcbConfirmMsg" class="muted" style="margin-top:6px"></div>
       </div>
     </div>
 
     <div class="kv">
-      <div class="kvt">Quy trình kích hoạt tài khoản</div>
+      <div class="kvt">${state.lang === "en" ? "Activation Steps" : "Quy trình kích hoạt tài khoản"}</div>
       <ol class="list">
-        <li>Tạo tài khoản và đăng nhập trên app (Tài khoản hiện tại: <b>${userTag}</b>).</li>
-        <li>Chuyển khoản theo thông tin trên với nội dung ghi rõ <b>Email đăng ký</b>.</li>
-        <li>Gửi ảnh biên lai qua Zalo <b>${state.subPlan.zalo}</b> để Admin duyệt và cấp <b>+30 ngày</b> sử dụng.</li>
+        <li>${state.lang === "en" ? `Create & sign in to your account (Current: <b>${userTag}</b>).` : `Tạo tài khoản và đăng nhập trên app (Tài khoản hiện tại: <b>${userTag}</b>).`}</li>
+        <li>${state.lang === "en" ? "Transfer using the details above with your <b>registered email</b> in the reference." : "Chuyển khoản theo thông tin trên với nội dung ghi rõ <b>Email đăng ký</b>."}</li>
+        <li>${state.lang === "en" ? `Send receipt via Zalo <b>${state.subPlan.zalo}</b> for Admin approval (<b>+30 days</b>).` : `Gửi ảnh biên lai qua Zalo <b>${state.subPlan.zalo}</b> để Admin duyệt và cấp <b>+30 ngày</b> sử dụng.`}</li>
       </ol>
       <div class="grid2" style="margin-top:10px">
-        ${!state.currentUser ? `<button class="btn pri" onclick="closeModal('modSub');openAuthModal('reg')">Đăng ký tài khoản ngay</button>` : `<button class="btn" onclick="closeModal('modSub');openAuthModal()">Kiểm tra hồ sơ</button>`}
-        <a class="btn grn" href="https://zalo.me/${zaloNum}" target="_blank" rel="noopener">Gửi biên lai qua Zalo</a>
+        ${!state.currentUser ? `<button class="btn pri" onclick="closeModal('modSub');openAuthModal('reg')">${state.lang === "en" ? "Register Account" : "Đăng ký tài khoản ngay"}</button>` : `<button class="btn" onclick="closeModal('modSub');openAuthModal()">${state.lang === "en" ? "View Profile" : "Kiểm tra hồ sơ"}</button>`}
+        <a class="btn grn" href="https://zalo.me/${zaloNum}" target="_blank" rel="noopener">${state.lang === "en" ? "Send Receipt via Zalo" : "Gửi biên lai qua Zalo"}</a>
       </div>
     </div>
   `;
@@ -1243,39 +1534,39 @@ function openSubModal() {
 function openAuthModal(tab = "login") {
   const box = document.getElementById("authBody");
   if (state.currentUser) {
-    document.getElementById("authTitle").textContent = isAdmin() ? "Quản trị viên (Admin Panel)" : "Hồ sơ Kỹ thuật viên";
+    document.getElementById("authTitle").textContent = isAdmin() ? "Quản trị viên (Admin Panel)" : t().accTitle;
     box.innerHTML = renderLoggedInView();
     document.getElementById("modAuth").classList.add("on");
     return;
   }
 
-  document.getElementById("authTitle").textContent = "Đăng nhập / Đăng ký";
+  document.getElementById("authTitle").textContent = state.lang === "en" ? "Sign In / Register" : "Đăng nhập / Đăng ký";
   box.innerHTML = `
     <div class="chips" style="margin-top:0;margin-bottom:8px">
-      <button class="chip ${tab==='login'?'on':''}" onclick="openAuthModal('login')">Đăng nhập</button>
-      <button class="chip ${tab==='reg'?'on':''}" onclick="openAuthModal('reg')">Đăng ký</button>
-      <button class="chip ${tab==='forgot'?'on':''}" onclick="openAuthModal('forgot')">Quên mật khẩu</button>
+      <button class="chip ${tab==='login'?'on':''}" onclick="openAuthModal('login')">${state.lang === "en" ? "Sign In" : "Đăng nhập"}</button>
+      <button class="chip ${tab==='reg'?'on':''}" onclick="openAuthModal('reg')">${state.lang === "en" ? "Register" : "Đăng ký"}</button>
+      <button class="chip ${tab==='forgot'?'on':''}" onclick="openAuthModal('forgot')">${state.lang === "en" ? "Forgot Password" : "Quên mật khẩu"}</button>
     </div>
     ${tab === "login" ? `
-      <label class="lbl">Email hoặc Tên đăng nhập</label>
+      <label class="lbl">Email / Username</label>
       <input class="inp" id="auId" placeholder="vd: kythuat@nhamay.vn hoặc admin">
-      <label class="lbl" style="margin-top:8px">Mật khẩu</label>
-      <input class="inp" type="password" id="auPass" placeholder="Nhập mật khẩu">
-      <button class="btn pri full" style="margin-top:10px" onclick="doLogin()">Đăng nhập</button>
+      <label class="lbl" style="margin-top:8px">${state.lang === "en" ? "Password" : "Mật khẩu"}</label>
+      <input class="inp" type="password" id="auPass" placeholder="${state.lang === "en" ? "Enter password" : "Nhập mật khẩu"}">
+      <button class="btn pri full" style="margin-top:10px" onclick="doLogin()">${state.lang === "en" ? "Sign In" : "Đăng nhập"}</button>
     ` : tab === "reg" ? `
-      <label class="lbl">Họ tên / Mã nhân viên</label>
+      <label class="lbl">${state.lang === "en" ? "Full Name / Badge ID" : "Họ tên / Mã nhân viên"}</label>
       <input class="inp" id="rgName" placeholder="Vd: Nguyễn Văn A - SMT">
-      <label class="lbl" style="margin-top:8px">Email đăng nhập</label>
+      <label class="lbl" style="margin-top:8px">Email</label>
       <input class="inp" id="rgEmail" placeholder="vd: ktv01@gmail.com">
-      <label class="lbl" style="margin-top:8px">Mật khẩu (tối thiểu 4 ký tự)</label>
-      <input class="inp" type="password" id="rgPass" placeholder="Nhập mật khẩu">
-      <button class="btn grn full" style="margin-top:10px" onclick="doRegister()">Tạo tài khoản</button>
+      <label class="lbl" style="margin-top:8px">${state.lang === "en" ? "Password (min 4 chars)" : "Mật khẩu (tối thiểu 4 ký tự)"}</label>
+      <input class="inp" type="password" id="rgPass" placeholder="${state.lang === "en" ? "Enter password" : "Nhập mật khẩu"}">
+      <button class="btn grn full" style="margin-top:10px" onclick="doRegister()">${state.lang === "en" ? "Create Account" : "Tạo tài khoản"}</button>
     ` : `
-      <label class="lbl">Email tài khoản đã đăng ký</label>
-      <input class="inp" id="fgEmail" placeholder="Nhập email của bạn">
-      <label class="lbl" style="margin-top:8px">Mật khẩu mới</label>
-      <input class="inp" type="password" id="fgPass" placeholder="Nhập mật khẩu mới">
-      <button class="btn amb full" style="margin-top:10px" onclick="doResetPass()">Đặt lại mật khẩu</button>
+      <label class="lbl">${state.lang === "en" ? "Registered Email" : "Email tài khoản đã đăng ký"}</label>
+      <input class="inp" id="fgEmail" placeholder="${state.lang === "en" ? "Enter your email" : "Nhập email của bạn"}">
+      <label class="lbl" style="margin-top:8px">${state.lang === "en" ? "New Password" : "Mật khẩu mới"}</label>
+      <input class="inp" type="password" id="fgPass" placeholder="${state.lang === "en" ? "Enter new password" : "Nhập mật khẩu mới"}">
+      <button class="btn amb full" style="margin-top:10px" onclick="doResetPass()">${state.lang === "en" ? "Reset Password" : "Đặt lại mật khẩu"}</button>
     `}
   `;
   document.getElementById("modAuth").classList.add("on");
@@ -1422,7 +1713,7 @@ function renderLoggedInView() {
     `;
   }
 
-  html += `<button class="btn red full" style="margin-top:10px" onclick="doLogout()">Đăng xuất</button>`;
+  html += `<button class="btn red full" style="margin-top:10px" onclick="doLogout()">${state.lang === "en" ? "Sign Out" : "Đăng xuất"}</button>`;
   return html;
 }
 
@@ -1491,7 +1782,7 @@ function doLogout() {
   renderAiQuickChips();
   renderProTools();
   closeModal("modAuth");
-  toast("Đã đăng xuất");
+  toast(state.lang === "en" ? "Signed out" : "Đã đăng xuất");
 }
 
 function refreshHeader() {
@@ -1500,10 +1791,10 @@ function refreshHeader() {
   const priceK = Math.round((state.subPlan.price || 50000) / 1000);
 
   if (hasProAccess()) {
-    subBtn.textContent = isAdmin() ? "PRO ADMIN" : "PRO ĐÃ MỞ";
+    subBtn.textContent = isAdmin() ? "PRO ADMIN" : (state.lang === "en" ? "PRO ACTIVE" : "PRO ĐÃ MỞ");
     subBtn.className = "pill vip";
   } else {
-    subBtn.textContent = `Gói ${priceK}k/tháng`;
+    subBtn.textContent = state.lang === "en" ? `${priceK}k/mo Plan` : `Gói ${priceK}k/tháng`;
     subBtn.className = "pill pro";
   }
 
@@ -1511,7 +1802,7 @@ function refreshHeader() {
     accBtn.textContent = isAdmin() ? "Admin" : state.currentUser.name.split(" ").pop();
     accBtn.className = isAdmin() ? "pill adm" : "pill";
   } else {
-    accBtn.textContent = "Tài khoản";
+    accBtn.textContent = state.lang === "en" ? "Account" : "Tài khoản";
     accBtn.className = "pill";
   }
 }
@@ -1577,7 +1868,7 @@ document.getElementById("aiImage").addEventListener("change", async e => {
   const file = e.target.files?.[0];
   if (!file) { clearAiImage(); return; }
   const meta = document.getElementById("aiImgMeta");
-  if (meta) meta.textContent = "Đang xử lý ảnh...";
+  if (meta) meta.textContent = state.lang === "en" ? "Processing photo..." : "Đang xử lý ảnh...";
   try {
     const res = await compressAiImage(file, 960, 0.75);
     aiImageDataUrl = res.dataUrl;
@@ -1587,8 +1878,8 @@ document.getElementById("aiImage").addEventListener("change", async e => {
     if (img) img.src = aiImageDataUrl;
     if (wrap) wrap.style.display = "block";
     if (clrBtn) clrBtn.style.display = "inline-flex";
-    if (meta) meta.textContent = `Đã sẵn sàng ảnh (${res.width}×${res.height}px).`;
-    toast("Đã tải ảnh lỗi lên");
+    if (meta) meta.textContent = t().photoReady(res.width, res.height);
+    toast(state.lang === "en" ? "Photo uploaded" : "Đã tải ảnh lỗi lên");
   } catch (err) {
     clearAiImage();
     toast(err.message || "Lỗi tải ảnh");
@@ -1604,13 +1895,7 @@ document.querySelectorAll(".modal").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m) m.classList.remove("on"); });
 });
 
-refreshHeader();
-renderStageBar();
-populateBrands();
-calcVac();
-calcReel();
-renderProTools();
-renderLogs();
+applyLanguageUI();
 </script>
 </body>
 </html>
