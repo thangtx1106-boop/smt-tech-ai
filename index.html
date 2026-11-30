@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0b0f17">
-<title>SMT TECH AI Pro — Toàn Quốc (5 Công Đoạn · 100+ Dòng Máy)</title>
+<title>SMT TECH AI Pro — 5 Stages · 100+ Machines</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:#0b0f17;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45;overscroll-behavior-y:none}
@@ -16,9 +16,9 @@ button{cursor:pointer;border:none;background:none}
 .logo{width:34px;height:34px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .btitle{font-weight:700;font-size:15px;color:#f8fafc;white-space:nowrap}
 .bsub{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hacts{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.pill{padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap}
-.pill.lang{background:#0f172a;border-color:#334155;color:#38bdf8;padding:6px 8px}
+.hacts{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.pill{padding:6px 9px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap}
+.pill.langsel{background:#0f172a;border-color:#334155;color:#38bdf8;padding:5px 7px;cursor:pointer}
 .pill.pro{background:#172554;border-color:#1d4ed8;color:#93c5fd}
 .pill.vip{background:#064e3b;border-color:#059669;color:#6ee7b7}
 .pill.adm{background:#3b0764;border-color:#7e22ce;color:#e9d5ff}
@@ -51,14 +51,19 @@ button{cursor:pointer;border:none;background:none}
 .chip{padding:5px 9px;border-radius:6px;background:#0b0f17;border:1px solid #1e293b;color:#94a3b8;font-size:12px}
 .chip.on{background:#172554;border-color:#2563eb;color:#93c5fd;font-weight:600}
 
-.item{background:#131a26;border:1px solid #1e293b;border-radius:10px;padding:11px;margin-top:8px}
+.item{background:#131a26;border:1px solid #1e293b;border-radius:10px;padding:11px;margin-top:8px;cursor:pointer}
 .item:active{border-color:#38bdf8}
+.item-flex{display:flex;gap:10px;align-items:flex-start}
+.item-thumb{width:84px;height:64px;border-radius:7px;border:1px solid #263349;background:#09111e;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.item-thumb svg{width:100%;height:100%;display:block}
+.detail-illus{width:100%;max-height:175px;border-radius:8px;border:1px solid #1e3a5f;background:#09111e;overflow:hidden;margin-top:8px}
+.detail-illus svg{width:100%;height:150px;display:block}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:12px;color:#38bdf8;background:#0c192c;padding:2px 6px;border-radius:5px;border:1px solid #1e3a5f}
 .tag{font-size:11px;padding:2px 6px;border-radius:5px;font-weight:600}
 .tag.free{background:#064e3b;color:#6ee7b7}
 .tag.lock{background:#451a03;color:#fcd34d}
 .tag.bm{background:#312e81;color:#c7d2fe}
-.ititle{font-weight:700;font-size:14px;color:#f8fafc;margin-top:6px}
+.ititle{font-weight:700;font-size:14px;color:#f8fafc;margin-top:5px}
 .isub{font-size:12px;color:#94a3b8;margin-top:3px}
 
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:#0b0f17;border-top:1px solid #1e293b;display:flex;justify-content:center}
@@ -90,7 +95,7 @@ button{cursor:pointer;border:none;background:none}
 .bankrow{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #1e293b;font-size:13px}
 .bankrow:last-child{border-bottom:none}
 .qrbox{margin-top:10px;padding:10px;border-radius:8px;border:1px solid #1e3a5f;background:#09111e;text-align:center}
-.qrbox img{width:176px;height:176px;max-width:100%;border-radius:8px;background:#ffffff;padding:6px;margin:8px auto;display:block}
+.qrbox img{width:180px;height:180px;max-width:100%;border-radius:8px;background:#ffffff;padding:6px;margin:8px auto;display:block}
 </style>
 </head>
 <body>
@@ -104,7 +109,12 @@ button{cursor:pointer;border:none;background:none}
       </div>
     </div>
     <div class="hacts">
-      <button class="pill lang" id="btnLangTop" onclick="toggleLang()" title="Đổi ngôn ngữ / Switch language">EN</button>
+      <select class="pill langsel" id="selLang" onchange="changeLang(this.value)" aria-label="Language">
+        <option value="vi">🇻🇳 VI</option>
+        <option value="en">🇺🇸 EN</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ko">🇰🇷 한국어</option>
+      </select>
       <button class="pill pro" id="btnSubTop" onclick="openSubModal()">Gói 50k/tháng</button>
       <button class="pill" id="btnAccTop" onclick="openAuthModal()">Tài khoản</button>
     </div>
@@ -115,11 +125,11 @@ button{cursor:pointer;border:none;background:none}
   <div class="card">
     <div class="grid2">
       <div>
-        <label class="lbl" id="lblBrand">Hãng sản xuất (<span id="brandCount">0</span> hãng)</label>
+        <label class="lbl" id="lblBrand">Hãng sản xuất (<span id="brandCount">0</span>)</label>
         <select class="sel" id="selBrand"></select>
       </div>
       <div>
-        <label class="lbl" id="lblModel">Dòng / Loại máy (<span id="modelCount">0</span> máy)</label>
+        <label class="lbl" id="lblModel">Dòng / Loại máy (<span id="modelCount">0</span>)</label>
         <select class="sel" id="selModel"></select>
       </div>
     </div>
@@ -176,7 +186,7 @@ button{cursor:pointer;border:none;background:none}
         <input type="file" id="aiImage" accept="image/*" capture="environment" style="display:none">
         <div class="muted" id="aiImgMeta" style="margin-top:4px">Chưa chọn ảnh nào.</div>
         <div id="aiImgPreviewWrap" style="display:none;margin-top:8px">
-          <img id="aiImgPreview" alt="Ảnh lỗi SMT xem trước" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #263349;display:block">
+          <img id="aiImgPreview" alt="SMT Defect Preview" style="max-width:100%;max-height:240px;border-radius:8px;border:1px solid #263349;display:block">
         </div>
       </div>
       <div style="margin-top:8px">
@@ -191,9 +201,9 @@ button{cursor:pointer;border:none;background:none}
         <div>
           <label class="lbl" id="lblAiFreq">Tần suất xảy ra</label>
           <select class="sel" id="aiFreq">
-            <option value="continuous">Liên tục (Dừng máy)</option>
-            <option value="intermittent">Ngắt quãng / Ngẫu nhiên</option>
-            <option value="after_changeover">Sau khi đổi mã hàng (Changeover)</option>
+            <option value="continuous" id="optFreqCont">Liên tục (Dừng máy)</option>
+            <option value="intermittent" id="optFreqInt">Ngắt quãng / Ngẫu nhiên</option>
+            <option value="after_changeover" id="optFreqChg">Sau khi đổi mã hàng (Changeover)</option>
           </select>
         </div>
       </div>
@@ -240,7 +250,7 @@ button{cursor:pointer;border:none;background:none}
           <select class="sel" id="rPitch" onchange="calcReel()">
             <option value="2">2 mm (0201/0402)</option>
             <option value="4" selected>4 mm (0603/0805)</option>
-            <option value="8">8 mm (SOT/IC nhỏ)</option>
+            <option value="8">8 mm (SOT/IC)</option>
             <option value="12">12 mm</option>
             <option value="16">16 mm</option>
           </select>
@@ -306,7 +316,7 @@ button{cursor:pointer;border:none;background:none}
       <div class="row">
         <strong style="color:#f8fafc"><span id="logHistTitle">Lịch sử xử lý</span> (<span id="logCount">0</span>)</strong>
         <select class="sel" id="logFilterStage" style="width:auto;padding:5px 8px;font-size:12px" onchange="renderLogs()">
-          <option value="ALL">All stages / Tất cả</option>
+          <option value="ALL">All / Tất cả</option>
           <option value="Printer">Printer</option>
           <option value="SPI">SPI</option>
           <option value="Mounter">Mounter</option>
@@ -400,11 +410,14 @@ button{cursor:pointer;border:none;background:none}
 <script>
 const AI_WORKER_URL = "https://smttechaipro.thangtx303.workers.dev";
 let aiImageDataUrl = "";
+let aiImageAnalysis = null;
 
+/* ============================================================================
+ * 1. ĐA NGÔN NGỮ CHUYÊN NGÀNH SMT (VI / EN / ZH / KO)
+ * ========================================================================== */
 const I18N = {
   vi: {
     htmlLang: "vi",
-    langBtn: "EN",
     hdrSub: "5 Công đoạn · 31 Hãng · 100+ Máy",
     lblBrand: "Hãng sản xuất",
     lblModel: "Dòng / Loại máy",
@@ -414,26 +427,34 @@ const I18N = {
     addErr: "+ Thêm lỗi",
     searchPh: "Tìm mã lỗi, triệu chứng (vd: vacuum, nozzle, tomb, bridge, fiducial...)",
     clear: "Xóa",
+    allGroups: "Tất cả nhóm",
     accAll: "Tất cả",
     accFree: "Miễn phí",
     accPro: "Gói Tháng 50k",
     accBm: "Đã lưu ★",
-    loadMore: "Tải thêm lỗi",
     loadMoreRem: (n) => `Tải thêm (${n} lỗi còn lại)`,
     noErr: "Không tìm thấy lỗi phù hợp bộ lọc hiện tại.",
-    aiHeading: "AI Chụp & Chẩn đoán theo Công đoạn & Máy",
+    savedTag: "★ Đã lưu",
+    lockTag: "🔒 Gói 50k",
+    openTag: "Mở",
+    lockSub: "Đăng ký Gói Tháng 50.000đ/tháng để xem sơ đồ chi tiết, nguyên nhân & quy trình xử lý chuyên sâu.",
+    causePrefix: "Nguyên nhân chính",
+    aiHeading: "AI Chụp & Nhận diện lỗi theo Công đoạn & Máy",
     lblAiQuick: "Triệu chứng nhanh theo công đoạn",
-    lblAiPhoto: "Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình máy",
+    lblAiPhoto: "Chụp ảnh hoặc tải ảnh lỗi SMT / màn hình báo lỗi máy",
     snapPhoto: "📷 Chụp ảnh lỗi",
     pickPhoto: "🖼️ Chọn ảnh từ máy",
     clearPhoto: "Xóa ảnh",
     noPhoto: "Chưa chọn ảnh nào.",
-    photoReady: (w, h) => `Đã sẵn sàng ảnh (${w}×${h}px).`,
-    lblAiDesc: "Mô tả chi tiết hiện tượng / Mã báo lỗi trên màn hình",
-    aiDescPh: "Nhập hiện tượng thực tế hoặc bấm phân tích trực tiếp ảnh vừa chụp...",
+    photoReady: (w, h, hint) => `Đã sẵn sàng ảnh (${w}×${h}px) · ${hint}`,
+    lblAiDesc: "Mô tả hiện tượng / Mã lỗi màn hình (có thể để trống nếu đã chụp ảnh)",
+    aiDescPh: "Nhập thêm triệu chứng hoặc bấm phân tích ngay ảnh vừa chụp...",
     lblAiComp: "Mã linh kiện / Stencil / Zone",
     lblAiFreq: "Tần suất xảy ra",
-    runAi: "Phân tích ảnh & nguyên nhân lỗi",
+    freqCont: "Liên tục (Dừng máy)",
+    freqInt: "Ngắt quãng / Ngẫu nhiên",
+    freqChg: "Sau khi đổi mã hàng (Changeover)",
+    runAi: "Quét ảnh & Chẩn đoán nguyên nhân lỗi",
     t1Title: "1. Quy đổi Áp suất Chân không (Vacuum)",
     t1LblVal: "Giá trị đo được",
     t1LblUnit: "Đơn vị đầu vào",
@@ -467,11 +488,11 @@ const I18N = {
     qrHeading: "Quét mã VietQR chuyển khoản 50.000 VNĐ",
     btnConfirmVcb: "Tôi đã chuyển khoản 50.000đ",
     vcbConfirmed: (c) => `Đã ghi nhận xác nhận với nội dung: <b>${c}</b>. Vui lòng giữ biên lai để đối soát kích hoạt gói Pro.`,
-    copied: (lbl) => `Đã sao chép ${lbl}`
+    copied: (lbl) => `Đã sao chép ${lbl}`,
+    illusCaption: "Sơ đồ minh họa trực quan lỗi kỹ thuật SMT"
   },
   en: {
     htmlLang: "en",
-    langBtn: "VI",
     hdrSub: "5 Stages · 31 Brands · 100+ Models",
     lblBrand: "Manufacturer / Brand",
     lblModel: "Machine Series / Model",
@@ -479,28 +500,36 @@ const I18N = {
     aiCtx: (lbl, br, mo) => `Analyzing: ${lbl} · ${br} · ${mo}`,
     saveMachine: "Save Default",
     addErr: "+ Add Issue",
-    searchPh: "Search error code, symptom (e.g. vacuum, nozzle, tomb, bridge, fiducial...)",
+    searchPh: "Search alarm code, symptom (e.g. vacuum, nozzle, tomb, bridge, fiducial...)",
     clear: "Clear",
+    allGroups: "All categories",
     accAll: "All",
     accFree: "Free",
     accPro: "Monthly 50k",
     accBm: "Saved ★",
-    loadMore: "Load more",
     loadMoreRem: (n) => `Load more (${n} remaining)`,
     noErr: "No matching error codes found for current filters.",
-    aiHeading: "AI Photo & Diagnostic by Stage & Machine",
-    lblAiQuick: "Quick symptoms by stage",
-    lblAiPhoto: "Capture or upload SMT defect / machine screen photo",
-    snapPhoto: "📷 Take Photo",
-    pickPhoto: "🖼️ Choose Photo",
+    savedTag: "★ Saved",
+    lockTag: "🔒 Pro 50k",
+    openTag: "Open",
+    lockSub: "Subscribe to Monthly Plan (50,000 VND/mo) for full root causes, diagrams & calibration steps.",
+    causePrefix: "Primary cause",
+    aiHeading: "AI Photo Defect & Alarm Detection by Stage",
+    lblAiQuick: "Quick symptoms by SMT stage",
+    lblAiPhoto: "Capture or upload SMT defect / machine alarm screen photo",
+    snapPhoto: "📷 Capture Defect",
+    pickPhoto: "🖼️ Choose Image",
     clearPhoto: "Remove",
     noPhoto: "No photo selected.",
-    photoReady: (w, h) => `Photo ready (${w}×${h}px).`,
-    lblAiDesc: "Detailed symptom description / Screen error code",
-    aiDescPh: "Enter actual symptom or analyze the captured photo directly...",
+    photoReady: (w, h, hint) => `Photo ready (${w}×${h}px) · ${hint}`,
+    lblAiDesc: "Symptom description / Screen alarm code (optional if photo attached)",
+    aiDescPh: "Add symptom notes or tap analyze directly on the captured image...",
     lblAiComp: "Component / Stencil / Zone",
     lblAiFreq: "Occurrence frequency",
-    runAi: "Analyze Photo & Root Cause",
+    freqCont: "Continuous (Line Stop)",
+    freqInt: "Intermittent / Random",
+    freqChg: "After Product Changeover",
+    runAi: "Scan Photo & Diagnose Defect",
     t1Title: "1. Vacuum Pressure Converter",
     t1LblVal: "Measured value",
     t1LblUnit: "Input unit",
@@ -508,12 +537,12 @@ const I18N = {
     t2LblD: "Outer dia D (mm)",
     t2LblSmallD: "Hub dia d (mm)",
     t2LblPitch: "Tape Pitch (mm)",
-    t3Title: "3. Tact Time, Line Balance & Placement Force (Monthly)",
+    t3Title: "3. Tact Time, Line Balance & Placement Force (Pro)",
     t4Title: "4. SMD Chip Size & Recommended Nozzle Guide",
     logFormTitle: "Shift Maintenance & Troubleshooting Log",
     lblLogLine: "Line / Machine Station",
-    lblLogCode: "Error Code / Symptom",
-    lblLogFix: "Action Taken & Replaced Parts",
+    lblLogCode: "Alarm Code / Symptom",
+    lblLogFix: "Corrective Action & Replaced Parts",
     lblLogDown: "Downtime (minutes)",
     btnAddLog: "Save to Log",
     logHistTitle: "Service History",
@@ -525,30 +554,303 @@ const I18N = {
     subTitle: "SMT TECH AI Pro Monthly Plan",
     accTitle: "Technician Account",
     addErrTitle: "Add Custom Field Issue",
-    lblAeCode: "Error Code",
+    lblAeCode: "Alarm Code",
     lblAeCat: "Category",
     lblAeTitle: "Issue Title / Alarm Message",
     lblAeCause: "Root Causes (one per line)",
-    lblAeFix: "Troubleshooting Steps (one per line)",
+    lblAeFix: "Corrective Steps (one per line)",
     btnSaveCustomErr: "Save to this machine",
     qrHeading: "Scan VietQR to transfer 50,000 VND",
     btnConfirmVcb: "I have transferred 50,000 VND",
-    vcbConfirmed: (c) => `Confirmation noted with reference: <b>${c}</b>. Keep your receipt for Pro activation.`,
-    copied: (lbl) => `Copied ${lbl}`
+    vcbConfirmed: (c) => `Confirmation recorded with reference: <b>${c}</b>. Keep receipt for Pro activation.`,
+    copied: (lbl) => `Copied ${lbl}`,
+    illusCaption: "Visual SMT Defect & Mechanism Diagram"
+  },
+  zh: {
+    htmlLang: "zh-CN",
+    hdrSub: "5大工序 · 31个品牌 · 100+机型",
+    lblBrand: "设备品牌",
+    lblModel: "设备型号",
+    machineMeta: (st, br, mo, cnt) => `当前选择: ${st} · ${br} ${mo} (${cnt}项故障)`,
+    aiCtx: (lbl, br, mo) => `当前分析设备: ${lbl} · ${br} · ${mo}`,
+    saveMachine: "设为默认机型",
+    addErr: "+ 添加故障",
+    searchPh: "搜索报警代码或症状 (如: vacuum 真空, nozzle 吸嘴, tombstone 立碑, bridge 连锡, fiducial 基准点...)",
+    clear: "清除",
+    allGroups: "全部分类",
+    accAll: "全部",
+    accFree: "免费",
+    accPro: "月卡 50k",
+    accBm: "已收藏 ★",
+    loadMoreRem: (n) => `加载更多 (剩余 ${n} 项)`,
+    noErr: "未找到符合当前筛选条件的故障代码。",
+    savedTag: "★ 已收藏",
+    lockTag: "🔒 专业版",
+    openTag: "免费",
+    lockSub: "开通月度会员 (50,000 越南盾/月) 解锁完整图解、根本原因及标准调机参数。",
+    causePrefix: "主要原因",
+    aiHeading: "AI 拍照识别缺陷与设备报警诊断",
+    lblAiQuick: "按工序快速选择常见不良",
+    lblAiPhoto: "拍摄或上传 SMT 不良焊点 / 设备报警屏幕照片",
+    snapPhoto: "📷 拍摄不良照片",
+    pickPhoto: "🖼️ 从相册选择",
+    clearPhoto: "删除图片",
+    noPhoto: "尚未选择图片。",
+    photoReady: (w, h, hint) => `图片已就绪 (${w}×${h}px) · ${hint}`,
+    lblAiDesc: "故障现象描述 / 屏幕报警代码 (已拍照可直接点击分析)",
+    aiDescPh: "输入现场异常现象，或直接点击下方按钮识别照片中的缺陷...",
+    lblAiComp: "元件封装 / 钢网 / 温区",
+    lblAiFreq: "发生频率",
+    freqCont: "持续发生 (停机)",
+    freqInt: "间歇性 / 随机出现",
+    freqChg: "换线后出现 (Changeover)",
+    runAi: "扫描照片并诊断故障原因",
+    t1Title: "1. 真空负压单位换算 (Vacuum)",
+    t1LblVal: "实测数值",
+    t1LblUnit: "输入单位",
+    t2Title: "2. 料盘剩余元件数量计算 (Reel)",
+    t2LblD: "外径 D (mm)",
+    t2LblSmallD: "内芯直径 d (mm)",
+    t2LblPitch: "载带步距 Pitch (mm)",
+    t3Title: "3. 节拍时间 Tact Time、线平衡与贴装压力 (月卡)",
+    t4Title: "4. 贴片元件尺寸与推荐吸嘴 (Nozzle) 对照表",
+    logFormTitle: "班次维修与异常处理记录",
+    lblLogLine: "产线 / 机台工位",
+    lblLogCode: "报警代码 / 异常现象",
+    lblLogFix: "处理对策与更换备件",
+    lblLogDown: "停机时间 (分钟)",
+    btnAddLog: "保存到维修日志",
+    logHistTitle: "历史处理记录",
+    navLookup: "故障查询",
+    navAi: "AI 诊断",
+    navTools: "SMT 工具",
+    navLog: "维修日志",
+    close: "关闭",
+    subTitle: "SMT TECH AI Pro 月度会员",
+    accTitle: "技术员账户",
+    addErrTitle: "添加现场实战故障案例",
+    lblAeCode: "报警代码",
+    lblAeCat: "故障分类",
+    lblAeTitle: "故障名称 / 报警信息",
+    lblAeCause: "主要原因 (每行一条)",
+    lblAeFix: "解决步骤 (每行一步)",
+    btnSaveCustomErr: "保存到当前机型库",
+    qrHeading: "扫描 VietQR 转账 50,000 VND",
+    btnConfirmVcb: "我已完成转账 50,000đ",
+    vcbConfirmed: (c) => `已记录转账确认，附言: <b>${c}</b>。请保留回执以便开通 Pro 权限。`,
+    copied: (lbl) => `已复制 ${lbl}`,
+    illusCaption: "SMT 缺陷与机构原理示意图"
+  },
+  ko: {
+    htmlLang: "ko",
+    hdrSub: "5대 공정 · 31개 브랜드 · 100+ 설비",
+    lblBrand: "제조사 / 브랜드",
+    lblModel: "설비 모델",
+    machineMeta: (st, br, mo, cnt) => `선택됨: ${st} · ${br} ${mo} (${cnt}개 알람)`,
+    aiCtx: (lbl, br, mo) => `분석 대상 설비: ${lbl} · ${br} · ${mo}`,
+    saveMachine: "기본 설비 저장",
+    addErr: "+ 알람 추가",
+    searchPh: "알람 코드, 불량 증상 검색 (예: vacuum 진공, nozzle 노즐, tombstone 맨해튼, bridge 브릿지, fiducial 마크...)",
+    clear: "지우기",
+    allGroups: "전체 분류",
+    accAll: "전체",
+    accFree: "무료",
+    accPro: "월간 50k",
+    accBm: "저장됨 ★",
+    loadMoreRem: (n) => `더 보기 (${n}개 남음)`,
+    noErr: "현재 필터 조건에 맞는 알람 코드가 없습니다.",
+    savedTag: "★ 저장됨",
+    lockTag: "🔒 프로 50k",
+    openTag: "무료",
+    lockSub: "월간 플랜(50,000 VND/월)을 구독하면 상세 도해, 근본 원인 및 교정 절차를 확인할 수 있습니다.",
+    causePrefix: "주요 원인",
+    aiHeading: "AI 불량 촬영 및 설비 알람 진단",
+    lblAiQuick: "공정별 주요 불량 증상 빠른 선택",
+    lblAiPhoto: "SMT 불량 기판 또는 설비 알람 화면 촬영/업로드",
+    snapPhoto: "📷 불량 사진 촬영",
+    pickPhoto: "🖼️ 갤러리에서 선택",
+    clearPhoto: "사진 삭제",
+    noPhoto: "선택된 사진이 없습니다.",
+    photoReady: (w, h, hint) => `사진 준비 완료 (${w}×${h}px) · ${hint}`,
+    lblAiDesc: "상세 증상 설명 / 화면 알람 코드 (사진 첨부 시 생략 가능)",
+    aiDescPh: "현장 증상을 입력하거나 촬영된 사진으로 바로 분석을 실행하세요...",
+    lblAiComp: "부품 코드 / 스텐실 / 존(Zone)",
+    lblAiFreq: "발생 빈도",
+    freqCont: "지속 발생 (라인 정지)",
+    freqInt: "간헐적 / 불규칙 발생",
+    freqChg: "모델 변경 후 발생 (Changeover)",
+    runAi: "사진 스캔 및 불량 원인 진단",
+    t1Title: "1. 진공 압력 단위 변환기 (Vacuum)",
+    t1LblVal: "측정값",
+    t1LblUnit: "입력 단위",
+    t2Title: "2. 릴 잔여 부품 수량 계산기 (Reel)",
+    t2LblD: "외경 D (mm)",
+    t2LblSmallD: "코어 내경 d (mm)",
+    t2LblPitch: "테이프 피치 Pitch (mm)",
+    t3Title: "3. 택타임(Tact Time), 라인 밸런스 및 장착 압력 (월간 플랜)",
+    t4Title: "4. SMD 칩 사이즈 및 권장 노즐(Nozzle) 기준표",
+    logFormTitle: "교대 근무 설비 보전 / 트러블슈팅 일지",
+    lblLogLine: "라인 / 설비 위치",
+    lblLogCode: "알람 코드 / 불량 현상",
+    lblLogFix: "조치 내용 및 교체 부품",
+    lblLogDown: "정지 시간 (분)",
+    btnAddLog: "보전 일지에 저장",
+    logHistTitle: "조치 이력",
+    navLookup: "알람 조회",
+    navAi: "AI 진단",
+    navTools: "SMT 도구",
+    navLog: "보전 일지",
+    close: "닫기",
+    subTitle: "SMT TECH AI Pro 월간 플랜",
+    accTitle: "엔지니어 계정",
+    addErrTitle: "현장 실전 알람 사례 추가",
+    lblAeCode: "알람 코드",
+    lblAeCat: "분류",
+    lblAeTitle: "불량명 / 알람 메시지",
+    lblAeCause: "주요 원인 (줄바꿈으로 구분)",
+    lblAeFix: "조치 절차 (줄바꿈으로 구분)",
+    btnSaveCustomErr: "현재 설비 DB에 저장",
+    qrHeading: "VietQR 스캔하여 50,000 VND 이체",
+    btnConfirmVcb: "50,000 VND 이체 완료",
+    vcbConfirmed: (c) => `입금 확인 요청이 접수되었습니다. 이체 내용: <b>${c}</b>. Pro 승인을 위해 이체 영수증을 보관해 주세요.`,
+    copied: (lbl) => `${lbl} 복사됨`,
+    illusCaption: "SMT 불량 및 메커니즘 기술 도해"
   }
 };
 
-const STAGE_LABELS_EN = {
-  Printer: "Printer (Solder Paste)",
-  SPI: "SPI (3D Paste Inspection)",
-  Mounter: "Mounter (Pick & Place)",
-  Reflow: "Reflow Oven",
-  AOI: "AOI / AXI"
+const STAGE_LABELS = {
+  vi: {
+    Printer: "Printer (In kem hàn)",
+    SPI: "SPI (Kiểm tra kem 3D)",
+    Mounter: "Mounter (Máy gắp linh kiện)",
+    Reflow: "Reflow Oven (Lò hàn đối lưu)",
+    AOI: "AOI / AXI (Quang học & X-Ray)"
+  },
+  en: {
+    Printer: "Printer (Solder Paste)",
+    SPI: "SPI (3D Paste Inspection)",
+    Mounter: "Mounter (Pick & Place)",
+    Reflow: "Reflow Oven",
+    AOI: "AOI / AXI Inspection"
+  },
+  zh: {
+    Printer: "Printer (锡膏印刷机)",
+    SPI: "SPI (3D锡膏检测)",
+    Mounter: "Mounter (高速贴片机)",
+    Reflow: "Reflow Oven (回流焊炉)",
+    AOI: "AOI / AXI (光学与X射线检测)"
+  },
+  ko: {
+    Printer: "Printer (솔더 페이스트 인쇄기)",
+    SPI: "SPI (3D 납도포 검사기)",
+    Mounter: "Mounter (칩 마운터)",
+    Reflow: "Reflow Oven (리플로우 솔더링)",
+    AOI: "AOI / AXI (광학 및 X-Ray 검사)"
+  }
 };
 
+const VARIANT_LABELS = {
+  vi: [
+    "Cấp độ cảnh báo vận hành",
+    "Lỗi cảm biến / phản hồi tín hiệu",
+    "Sai lệch thông số hiệu chuẩn",
+    "Hao mòn cơ khí / Khí nén",
+    "Lỗi lặp lại theo lô sản phẩm"
+  ],
+  en: [
+    "Operational warning level",
+    "Sensor / I/O signal feedback fault",
+    "Calibration parameter drift",
+    "Mechanical / pneumatic wear",
+    "Batch-to-batch recurring defect"
+  ],
+  zh: [
+    "运行预警级别",
+    "传感器 / 信号反馈异常",
+    "校准参数偏移",
+    "机械磨损 / 气动异常",
+    "批次性重复不良"
+  ],
+  ko: [
+    "운전 경고 수준",
+    "센서 / 신호 피드백 오류",
+    "캘리브레이션 파라미터 편차",
+    "기계적 마모 / 공압 이상",
+    "로트(Lot) 반복 불량"
+  ]
+};
+
+const AI_QUICK_I18N = {
+  vi: {
+    Printer: ["Thiếu kem pad 0201", "Cầu kem chân IC", "Lỗi đọc Fiducial", "Lem kem mặt dưới Stencil"],
+    SPI: ["Báo thiếu thể tích <65%", "Báo cầu kem Bridge", "Lệch Offset X/Y cao", "Nhiều False Call"],
+    Mounter: ["Hút chân không yếu", "Lỗi camera nhận linh kiện", "Gắn dựng đứng Tombstone", "Feeder không tiến băng"],
+    Reflow: ["Nhiệt Zone không lên", "Hàn lạnh Cold Joint", "Bắn bi thiếc Solder Ball", "Kẹt PCB trong lò"],
+    AOI: ["Báo lỗi giả quá nhiều", "Lệch cực tính / Pin 1", "Bong chân IC QFP", "Lỗi đọc mã vạch PCB"]
+  },
+  en: {
+    Printer: ["Insufficient paste on 0201", "IC lead solder bridging", "Fiducial recognition failure", "Stencil underside smearing"],
+    SPI: ["Low solder volume <65%", "SPI solder bridge alarm", "High X/Y paste offset", "Excessive SPI false calls"],
+    Mounter: ["Low nozzle vacuum error", "Component vision error", "Chip tombstoning defect", "Feeder tape advance jam"],
+    Reflow: ["Zone heater temp drop", "Cold solder joint", "Solder balling defect", "PCB conveyor jam in oven"],
+    AOI: ["High AOI false call rate", "Reversed polarity / Pin 1", "QFP lifted IC lead", "PCB barcode read error"]
+  },
+  zh: {
+    Printer: ["0201焊盘少锡", "IC引脚连锡桥接", "Fiducial基准点识别失败", "钢网底部渗锡脏污"],
+    SPI: ["锡膏体积不足 <65%", "SPI 桥接连锡报警", "X/Y 印刷偏移过大", "SPI 误报率过高"],
+    Mounter: ["吸嘴真空负压不足", "元件视觉识别失败", "片式元件立碑 Tombstone", "飞达 Feeder 进料卡带"],
+    Reflow: ["温区加热温度上不去", "冷焊 / 虚焊 Cold Joint", "锡珠飞溅 Solder Ball", "炉内卡板 Conveyor Jam"],
+    AOI: ["AOI 误报率过高", "极性反向 / Pin 1 错误", "QFP 引脚翘起虚焊", "PCB 条码读取失败"]
+  },
+  ko: {
+    Printer: ["0201 패드 납 부족", "IC 리드 솔더 브릿지", "Fiducial 마크 인식 불량", "스텐실 하면 납 번짐"],
+    SPI: ["납 체적 부족 <65%", "SPI 브릿지 알람", "X/Y 인쇄 오프셋 과다", "SPI 가성 불량 과다"],
+    Mounter: ["노즐 진공 압력 부족", "부품 비전 인식 에러", "칩 툼스톤(맨해튼) 불량", "피더 테이프 이송 걸림"],
+    Reflow: ["히터 존 온도 상승 불량", "냉납 (Cold Joint)", "솔더볼 (Solder Ball) 발생", "리플로우 내부 PCB 걸림"],
+    AOI: ["AOI 가성 불량 과다", "극성 역삽 / Pin 1 오류", "QFP 리드 들뜸 (Lifted Lead)", "PCB 바코드 리딩 에러"]
+  }
+};
+
+/* ============================================================================
+ * 2. BỘ SƠ ĐỒ SVG MINH HỌA KỸ THUẬT CHO TỪNG MÃ LỖI SMT
+ * ========================================================================== */
+function getDefectIllustrationSVG(code) {
+  const map = {
+    "PRT-01": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="88" width="200" height="14" rx="2" fill="#14532d" stroke="#22c55e"/><circle cx="72" cy="88" r="9" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/><line x1="72" y1="73" x2="72" y2="103" stroke="#ef4444" stroke-width="1.2"/><line x1="57" y1="88" x2="87" y2="88" stroke="#ef4444" stroke-width="1.2"/><rect x="102" y="14" width="36" height="26" rx="4" fill="#1e293b" stroke="#38bdf8"/><circle cx="120" cy="27" r="7" fill="#0284c7"/><polygon points="113,40 127,40 152,85 88,85" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-dasharray="3 2"/><circle cx="152" cy="88" r="9" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">FIDUCIAL VISION OFFSET</text><text x="135" y="118" fill="#fca5a5" font-size="9">ΔX / ΔY Alignment Error</text></svg>`,
+    "PRT-02": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="18" y="92" width="204" height="12" fill="#14532d"/><rect x="40" y="84" width="34" height="8" fill="#94a3b8"/><rect x="102" y="84" width="34" height="8" fill="#94a3b8"/><rect x="164" y="84" width="34" height="8" fill="#94a3b8"/><rect x="44" y="77" width="26" height="7" fill="#cbd5e1"/><path d="M106 84 Q119 80 132 84 Z" fill="#ef4444"/><rect x="168" y="81" width="26" height="3" fill="#f59e0b"/><polygon points="88,24 102,24 114,76 104,76" fill="#38bdf8"/><path d="M114,76 Q128,64 134,76 Z" fill="#94a3b8"/><line x1="95" y1="16" x2="145" y2="16" stroke="#38bdf8" stroke-width="2"/><polygon points="145,12 153,16 145,20" fill="#38bdf8"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">SQUEEGEE &amp; PASTE FILL</text><text x="95" y="118" fill="#fca5a5" font-size="9">Scooping / Low Fill</text></svg>`,
+    "PRT-03": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="34" width="200" height="8" fill="#64748b"/><circle cx="75" cy="45" r="4" fill="#ef4444"/><circle cx="135" cy="45" r="5" fill="#ef4444"/><rect x="55" y="64" width="130" height="14" rx="3" fill="#1e293b" stroke="#38bdf8"/><circle cx="48" cy="71" r="11" fill="#334155" stroke="#94a3b8"/><circle cx="192" cy="71" r="11" fill="#334155" stroke="#94a3b8"/><path d="M120,62 L120,48" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">USC STENCIL WIPER / VAC</text><text x="64" y="112" fill="#fca5a5" font-size="9">Paper Roll / Solvent / Vac Leak</text></svg>`,
+    "PRT-04": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="24" y="42" width="192" height="6" fill="#64748b"/><path d="M26,52 Q120,76 214,52 L214,60 Q120,84 26,60 Z" fill="#15803d" stroke="#22c55e"/><rect x="92" y="62" width="56" height="8" rx="3" fill="rgba(239,68,68,0.65)"/><line x1="45" y1="62" x2="45" y2="104" stroke="#94a3b8" stroke-width="4"/><line x1="195" y1="62" x2="195" y2="104" stroke="#94a3b8" stroke-width="4"/><line x1="120" y1="82" x2="120" y2="104" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">PCB DEFLECTION &amp; SMEAR</text><text x="72" y="118" fill="#fca5a5" font-size="9">Missing Center Support Pin</text></svg>`,
+    "PRT-05": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="25" y="45" width="75" height="18" fill="#64748b"/><rect x="135" y="45" width="80" height="18" fill="#64748b"/><rect x="100" y="45" width="35" height="18" fill="#7f1d1d" stroke="#ef4444"/><circle cx="110" cy="52" r="4" fill="#cbd5e1"/><circle cx="122" cy="55" r="4.5" fill="#cbd5e1"/><circle cx="116" cy="48" r="3.5" fill="#94a3b8"/><rect x="25" y="88" width="190" height="12" fill="#14532d"/><rect x="98" y="82" width="39" height="6" fill="#eab308"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">APERTURE CLOG (AREA &lt; 0.66)</text><text x="76" y="118" fill="#fca5a5" font-size="9">Dry Paste Clogged in Aperture</text></svg>`,
+    "PRT-06": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="18" y="40" width="204" height="8" fill="#334155"/><rect x="18" y="84" width="204" height="8" fill="#334155"/><rect x="78" y="46" width="82" height="44" rx="3" transform="rotate(-7 119 68)" fill="#15803d" stroke="#ef4444" stroke-width="2"/><circle cx="176" cy="34" r="5" fill="#ef4444"/><line x1="176" y1="39" x2="176" y2="84" stroke="#ef4444" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">CONVEYOR RAIL JAM / SENSOR</text><text x="75" y="118" fill="#fca5a5" font-size="9">Rail Width Mismatch / Stopper</text></svg>`,
+    "SPI-01": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="92" width="200" height="12" fill="#14532d"/><rect x="44" y="64" width="46" height="28" rx="2" fill="#22c55e"/><rect x="144" y="82" width="46" height="10" rx="2" fill="#ef4444"/><line x1="136" y1="64" x2="198" y2="64" stroke="#38bdf8" stroke-dasharray="3 2"/><text x="50" y="58" fill="#6ee7b7" font-size="10" font-weight="bold">100% OK</text><text x="142" y="58" fill="#fca5a5" font-size="10" font-weight="bold">VOL &lt; 65%</text><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">3D SPI INSUFFICIENT VOLUME</text></svg>`,
+    "SPI-02": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="92" width="200" height="12" fill="#14532d"/><rect x="38" y="86" width="32" height="6" fill="#eab308"/><rect x="86" y="86" width="32" height="6" fill="#eab308"/><rect x="134" y="86" width="32" height="6" fill="#eab308"/><rect x="182" y="86" width="32" height="6" fill="#eab308"/><path d="M40,86 L40,68 L68,68 L68,78 L88,78 L88,68 L116,68 L116,86 Z" fill="#ef4444"/><rect x="136" y="68" width="28" height="18" fill="#22c55e"/><rect x="184" y="68" width="28" height="18" fill="#22c55e"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">3D SPI SOLDER PASTE BRIDGE</text><text x="52" y="58" fill="#fca5a5" font-size="10" font-weight="bold">BRIDGE SHORT</text></svg>`,
+    "SPI-03": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="90" width="200" height="14" fill="#14532d"/><rect x="75" y="84" width="60" height="6" fill="#eab308"/><rect x="104" y="64" width="60" height="20" rx="2" fill="rgba(239,68,68,0.85)" stroke="#fca5a5"/><line x1="105" y1="54" x2="105" y2="104" stroke="#38bdf8" stroke-dasharray="2 2"/><line x1="134" y1="54" x2="134" y2="104" stroke="#ef4444" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">3D SPI PASTE OFFSET X / Y</text><text x="96" y="48" fill="#fca5a5" font-size="9">Offset &gt; 25% Pad</text></svg>`,
+    "SPI-04": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="94" width="200" height="12" fill="#14532d"/><rect x="44" y="70" width="44" height="24" fill="#22c55e"/><polygon points="144,94 144,70 176,70 186,36 188,70 188,94" fill="#ef4444"/><line x1="134" y1="62" x2="200" y2="62" stroke="#38bdf8" stroke-dasharray="3 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">DOG-EAR / HEIGHT &gt; 160%</text><text x="148" y="32" fill="#fca5a5" font-size="9">Peak Spike</text></svg>`,
+    "SPI-05": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><path d="M22,88 Q120,62 218,88 L218,96 Q120,70 22,96 Z" fill="#15803d" stroke="#22c55e"/><line x1="20" y1="88" x2="220" y2="88" stroke="#38bdf8" stroke-dasharray="4 3"/><line x1="120" y1="75" x2="120" y2="88" stroke="#ef4444" stroke-width="2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">PCB WARPAGE Z-PLANE ERROR</text><text x="86" y="114" fill="#fca5a5" font-size="9">ΔZ Board Bow / Twist</text></svg>`,
+    "SPI-06": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="88" y="16" width="64" height="20" rx="4" fill="#1e293b" stroke="#38bdf8"/><polygon points="104,36 136,36 168,92 72,92" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/><rect x="64" y="64" width="24" height="28" fill="#475569"/><polygon points="88,64 114,92 88,92" fill="rgba(239,68,68,0.75)"/><rect x="20" y="92" width="200" height="12" fill="#14532d"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">3D MOIRÉ SHADOW ERROR</text><text x="90" y="118" fill="#fca5a5" font-size="9">Tall Part Occlusion</text></svg>`,
+    "MNT-01": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="106" y="14" width="28" height="44" rx="3" fill="#334155" stroke="#94a3b8"/><rect x="113" y="58" width="14" height="24" fill="#64748b"/><ellipse cx="120" cy="58" rx="10" ry="3" fill="none" stroke="#ef4444" stroke-width="2"/><path d="M96,56 L108,58 M144,56 L132,58" stroke="#ef4444" stroke-width="1.5"/><rect x="102" y="96" width="36" height="12" rx="2" fill="#eab308"/><path d="M120,84 L120,94" stroke="#ef4444" stroke-width="2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">NOZZLE VACUUM LEAK / CLOG</text><text x="66" y="122" fill="#fca5a5" font-size="9">O-Ring Leak / &gt; -55 kPa Drop</text></svg>`,
+    "MNT-02": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="104" y="14" width="32" height="28" fill="#475569"/><rect x="94" y="42" width="52" height="18" rx="2" fill="#eab308" stroke="#ef4444" stroke-width="1.5"/><rect x="74" y="88" width="92" height="22" rx="4" fill="#1e293b" stroke="#38bdf8"/><circle cx="120" cy="99" r="7" fill="#0284c7"/><polygon points="94,60 146,60 132,88 108,88" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">VISION RECOGNITION ERROR</text><text x="68" y="123" fill="#fca5a5" font-size="9">Body Size / Lighting Mismatch</text></svg>`,
+    "MNT-03": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="24" y="66" width="192" height="16" rx="2" fill="#1e293b" stroke="#64748b"/><rect x="44" y="69" width="18" height="10" fill="#eab308"/><rect x="74" y="69" width="18" height="10" fill="#eab308"/><rect x="104" y="69" width="18" height="10" fill="#eab308"/><path d="M122,66 Q142,42 168,36" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 2"/><circle cx="145" cy="92" r="10" fill="#334155" stroke="#38bdf8"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">FEEDER PITCH / COVER TAPE JAM</text><text x="72" y="118" fill="#fca5a5" font-size="9">2mm vs 4mm Pitch / Peel Error</text></svg>`,
+    "MNT-04": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="92" width="200" height="14" fill="#14532d"/><rect x="68" y="86" width="32" height="6" fill="#eab308"/><rect x="136" y="86" width="32" height="6" fill="#eab308"/><path d="M68,86 Q84,74 100,86 Z" fill="#94a3b8"/><rect x="142" y="42" width="16" height="44" rx="2" fill="#ef4444" stroke="#fca5a5"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">TOMBSTONE / PLACEMENT SHIFT</text><text x="116" y="36" fill="#fca5a5" font-size="9">Z-Force / Uneven Wetting</text></svg>`,
+    "MNT-05": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="52" y="76" width="136" height="24" rx="4" fill="#1e293b" stroke="#64748b"/><circle cx="84" cy="88" r="8" fill="#0b0f17" stroke="#38bdf8"/><circle cx="120" cy="88" r="8" fill="#0b0f17" stroke="#ef4444"/><circle cx="156" cy="88" r="8" fill="#0b0f17" stroke="#38bdf8"/><rect x="119" y="24" width="12" height="34" fill="#94a3b8"/><line x1="125" y1="60" x2="120" y2="78" stroke="#ef4444" stroke-width="2" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">ANC NOZZLE STATION OFFSET</text><text x="76" y="118" fill="#fca5a5" font-size="9">X/Y Teach / Bent Nozzle Tip</text></svg>`,
+    "MNT-06": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="24" y="60" width="192" height="10" rx="2" fill="#334155"/><rect x="94" y="46" width="46" height="36" rx="4" fill="#1e293b" stroke="#38bdf8"/><rect x="144" y="54" width="14" height="20" fill="#ef4444"/><line x1="56" y1="34" x2="184" y2="34" stroke="#38bdf8" stroke-width="2"/><polygon points="184,30 192,34 184,38" fill="#38bdf8"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">X/Y/Z SERVO OVERLOAD</text><text x="72" y="112" fill="#fca5a5" font-size="9">Linear Guide Friction / Collision</text></svg>`,
+    "RFL-01": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><polyline points="24,96 64,74 104,70 136,42 162,78 214,96" fill="none" stroke="#22c55e" stroke-width="2"/><polyline points="24,96 64,78 104,76 136,64 162,86 214,98" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/><line x1="20" y1="46" x2="220" y2="46" stroke="#38bdf8" stroke-dasharray="2 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">REFLOW ZONE TEMP DROP</text><text x="124" y="38" fill="#fca5a5" font-size="9">Heater / SSR / TC Fault</text></svg>`,
+    "RFL-02": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="92" width="200" height="12" fill="#14532d"/><rect x="52" y="72" width="66" height="16" rx="2" fill="#334155" stroke="#94a3b8"/><circle cx="48" cy="86" r="7" fill="#94a3b8" stroke="#ef4444"/><circle cx="144" cy="86" r="4" fill="#cbd5e1"/><circle cx="164" cy="84" r="3" fill="#cbd5e1"/><circle cx="182" cy="87" r="4.5" fill="#cbd5e1"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">COLD JOINT &amp; SOLDER BALLS</text><text x="58" y="118" fill="#fca5a5" font-size="9">Ramp &gt; 3°C/s or Peak &lt; 235°C</text></svg>`,
+    "RFL-03": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="54" width="200" height="6" fill="#64748b"/><path d="M20,84 Q120,96 220,84" fill="none" stroke="#ef4444" stroke-width="3"/><rect x="86" y="58" width="68" height="28" rx="3" fill="#15803d" stroke="#fca5a5"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">OVEN CHAIN / RAIL EXPANSION</text><text x="72" y="116" fill="#fca5a5" font-size="9">Thermal Rail Bow / Dry Chain</text></svg>`,
+    "RFL-04": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="34" y="48" width="90" height="46" rx="4" fill="#1e293b" stroke="#64748b"/><rect x="124" y="64" width="76" height="16" fill="#334155"/><rect x="148" y="62" width="16" height="20" fill="#ef4444"/><path d="M64,74 Q82,60 98,74" fill="none" stroke="#94a3b8" stroke-width="2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">FLUX TRAP / EXHAUST BLOCKED</text><text x="64" y="114" fill="#fca5a5" font-size="9">Clogged Filter / Low Exhaust Pa</text></svg>`,
+    "AOI-01": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="74" y="46" width="92" height="44" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/><rect x="82" y="54" width="76" height="28" rx="3" fill="#334155" stroke="#22c55e"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">AOI FALSE CALL WINDOW</text><text x="66" y="114" fill="#fca5a5" font-size="9">Tight ROI / Color Lot Drift</text></svg>`,
+    "AOI-02": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="20" y="92" width="200" height="12" fill="#14532d"/><rect x="64" y="46" width="84" height="24" rx="3" fill="#334155" stroke="#94a3b8"/><polyline points="68,70 60,92" fill="none" stroke="#94a3b8" stroke-width="3"/><polyline points="144,70 156,78" fill="none" stroke="#ef4444" stroke-width="3"/><circle cx="156" cy="78" r="5" fill="none" stroke="#ef4444"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">LIFTED LEAD / POLARITY DEFECT</text><text x="72" y="118" fill="#fca5a5" font-size="9">Open Lead / Reversed Pin 1</text></svg>`,
+    "AOI-03": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="92" y="18" width="56" height="20" rx="3" fill="#1e293b" stroke="#38bdf8"/><path d="M74,48 L166,48" stroke="#eab308" stroke-width="4" stroke-dasharray="10 6"/><rect x="20" y="88" width="200" height="12" fill="#14532d"/><line x1="120" y1="38" x2="120" y2="88" stroke="#ef4444" stroke-dasharray="3 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">AOI Z-FOCUS / RGBW LED DRIFT</text><text x="74" y="116" fill="#fca5a5" font-size="9">Z-Height / Light Calibration</text></svg>`,
+    "AOI-04": `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="34" y="54" width="84" height="36" rx="3" fill="#15803d"/><rect x="52" y="64" width="46" height="16" fill="#f8fafc"/><line x1="58" y1="67" x2="58" y2="77" stroke="#0f172a" stroke-width="2"/><line x1="64" y1="67" x2="64" y2="77" stroke="#0f172a" stroke-width="1"/><line x1="70" y1="67" x2="70" y2="77" stroke="#0f172a" stroke-width="3"/><line x1="78" y1="67" x2="78" y2="77" stroke="#0f172a" stroke-width="1.5"/><path d="M132,72 L182,52 M132,72 L182,92" stroke="#ef4444" stroke-width="2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">BARCODE ROI / NG GATE JAM</text><text x="74" y="116" fill="#fca5a5" font-size="9">2D Code Contrast / MES Link</text></svg>`
+  };
+  return map[code] || `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="24" y="34" width="192" height="68" rx="6" fill="#131a26" stroke="#38bdf8"/><text x="120" y="66" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">${code}</text><text x="120" y="84" text-anchor="middle" fill="#94a3b8" font-size="10">SMT DIAGNOSTIC DIAGRAM</text></svg>`;
+}
+
+/* ============================================================================
+ * 3. DANH MỤC HÃNG & MÁY + DỮ LIỆU MÃ LỖI 4 NGÔN NGỮ
+ * ========================================================================== */
 const CATALOG = {
   Printer: {
-    label: "Printer (In kem hàn)",
     brands: {
       "Yamaha Printer": ["YRP10", "YRP10e", "YCP10"],
       "DEK (ASMPT)": ["NeoHorizon 03iX", "TQ", "Galaxy", "Horizon 01iX"],
@@ -559,7 +861,6 @@ const CATALOG = {
     }
   },
   SPI: {
-    label: "SPI (Kiểm tra kem 3D)",
     brands: {
       "Yamaha SPI": ["YSi-SP"],
       "Koh Young": ["KY8030-2", "KY8030-3", "aSPIre 2", "aSPIre 3"],
@@ -570,7 +871,6 @@ const CATALOG = {
     }
   },
   Mounter: {
-    label: "Mounter (Máy gắp linh kiện)",
     brands: {
       "Yamaha": ["YRM20", "YRM20DL", "YRM10", "YSM20R", "YSM10", "YSM40R", "YS12", "YS12F", "YS24", "YS24X", "YS88", "YS100", "YRH10"],
       "Panasonic": ["NPM-W2", "NPM-D3A", "NPM-DX", "NPM-TT2", "NPM-GH", "CM602-L", "CM402-L", "AM100"],
@@ -582,7 +882,6 @@ const CATALOG = {
     }
   },
   Reflow: {
-    label: "Reflow Oven (Lò hàn đối lưu)",
     brands: {
       "Heller": ["1913 MK5", "1936 MK5", "2043 MK7", "1809 EXL"],
       "BTU": ["Pyramax 100N", "Pyramax 125N", "Pyramax 150N"],
@@ -591,7 +890,6 @@ const CATALOG = {
     }
   },
   AOI: {
-    label: "AOI / AXI (Quang học & X-Ray)",
     brands: {
       "Yamaha AOI": ["YRi-V", "YSi-V"],
       "Koh Young AOI": ["Zenith 2", "Zenith Alpha", "Neptune C+"],
@@ -605,50 +903,623 @@ const CATALOG = {
 
 const TEMPLATES = {
   Printer: [
-    {cat:"Căn chỉnh & Fiducial",code:"PRT-01",t:"Lỗi nhận diện Fiducial Mark trên PCB hoặc Stencil",c:["Ống kính camera Fiducial bám bụi hoặc hơi dung môi","Ánh sáng Coaxial/Ring quá gắt gây lóa pad đồng","Fiducial trên PCB bị ôxy hóa hoặc trầy xước"],f:["Lau sạch mặt kính camera bằng cồn IPA và khăn không bụi","Giảm cường độ đèn Coaxial, tăng đèn Ring và học lại mẫu (Teach)","Kiểm tra tọa độ Fiducial trong file Gerber/chương trình"],pro:false,deep:"Kiểm tra độ rơ trục X/Y/Theta bàn nâng (Table Alignment) nếu sai số lặp lại > 15 µm."},
-    {cat:"Dao gạt & Áp lực",code:"PRT-02",t:"Kem hàn in không đều, bị rỗng hoặc thiếu trên pad Fine-Pitch",c:["Áp lực dao gạt (Squeegee Pressure) quá thấp hoặc lệch trái/phải","Tốc độ in quá nhanh khiến kem không kịp lăn vào lỗ lưới","Độ nhớt kem hàn tăng cao do để ngoài môi trường quá lâu"],f:["Tăng áp lực dao gạt thêm 0.5–1.0 kg (chuẩn 0.2–0.3 kg/cm dài lưỡi)","Giảm tốc độ in xuống 20–35 mm/s cho linh kiện 0201 / QFN","Bổ sung kem hàn mới và khuấy đều trước khi chạy"],pro:false,deep:"Kiểm tra độ phẳng lưỡi dao thép (60°) và hiệu chuẩn lại cảm biến lực Loadcell của đầu in."},
-    {cat:"Vệ sinh dưới lưới (USC)",code:"PRT-03",t:"Cảnh báo hết giấy lau Stencil hoặc lỗi hệ thống hút chân không USC",c:["Cuộn giấy lau không dệt đã hết hoặc lắp ngược chiều trục cuốn","Bơm dung môi tẩy rửa tắc đầu phun hoặc hết bình chứa","Lực hút chân không dưới giấy yếu do rò rỉ đường ống"],f:["Thay cuộn giấy lau đúng kích thước khung Stencil và căng lại trục","Kiểm tra mức dung môi và xả khí đường ống bơm","Vệ sinh khe hút thanh gạt USC"],pro:false,deep:"Cài đặt lại chu kỳ lau Dry/Wet/Vacuum (thường 3–5 board/lần) để tránh lem kem mặt dưới."},
-    {cat:"Đỡ mạch & Kẹp PCB",code:"PRT-04",t:"PCB bị võng khi in dẫn đến lem kem (Smearing) ở vùng giữa bo",c:["Thiếu pin đỡ (Support Pin) hoặc khối đỡ chân không ở tâm PCB","Lực kẹp biên (Side Clamp) quá chặt làm cong mạch mỏng 0.8mm","Khoảng hở tách khuôn (Snap-off) cài đặt chưa chuẩn"],f:["Bổ sung pin đỡ từ tính cách nhau 30–50 mm tại vùng IC lớn","Chuyển sang chế độ kẹp mặt trên (Top Clamp) hoặc giảm lực kẹp biên","Đặt Snap-off = 0 mm (in tiếp xúc) và tốc độ tách 0.5–1.5 mm/s"],pro:true,deep:"Sử dụng khuôn đỡ chân không (Vacuum Block) chuyên dụng cho bo 2 mặt đã gắn linh kiện mặt dưới."},
-    {cat:"Lỗ lưới & Kem hàn",code:"PRT-05",t:"Tắc lỗ Stencil ở pad 0201 / BGA 0.4mm gây thiếu kem liên tục",c:["Tỷ lệ diện tích lỗ lưới (Area Ratio < 0.66) quá nhỏ","Kem hàn loại Type 3 hạt lớn không lọt qua lỗ siêu nhỏ","Thời gian dừng máy (Idle Time) quá 30 phút làm khô kem trong lỗ"],f:["Chuyển sang kem hàn Type 4 hoặc Type 5 (kích thước hạt 15–25 µm)","Thực hiện chu kỳ lau ướt + hút chân không trước khi chạy tiếp","Kiểm tra lớp phủ Nano Coating mặt dưới Stencil"],pro:true,deep:"Đề xuất làm lại Stencil cắt Laser đánh bóng điện hóa (Electro-polished) với độ dày 0.08–0.10 mm."},
-    {cat:"Băng tải & Cảm biến",code:"PRT-06",t:"Kẹt PCB tại cửa vào/ra (Conveyor Jam) hoặc lỗi cảm biến dừng bo",c:["Độ rộng băng tải lệch 0.5–1 mm so với kích thước thực tế PCB","Dây đai truyền động mòn, trượt hoặc bám kem hàn khô","Cảm biến quang Stopper bị bẩn hoặc lệch góc phản xạ"],f:["Hiệu chuẩn lại độ rộng ray (Conveyor Width) cộng thêm 0.3 mm khe hở","Vệ sinh sạch kem hàn bám trên dây đai và puly","Lau mắt cảm biến quang và kiểm tra tín hiệu I/O trên màn hình"],pro:true,deep:"Kiểm tra mô-tơ bước điều chỉnh độ rộng ray và cảm biến gốc (Home Sensor) của băng tải."}
+    {
+      code:"PRT-01", pro:false,
+      cat:{vi:"Căn chỉnh & Fiducial",en:"Fiducial & Alignment",zh:"基准点与对位",ko:"피듀셜 마크 및 정렬"},
+      t:{vi:"Lỗi nhận diện Fiducial Mark trên PCB hoặc Stencil",en:"PCB or Stencil Fiducial Mark recognition failure",zh:"PCB 或钢网 Fiducial 基准点识别失败",ko:"PCB 또는 스텐실 Fiducial 마크 인식 불량"},
+      c:{
+        vi:["Ống kính camera Fiducial bám bụi hoặc hơi dung môi","Ánh sáng Coaxial/Ring quá gắt gây lóa pad đồng","Fiducial trên PCB bị ôxy hóa hoặc trầy xước"],
+        en:["Fiducial camera lens contaminated with dust or solvent vapor","Coaxial/Ring lighting too bright causing copper glare","PCB fiducial pad oxidized or scratched"],
+        zh:["基准点相机镜头沾染灰尘或溶剂雾气","同轴光/环形光过强导致铜焊盘反光过曝","PCB 基准点焊盘氧化或划伤"],
+        ko:["피듀셜 카메라 렌즈에 먼지 또는 용제 증기 오염","동축/링 조명 과다로 동박 패드 난반사 발생","PCB 피듀셜 패드 산화 또는 스크래치 발생"]
+      },
+      f:{
+        vi:["Lau sạch mặt kính camera bằng cồn IPA và khăn không bụi","Giảm cường độ đèn Coaxial, tăng đèn Ring và học lại mẫu (Teach)","Kiểm tra tọa độ Fiducial trong file Gerber/chương trình"],
+        en:["Clean camera lens with IPA and lint-free wipe","Lower Coaxial light, adjust Ring light, and re-teach pattern","Verify Fiducial coordinates in Gerber/program"],
+        zh:["使用无水乙醇(IPA)与无尘布擦拭相机镜头","降低同轴光亮度、调整环形光并重新示教(Teach)","核对 Gerber 与程序中的基准点坐标"],
+        ko:["IPA 알코올과 무진천으로 카메라 렌즈 세척","동축 조명 낮추고 링 조명 조정 후 패턴 재티칭(Teach)","Gerber 및 프로그램 내 피듀셜 좌표 검증"]
+      },
+      deep:{
+        vi:"Kiểm tra độ rơ trục X/Y/Theta bàn nâng (Table Alignment) nếu sai số lặp lại > 15 µm.",
+        en:"Inspect X/Y/Theta table backlash if repeatability error exceeds 15 µm.",
+        zh:"若重复对位误差超过 15 µm，请检查印刷工作台 X/Y/Theta 轴机械背隙。",
+        ko:"반복 정밀도 오차가 15 µm를 초과하면 테이블 X/Y/Theta 축 백래시를 점검하십시오."
+      }
+    },
+    {
+      code:"PRT-02", pro:false,
+      cat:{vi:"Dao gạt & Áp lực",en:"Squeegee & Pressure",zh:"刮刀与印刷压力",ko:"스퀴지 및 인쇄 압력"},
+      t:{vi:"Kem hàn in không đều, bị rỗng hoặc thiếu trên pad Fine-Pitch",en:"Uneven, scooped, or insufficient solder paste on fine-pitch pads",zh:"细间距焊盘锡膏印刷不均、凹陷或少锡",ko:"파인피치 패드 솔더 페이스트 불균일, 스쿠핑 또는 납 부족"},
+      c:{
+        vi:["Áp lực dao gạt (Squeegee Pressure) quá thấp hoặc lệch trái/phải","Tốc độ in quá nhanh khiến kem không kịp lăn vào lỗ lưới","Độ nhớt kem hàn tăng cao do để ngoài môi trường quá lâu"],
+        en:["Squeegee pressure too low or unbalanced left-to-right","Print speed too fast preventing paste roll into apertures","Solder paste viscosity increased due to prolonged exposure"],
+        zh:["刮刀压力过低或左右不平衡","印刷速度过快导致锡膏未能充分滚入网孔","锡膏暴露时间过长导致粘度升高"],
+        ko:["스퀴지 압력이 너무 낮거나 좌우 밸런스 불균형","인쇄 속도가 너무 빨라 개구부 내 페이스트 충진 부족","장시간 노출로 인한 솔더 페이스트 점도 상승"]
+      },
+      f:{
+        vi:["Tăng áp lực dao gạt thêm 0.5–1.0 kg (chuẩn 0.2–0.3 kg/cm dài lưỡi)","Giảm tốc độ in xuống 20–35 mm/s cho linh kiện 0201 / QFN","Bổ sung kem hàn mới và khuấy đều trước khi chạy"],
+        en:["Increase squeegee pressure by 0.5–1.0 kg (target 0.2–0.3 kg/cm blade length)","Reduce print speed to 20–35 mm/s for 0201 / QFN","Add fresh solder paste and knead thoroughly before running"],
+        zh:["增加刮刀压力 0.5–1.0 kg（标准约 0.2–0.3 kg/cm 刮刀长度）","针对 0201 / QFN 元件将印刷速度降至 20–35 mm/s","补充新鲜锡膏并在运行前充分搅拌滚动"],
+        ko:["스퀴지 압력 0.5–1.0 kg 상향 (기준: 블레이드 길이당 0.2–0.3 kg/cm)","0201 / QFN 부품 대응을 위해 인쇄 속도를 20–35 mm/s로 하향","신규 솔더 페이스트 보충 및 충분한 교반(Kneading) 실시"]
+      },
+      deep:{
+        vi:"Kiểm tra độ phẳng lưỡi dao thép (60°) và hiệu chuẩn lại cảm biến lực Loadcell của đầu in.",
+        en:"Verify 60° metal squeegee flatness and calibrate print-head loadcell sensors.",
+        zh:"检查 60° 钢刮刀刀口平整度并校准印刷头称重传感器(Loadcell)。",
+        ko:"60° 메탈 스퀴지 블레이드 평탄도 확인 및 프린트 헤드 로드셀 캘리브레이션 수행."
+      }
+    },
+    {
+      code:"PRT-03", pro:false,
+      cat:{vi:"Vệ sinh dưới lưới (USC)",en:"Under-Stencil Cleaner",zh:"钢网底部擦拭 (USC)",ko:"스텐실 하면 클리닝 (USC)"},
+      t:{vi:"Cảnh báo hết giấy lau Stencil hoặc lỗi hệ thống hút chân không USC",en:"Stencil wiping paper empty or USC vacuum suction fault",zh:"钢网擦拭纸耗尽或 USC 真空吸附系统故障",ko:"스텐실 와이핑 페이퍼 소진 또는 USC 진공 흡입 이상"},
+      c:{
+        vi:["Cuộn giấy lau không dệt đã hết hoặc lắp ngược chiều trục cuốn","Bơm dung môi tẩy rửa tắc đầu phun hoặc hết bình chứa","Lực hút chân không dưới giấy yếu do rò rỉ đường ống"],
+        en:["Non-woven wiping paper roll empty or loaded backwards","Solvent pump nozzle clogged or tank empty","Weak vacuum under wiper bar due to tubing leak"],
+        zh:["无纺布擦拭纸卷用完或收放卷方向装反","清洗溶剂喷嘴堵塞或溶剂箱已空","管路漏气导致擦拭条下方真空吸力不足"],
+        ko:["부직포 와이핑 롤 소진 또는 권취 방향 역장착","세정 용제 분사 노즐 막힘 또는 탱크 잔량 부족","배관 누설로 인한 와이퍼 바 진공 흡입력 저하"]
+      },
+      f:{
+        vi:["Thay cuộn giấy lau đúng kích thước khung Stencil và căng lại trục","Kiểm tra mức dung môi và xả khí đường ống bơm","Vệ sinh khe hút thanh gạt USC"],
+        en:["Replace wiping paper roll matching stencil frame width and tension core","Check solvent tank level and prime pump line","Clean USC vacuum slot and wiper blade"],
+        zh:["更换匹配网框宽度的擦拭纸卷并张紧卷轴","检查溶剂液位并对泵管路排气","清理 USC 真空吸槽与刮条残留锡膏"],
+        ko:["스텐실 프레임 폭에 맞는 와이핑 롤 교체 및 텐션 재설정","용제 탱크 레벨 확인 및 펌프 라인 에어 빼기","USC 진공 슬롯 및 와이퍼 블레이드 세척"]
+      },
+      deep:{
+        vi:"Cài đặt lại chu kỳ lau Dry/Wet/Vacuum (thường 3–5 board/lần) để tránh lem kem mặt dưới.",
+        en:"Configure Dry/Wet/Vacuum wipe frequency (every 3–5 boards) to prevent underside smearing.",
+        zh:"优化干擦/湿擦/真空擦拭周期（通常每 3–5 片板一次），防止钢网底面渗锡。",
+        ko:"하면 납 번짐 방지를 위해 Dry/Wet/Vacuum 클리닝 주기(통상 3–5매당 1회) 재설정."
+      }
+    },
+    {
+      code:"PRT-04", pro:true,
+      cat:{vi:"Đỡ mạch & Kẹp PCB",en:"PCB Support & Clamping",zh:"PCB 支撑与夹持",ko:"PCB 서포트 및 클램핑"},
+      t:{vi:"PCB bị võng khi in dẫn đến lem kem (Smearing) ở vùng giữa bo",en:"PCB bowing during print causing paste smearing at board center",zh:"印刷时 PCB 中心下凹导致板面中部锡膏涂抹粘连",ko:"인쇄 시 PCB 중앙부 처짐으로 인한 솔더 페이스트 번짐(Smearing)"},
+      c:{
+        vi:["Thiếu pin đỡ (Support Pin) hoặc khối đỡ chân không ở tâm PCB","Lực kẹp biên (Side Clamp) quá chặt làm cong mạch mỏng 0.8mm","Khoảng hở tách khuôn (Snap-off) cài đặt chưa chuẩn"],
+        en:["Missing support pins or vacuum block at PCB center","Excessive side-clamp force bowing thin 0.8mm boards","Incorrect snap-off distance setting"],
+        zh:["PCB 中心区域缺少支撑顶针(Support Pin)或真空支撑块","侧夹紧力过大导致 0.8mm 薄板拱起变形","脱模间隙(Snap-off)参数设置不当"],
+        ko:["PCB 중앙부 서포트 핀 또는 진공 서포트 블록 누락","사이드 클램프 압력 과다로 0.8mm 박판 PCB 휨 발생","스냅오프(Snap-off) 간격 설정 오류"]
+      },
+      f:{
+        vi:["Bổ sung pin đỡ từ tính cách nhau 30–50 mm tại vùng IC lớn","Chuyển sang chế độ kẹp mặt trên (Top Clamp) hoặc giảm lực kẹp biên","Đặt Snap-off = 0 mm (in tiếp xúc) và tốc độ tách 0.5–1.5 mm/s"],
+        en:["Add magnetic support pins every 30–50 mm under large IC areas","Switch to top-clamp mode or reduce side-clamp pressure","Set Snap-off = 0 mm (on-contact) and separation speed 0.5–1.5 mm/s"],
+        zh:["在大型 IC 区域下方每隔 30–50 mm 增设磁性支撑针","切换至顶压夹持模式(Top Clamp)或减小侧夹压力","将脱模间隙设为 0 mm（接触式印刷），脱模速度设为 0.5–1.5 mm/s"],
+        ko:["대형 IC 영역 하부에 30–50 mm 간격으로 마그네틱 서포트 핀 추가","탑 클램프(Top Clamp) 모드 전환 또는 사이드 클램프 압력 하향","Snap-off = 0 mm(접촉 인쇄) 및 분리 속도 0.5–1.5 mm/s 설정"]
+      },
+      deep:{
+        vi:"Sử dụng khuôn đỡ chân không (Vacuum Block) chuyên dụng cho bo 2 mặt đã gắn linh kiện mặt dưới.",
+        en:"Use dedicated contoured vacuum support blocks for double-sided boards with bottom components.",
+        zh:"针对底面已贴装元件的双面板，建议使用专用仿形真空支撑治具。",
+        ko:"하면 부품이 실장된 양면 기판에는 전용 진공 서포트 블록(Vacuum Block) 적용 권장."
+      }
+    },
+    {
+      code:"PRT-05", pro:true,
+      cat:{vi:"Lỗ lưới & Kem hàn",en:"Aperture & Paste Type",zh:"网孔设计与锡膏型号",ko:"스텐실 개구부 및 페이스트"},
+      t:{vi:"Tắc lỗ Stencil ở pad 0201 / BGA 0.4mm gây thiếu kem liên tục",en:"Stencil aperture clogging on 0201 / 0.4mm BGA pads",zh:"0201 / 0.4mm BGA 焊盘网孔堵塞导致连续少锡",ko:"0201 / 0.4mm BGA 패드 스텐실 개구부 막힘으로 연속 납 부족"},
+      c:{
+        vi:["Tỷ lệ diện tích lỗ lưới (Area Ratio < 0.66) quá nhỏ","Kem hàn loại Type 3 hạt lớn không lọt qua lỗ siêu nhỏ","Thời gian dừng máy (Idle Time) quá 30 phút làm khô kem trong lỗ"],
+        en:["Aperture Area Ratio < 0.66 too low for proper paste release","Coarse Type 3 solder powder bridging micro-apertures","Machine idle time > 30 min drying paste inside apertures"],
+        zh:["网孔面积比(Area Ratio < 0.66)过小导致脱模不良","3号粉(Type 3)颗粒较大难以通过微细开孔","停机待料超过 30 分钟导致孔内锡膏干涸"],
+        ko:["개구부 면적비(Area Ratio < 0.66) 부족으로 이형성 저하","입자가 큰 Type 3 솔더 파우더가 미세 개구부 통과 불량","30분 이상 설비 대기(Idle)로 개구부 내 페이스트 건조"]
+      },
+      f:{
+        vi:["Chuyển sang kem hàn Type 4 hoặc Type 5 (kích thước hạt 15–25 µm)","Thực hiện chu kỳ lau ướt + hút chân không trước khi chạy tiếp","Kiểm tra lớp phủ Nano Coating mặt dưới Stencil"],
+        en:["Switch to Type 4 or Type 5 solder paste (15–25 µm particle size)","Run wet + vacuum stencil wipe cycle before resuming","Inspect stencil underside nano-coating integrity"],
+        zh:["改用 4号粉(Type 4)或 5号粉(Type 5)锡膏（粒径 15–25 µm）","恢复生产前先执行一次湿擦+真空清洗循环","检查钢网底面纳米涂层(Nano Coating)状态"],
+        ko:["Type 4 또는 Type 5 솔더 페이스트(입도 15–25 µm)로 변경","재가동 전 Wet + Vacuum 클리닝 사이클 선행 실시","스텐실 하면 나노 코팅(Nano Coating) 상태 점검"]
+      },
+      deep:{
+        vi:"Đề xuất làm lại Stencil cắt Laser đánh bóng điện hóa (Electro-polished) với độ dày 0.08–0.10 mm.",
+        en:"Specify electro-polished laser-cut stencil with 0.08–0.10 mm foil thickness.",
+        zh:"建议采用 0.08–0.10 mm 厚度的激光切割并经电抛光(Electro-polished)处理的钢网。",
+        ko:"0.08–0.10 mm 두께의 전해연마(Electro-polished) 레이저 스텐실 제작 권장."
+      }
+    },
+    {
+      code:"PRT-06", pro:true,
+      cat:{vi:"Băng tải & Cảm biến",en:"Conveyor & Sensors",zh:"轨道传输与传感器",ko:"컨베이어 및 센서"},
+      t:{vi:"Kẹt PCB tại cửa vào/ra (Conveyor Jam) hoặc lỗi cảm biến dừng bo",en:"PCB conveyor jam at entry/exit or stopper sensor fault",zh:"进出板口 PCB 卡板 (Conveyor Jam) 或阻挡传感器异常",ko:"입/출구 PCB 컨베이어 걸림(Jam) 또는 스토퍼 센서 오류"},
+      c:{
+        vi:["Độ rộng băng tải lệch 0.5–1 mm so với kích thước thực tế PCB","Dây đai truyền động mòn, trượt hoặc bám kem hàn khô","Cảm biến quang Stopper bị bẩn hoặc lệch góc phản xạ"],
+        en:["Conveyor rail width off by 0.5–1 mm from actual PCB width","Drive belts worn, slipping, or coated with dried paste","Optical stopper sensor dirty or misaligned"],
+        zh:["传输轨道宽度与实际 PCB 尺寸偏差 0.5–1 mm","传输皮带磨损打滑或粘附干涸锡膏","阻挡光电传感器脏污或反射角度偏移"],
+        ko:["컨베이어 레일 폭이 실제 PCB 폭과 0.5–1 mm 편차 발생","구동 벨트 마모, 슬립 또는 건조된 페이스트 고착","광학 스토퍼 센서 오염 또는 반사 각도 이탈"]
+      },
+      f:{
+        vi:["Hiệu chuẩn lại độ rộng ray (Conveyor Width) cộng thêm 0.3 mm khe hở","Vệ sinh sạch kem hàn bám trên dây đai và puly","Lau mắt cảm biến quang và kiểm tra tín hiệu I/O trên màn hình"],
+        en:["Calibrate conveyor width with +0.3 mm clearance","Clean dried paste from belts and pulleys","Clean optical sensor lens and verify I/O status on HMI"],
+        zh:["重新校准轨道宽度并预留 0.3 mm 运行间隙","清理皮带与同步轮上粘附的干锡膏","擦拭光电传感器并在监控画面确认 I/O 信号"],
+        ko:["컨베이어 폭 재교정 및 +0.3 mm 여유 간극 설정","벨트 및 풀리에 고착된 페이스트 세척","광학 센서 렌즈 세척 및 HMI에서 I/O 신호 확인"]
+      },
+      deep:{
+        vi:"Kiểm tra mô-tơ bước điều chỉnh độ rộng ray và cảm biến gốc (Home Sensor) của băng tải.",
+        en:"Inspect rail-width stepper motor and conveyor home origin sensor.",
+        zh:"检查调宽步进电机及轨道原点传感器(Home Sensor)工作状态。",
+        ko:"레일 폭 조절 스테핑 모터 및 컨베이어 원점 센서(Home Sensor) 점검."
+      }
+    }
   ],
   SPI: [
-    {cat:"Thể tích kem (Volume)",code:"SPI-01",t:"Báo lỗi thiếu thể tích kem hàn (Insufficient Volume < 65%)",c:["Lỗ Stencil bị bít một phần do kem khô hoặc thiếu vệ sinh","Cuộn kem hàn trên Stencil sắp hết không phủ kín vùng in","Ngưỡng giới hạn (Threshold) SPI cài đặt quá khắt khe"],f:["Kích hoạt lau Stencil tức thì và kiểm tra lượng kem trên lưới","Bổ sung kem hàn mới theo chiều dài dao gạt","Đối chiếu dữ liệu thực tế với tiêu chuẩn IPC-7527 (65%–140%)"],pro:false,deep:"Phân tích biểu đồ xu hướng (Trend Chart) theo từng pad để phát hiện sớm tắc lưới cục bộ."},
-    {cat:"Cầu kem (Bridging)",code:"SPI-02",t:"Cảnh báo cầu nối kem hàn (Solder Bridge) giữa các chân IC / QFP",c:["Lực ép dao gạt quá lớn làm kem tràn xuống khe hở dưới Stencil","Tốc độ tách khuôn (Separation Speed) quá nhanh kéo nhọn đỉnh kem","PCB bị rung hoặc dịch chuyển nhẹ ngay lúc nhấc Stencil"],f:["Giảm áp lực dao gạt và giảm tốc độ tách khuôn xuống 0.8 mm/s","Tăng tần suất lau khô mặt dưới Stencil sau mỗi 2–3 lượt in","Kiểm tra độ phẳng mặt bàn đỡ và lực giữ chân không PCB"],pro:false,deep:"Kiểm tra tính năng gửi dữ liệu bù trừ (Closed-Loop Feedback) từ SPI sang máy in kem."},
-    {cat:"Độ lệch (Offset X/Y)",code:"SPI-03",t:"Lệch tâm khối kem hàn (Offset X/Y > 25% bề rộng pad)",c:["Sai lệch căn chỉnh giữa Stencil và PCB tại máy in","Độ co giãn nhiệt của PCB đa lớp sau khi qua lò sấy/hàn mặt 1","Gốc tọa độ Gerber trong chương trình SPI chưa khớp bo thực tế"],f:["Kiểm tra kết quả căn chỉnh Fiducial tại máy Printer và bù Offset X/Y/Theta","Dùng chức năng căn chỉnh cục bộ (Local Fiducial) cho các cụm BGA/QFN","Cập nhật lại vị trí Fiducial chuẩn trong phần mềm SPI"],pro:false,deep:"Bật kết nối M2M Closed-Loop để SPI tự động gửi giá trị bù X/Y/Theta về máy in."},
-    {cat:"Chiều cao & Diện tích",code:"SPI-04",t:"Đỉnh kem nhọn (Dog-ear / Height High) vượt ngưỡng 160%",c:["Tốc độ nhấc Stencil quá nhanh tạo hiệu ứng kéo sợi kem","Độ nhớt kem hàn giảm do nhiệt độ phòng vượt quá 26°C","Lỗ Stencil có độ nhám thành vách cao"],f:["Giảm tốc độ tách Stencil và thêm thời gian trễ tách (Separation Delay 0.5s)","Kiểm soát nhiệt độ khu vực in ở mức 22–25°C, độ ẩm 40–60%","Kiểm tra lại thông số độ dày Stencil khai báo trong SPI"],pro:true,deep:"Dùng bộ lọc nhiễu phản xạ (Reflection Filter) cho bề mặt pad mạ ENIG hoặc HASL."},
-    {cat:"Cong vênh (Warpage)",code:"SPI-05",t:"Lỗi đo sai chiều cao do PCB bị cong vênh (Board Warpage)",c:["PCB mỏng < 1.0 mm hoặc cắt rãnh V-cut sâu gây võng cục bộ","Hệ thống kẹp/hút chân không bàn đo SPI giữ bo chưa phẳng","Chưa bật thuật toán bù mặt phẳng chuẩn (Z-Reference Plane)"],f:["Kiểm tra áp suất chân không bàn giữ PCB tại trạm SPI","Bật tính năng đo độ cao mặt nền Solder Mask quanh từng pad","Bổ sung thanh đỡ dưới đáy bo trong khoang đo SPI"],pro:true,deep:"Hiệu chuẩn lại Z-Axis Laser/Projector bằng tấm chuẩn Calibration Plate của hãng."},
-    {cat:"Quang học & Hiệu chuẩn",code:"SPI-06",t:"Lỗi mất đồng bộ Projector 3D / Lỗi bóng đổ (Shadow Error)",c:["Đèn chiếu vân sáng Moiré hoặc nguồn Laser suy giảm cường độ","Bụi bẩn bám trên thấu kính telecentric hoặc gương phản xạ","Linh kiện cao nằm sát vùng đo gây che khuất tia chiếu"],f:["Vệ sinh hệ thống quang học và chạy chu trình hiệu chuẩn 3D Calibration","Chuyển sang chế độ quét đa hướng (Multi-Direction Scan) để khử bóng","Kiểm tra cáp tín hiệu camera tốc độ cao"],pro:true,deep:"Kiểm tra nhiệt độ trong buồng quang học và thời gian hoạt động của bóng LED/Laser."}
+    {
+      code:"SPI-01", pro:false,
+      cat:{vi:"Thể tích kem (Volume)",en:"Solder Paste Volume",zh:"锡膏体积检测",ko:"솔더 페이스트 체적"},
+      t:{vi:"Báo lỗi thiếu thể tích kem hàn (Insufficient Volume < 65%)",en:"Insufficient solder paste volume alarm (< 65%)",zh:"锡膏体积不足报警 (Volume < 65%)",ko:"솔더 페이스트 체적 부족 알람 (< 65%)"},
+      c:{
+        vi:["Lỗ Stencil bị bít một phần do kem khô hoặc thiếu vệ sinh","Cuộn kem hàn trên Stencil sắp hết không phủ kín vùng in","Ngưỡng giới hạn (Threshold) SPI cài đặt quá khắt khe"],
+        en:["Stencil apertures partially clogged due to dry paste","Paste bead on stencil depleted and not covering print area","SPI inspection threshold limits set overly tight"],
+        zh:["钢网开孔因锡膏干结或清洁不足而部分堵塞","钢网上锡膏滚动量不足，未完全覆盖印刷区域","SPI 检测阈值上下限设置过于严苛"],
+        ko:["페이스트 건조 또는 세척 부족으로 스텐실 개구부 일부 막힘","스텐실 위 페이스트 잔량 부족으로 인쇄 영역 미달","SPI 검사 임계값(Threshold) 기준이 과도하게 엄격함"]
+      },
+      f:{
+        vi:["Kích hoạt lau Stencil tức thì và kiểm tra lượng kem trên lưới","Bổ sung kem hàn mới theo chiều dài dao gạt","Đối chiếu dữ liệu thực tế với tiêu chuẩn IPC-7527 (65%–140%)"],
+        en:["Trigger immediate stencil wipe and inspect paste roll","Replenish fresh solder paste across squeegee length","Verify thresholds against IPC-7527 guidelines (65%–140%)"],
+        zh:["立即执行钢网清洗并检查网面锡膏余量","沿刮刀全长补充新鲜锡膏","参照 IPC-7527 标准（65%–140%）核对检测阈值"],
+        ko:["즉시 스텐실 클리닝 실행 및 페이스트 잔량 확인","스퀴지 길이에 맞춰 신규 솔더 페이스트 보충","IPC-7527 기준(65%–140%)에 맞춰 검사 임계값 검토"]
+      },
+      deep:{
+        vi:"Phân tích biểu đồ xu hướng (Trend Chart) theo từng pad để phát hiện sớm tắc lưới cục bộ.",
+        en:"Review pad-level trend charts to detect localized aperture clogging early.",
+        zh:"分析单焊盘体积趋势图(Trend Chart)，提前预警局部网孔堵塞。",
+        ko:"패드별 트렌드 차트(Trend Chart)를 분석하여 국부적 개구부 막힘을 조기 감지."
+      }
+    },
+    {
+      code:"SPI-02", pro:false,
+      cat:{vi:"Cầu kem (Bridging)",en:"Solder Paste Bridging",zh:"锡膏桥接连锡",ko:"솔더 페이스트 브릿지"},
+      t:{vi:"Cảnh báo cầu nối kem hàn (Solder Bridge) giữa các chân IC / QFP",en:"Solder paste bridge warning between fine-pitch IC / QFP leads",zh:"IC / QFP 引脚间锡膏桥接连锡报警",ko:"IC / QFP 리드 간 솔더 페이스트 브릿지 경고"},
+      c:{
+        vi:["Lực ép dao gạt quá lớn làm kem tràn xuống khe hở dưới Stencil","Tốc độ tách khuôn (Separation Speed) quá nhanh kéo nhọn đỉnh kem","PCB bị rung hoặc dịch chuyển nhẹ ngay lúc nhấc Stencil"],
+        en:["Excessive squeegee pressure forcing paste beneath stencil","Fast separation speed pulling paste peaks into bridges","PCB vibration or micro-shift during stencil release"],
+        zh:["刮刀压力过大导致锡膏从钢网底部间隙挤出","脱模分离速度过快拉尖锡膏形成桥连","抬起钢网瞬间 PCB 发生抖动或微小位移"],
+        ko:["스퀴지 압력 과다로 스텐실 하면 틈새로 페이스트 침투","분리 속도 과다로 페이스트 끝단이 끌려 브릿지 형성","스텐실 이형 순간 PCB 진동 또는 미세 슬립 발생"]
+      },
+      f:{
+        vi:["Giảm áp lực dao gạt và giảm tốc độ tách khuôn xuống 0.8 mm/s","Tăng tần suất lau khô mặt dưới Stencil sau mỗi 2–3 lượt in","Kiểm tra độ phẳng mặt bàn đỡ và lực giữ chân không PCB"],
+        en:["Lower squeegee pressure and reduce separation speed to 0.8 mm/s","Increase dry under-stencil wipe frequency every 2–3 prints","Check support table flatness and PCB vacuum hold-down"],
+        zh:["降低刮刀压力并将脱模速度降至 0.8 mm/s","将钢网底部干擦频率提高至每 2–3 片一次","检查支撑平台平整度及 PCB 真空吸附力"],
+        ko:["스퀴지 압력 하향 및 분리 속도를 0.8 mm/s로 감속","매 2–3회 인쇄마다 스텐실 하면 건식 클리닝 주기 단축","서포트 테이블 평탄도 및 PCB 진공 흡착력 점검"]
+      },
+      deep:{
+        vi:"Kiểm tra tính năng gửi dữ liệu bù trừ (Closed-Loop Feedback) từ SPI sang máy in kem.",
+        en:"Verify M2M closed-loop feedback link from SPI to solder paste printer.",
+        zh:"检查 SPI 至印刷机的闭环补偿反馈(Closed-Loop Feedback)通讯状态。",
+        ko:"SPI에서 프린터로의 클로즈드 루프 피드백(Closed-Loop) 보정 연동 점검."
+      }
+    },
+    {
+      code:"SPI-03", pro:false,
+      cat:{vi:"Độ lệch (Offset X/Y)",en:"Paste Registration Offset",zh:"锡膏印刷偏移",ko:"인쇄 오프셋 (Offset X/Y)"},
+      t:{vi:"Lệch tâm khối kem hàn (Offset X/Y > 25% bề rộng pad)",en:"Solder paste deposit offset (X/Y > 25% of pad width)",zh:"锡膏印刷位置偏移 (Offset X/Y > 焊盘宽度的 25%)",ko:"솔더 페이스트 도포 위치 이탈 (Offset X/Y > 패드 폭의 25%)"},
+      c:{
+        vi:["Sai lệch căn chỉnh giữa Stencil và PCB tại máy in","Độ co giãn nhiệt của PCB đa lớp sau khi qua lò sấy/hàn mặt 1","Gốc tọa độ Gerber trong chương trình SPI chưa khớp bo thực tế"],
+        en:["Stencil-to-PCB alignment drift at screen printer","Thermal shrinkage/stretch of multilayer PCB after side-1 reflow","Gerber origin in SPI recipe misaligned with actual board"],
+        zh:["印刷机钢网与 PCB 对位基准发生偏移","多层 PCB 经过一面回流焊后产生热胀冷缩变形","SPI 程序中的 Gerber 原点坐标与实物板存在偏差"],
+        ko:["프린터에서 스텐실과 PCB 간 정렬 오차 발생","1면 리플로우 후 다층 PCB의 열 수축/팽창 변형","SPI 레시피의 Gerber 원점 좌표가 실제 기판과 불일치"]
+      },
+      f:{
+        vi:["Kiểm tra kết quả căn chỉnh Fiducial tại máy Printer và bù Offset X/Y/Theta","Dùng chức năng căn chỉnh cục bộ (Local Fiducial) cho các cụm BGA/QFN","Cập nhật lại vị trí Fiducial chuẩn trong phần mềm SPI"],
+        en:["Check printer fiducial alignment and apply X/Y/Theta offset","Enable local fiducials for fine-pitch BGA/QFN packages","Re-teach fiducial reference positions in SPI software"],
+        zh:["核对印刷机基准点对位结果并补偿 X/Y/Theta 偏移量","针对细间距 BGA/QFN 启用局部基准点(Local Fiducial)","在 SPI 软件中重新校准基准点参考位置"],
+        ko:["프린터 피듀셜 정렬 결과 확인 및 X/Y/Theta 오프셋 보정","미세 피치 BGA/QFN 영역에 로컬 피듀셜(Local Fiducial) 적용","SPI 소프트웨어에서 피듀셜 기준 위치 재설정"]
+      },
+      deep:{
+        vi:"Bật kết nối M2M Closed-Loop để SPI tự động gửi giá trị bù X/Y/Theta về máy in.",
+        en:"Enable M2M closed-loop feedback so SPI automatically sends X/Y/Theta corrections to printer.",
+        zh:"开启 M2M 闭环联动，使 SPI 自动向印刷机发送 X/Y/Theta 实时补偿值。",
+        ko:"M2M 클로즈드 루프를 활성화하여 SPI가 프린터로 X/Y/Theta 보정값을 자동 전송하도록 설정."
+      }
+    },
+    {
+      code:"SPI-04", pro:true,
+      cat:{vi:"Chiều cao & Diện tích",en:"Height & Dog-Ear Peak",zh:"锡膏高度与拉尖",ko:"납 높이 및 도그이어(Dog-ear)"},
+      t:{vi:"Đỉnh kem nhọn (Dog-ear / Height High) vượt ngưỡng 160%",en:"Sharp paste peaks (Dog-ear / High Height > 160%)",zh:"锡膏拉尖过高 (Dog-ear / Height > 160%)",ko:"페이스트 끝단 뾰족함 (Dog-ear / 높이 > 160%)"},
+      c:{
+        vi:["Tốc độ nhấc Stencil quá nhanh tạo hiệu ứng kéo sợi kem","Độ nhớt kem hàn giảm do nhiệt độ phòng vượt quá 26°C","Lỗ Stencil có độ nhám thành vách cao"],
+        en:["Rapid stencil snap-off pulling paste into tall peaks","Paste viscosity drop due to ambient room temperature > 26°C","Rough aperture sidewall finish inside stencil"],
+        zh:["钢网抬起速度过快产生拉丝尖峰","车间环境温度超过 26°C 导致锡膏粘度下降","钢网开孔内壁粗糙度过高影响脱模"],
+        ko:["스텐실 분리 속도가 빨라 페이스트가 끌려 올라감","작업장 온도 26°C 초과로 솔더 페이스트 점도 저하","스텐실 개구부 내벽 거칠기 과다로 이형 불량"]
+      },
+      f:{
+        vi:["Giảm tốc độ tách Stencil và thêm thời gian trễ tách (Separation Delay 0.5s)","Kiểm soát nhiệt độ khu vực in ở mức 22–25°C, độ ẩm 40–60%","Kiểm tra lại thông số độ dày Stencil khai báo trong SPI"],
+        en:["Lower separation speed and add 0.5s separation delay","Maintain print area at 22–25°C and 40–60% RH","Verify nominal stencil thickness setting in SPI recipe"],
+        zh:["降低脱模速度并增加 0.5s 脱模延时(Separation Delay)","将印刷区温湿度控制在 22–25°C、40–60% RH","核对 SPI 程序中输入的钢网标称厚度"],
+        ko:["분리 속도 하향 및 분리 지연 시간(Separation Delay 0.5s) 추가","인쇄 구역 온도를 22–25°C, 습도를 40–60% RH로 유지","SPI 레시피에 입력된 스텐실 두께 설정값 확인"]
+      },
+      deep:{
+        vi:"Dùng bộ lọc nhiễu phản xạ (Reflection Filter) cho bề mặt pad mạ ENIG hoặc HASL.",
+        en:"Apply specular reflection filter for shiny ENIG or HASL pad finishes.",
+        zh:"针对 ENIG 沉金或 HASL 喷锡高反光焊盘启用镜面反射滤波算法。",
+        ko:"고반사 ENIG 또는 HASL 패드 표면에는 난반사 필터(Reflection Filter) 적용."
+      }
+    },
+    {
+      code:"SPI-05", pro:true,
+      cat:{vi:"Cong vênh (Warpage)",en:"PCB Warpage Compensation",zh:"PCB 翘曲度补偿",ko:"기판 휨(Warpage) 보정"},
+      t:{vi:"Lỗi đo sai chiều cao do PCB bị cong vênh (Board Warpage)",en:"Height measurement error caused by PCB warpage",zh:"PCB 翘曲变形导致 3D 高度测量失真",ko:"PCB 휨(Warpage)으로 인한 3D 높이 측정 오차"},
+      c:{
+        vi:["PCB mỏng < 1.0 mm hoặc cắt rãnh V-cut sâu gây võng cục bộ","Hệ thống kẹp/hút chân không bàn đo SPI giữ bo chưa phẳng","Chưa bật thuật toán bù mặt phẳng chuẩn (Z-Reference Plane)"],
+        en:["Thin PCB < 1.0 mm or deep V-cut scoring causing local bow","SPI inspection stage vacuum/clamping not flattening board","Local Z-reference solder mask plane compensation disabled"],
+        zh:["PCB 厚度 < 1.0 mm 或 V-cut 槽过深导致局部下凹","SPI 检测台夹持/真空吸附未能将板面压平","未启用焊盘周边阻焊层 Z 轴基准面动态补偿"],
+        ko:["1.0 mm 미만 박판 PCB 또는 깊은 V-cut으로 인한 국부 처짐","SPI 측정 스테이지 진공/클램핑이 기판을 평탄하게 고정하지 못함","패드 주변 솔더마스크 Z-기준면 보정 알고리즘 비활성화"]
+      },
+      f:{
+        vi:["Kiểm tra áp suất chân không bàn giữ PCB tại trạm SPI","Bật tính năng đo độ cao mặt nền Solder Mask quanh từng pad","Bổ sung thanh đỡ dưới đáy bo trong khoang đo SPI"],
+        en:["Verify PCB table vacuum pressure inside SPI stage","Enable local solder-mask Z-reference measurement around pads","Add bottom support rails/pins inside SPI measurement zone"],
+        zh:["检查 SPI 检测台面真空吸附压力","开启每个焊盘周边阻焊层基准面高度动态测算","在 SPI 检测腔体底部增设辅助支撑条"],
+        ko:["SPI 스테이지 내 PCB 고정 진공 압력 점검","각 패드 주변 솔더마스크 Z-기준면 높이 측정 기능 활성화","SPI 측정 챔버 하부에 보조 서포트 바 추가"]
+      },
+      deep:{
+        vi:"Hiệu chuẩn lại Z-Axis Laser/Projector bằng tấm chuẩn Calibration Plate của hãng.",
+        en:"Calibrate Z-axis projector/laser height using OEM certified calibration plate.",
+        zh:"使用原厂标准高度校准块重新校准 3D 投影仪/激光 Z 轴基准。",
+        ko:"제조사 공인 캘리브레이션 플레이트를 사용하여 Z축 프로젝터/레이저 높이 재교정."
+      }
+    },
+    {
+      code:"SPI-06", pro:true,
+      cat:{vi:"Quang học & Hiệu chuẩn",en:"3D Optics & Shadow",zh:"3D 光学与阴影干扰",ko:"3D 광학 및 그림자 간섭"},
+      t:{vi:"Lỗi mất đồng bộ Projector 3D / Lỗi bóng đổ (Shadow Error)",en:"3D Moiré projector sync fault or tall-component shadow error",zh:"3D 条纹投影仪同步异常或高元件阴影遮挡错误",ko:"3D 프로젝터 동기화 오류 또는 고부품 그림자(Shadow) 간섭"},
+      c:{
+        vi:["Đèn chiếu vân sáng Moiré hoặc nguồn Laser suy giảm cường độ","Bụi bẩn bám trên thấu kính telecentric hoặc gương phản xạ","Linh kiện cao nằm sát vùng đo gây che khuất tia chiếu"],
+        en:["Moiré fringe projector LED or laser intensity degraded","Dust on telecentric lens or optical mirrors","Tall adjacent components casting shadows onto paste deposits"],
+        zh:["莫尔条纹投影光源或激光器光强衰减","远心镜头或光学反射镜表面积灰","邻近高大元件遮挡投影光线产生阴影"],
+        ko:["모아레 패턴 프로젝터 LED 또는 레이저 광량 저하","텔레센트릭 렌즈 또는 반사경 표면에 먼지 부착","인접한 높은 부품이 투사광을 가려 그림자 발생"]
+      },
+      f:{
+        vi:["Vệ sinh hệ thống quang học và chạy chu trình hiệu chuẩn 3D Calibration","Chuyển sang chế độ quét đa hướng (Multi-Direction Scan) để khử bóng","Kiểm tra cáp tín hiệu camera tốc độ cao"],
+        en:["Clean optical path and run full 3D system calibration","Enable multi-direction projection scan to eliminate shadows","Inspect high-speed camera trigger and data cables"],
+        zh:["清洁光学组件并执行完整 3D 光学系统校准","切换至多方向投影扫描模式(Multi-Direction Scan)消除阴影","检查高速相机触发线与数据传输线缆"],
+        ko:["광학계 세척 후 전체 3D 캘리브레이션 실행","그림자 제거를 위해 다방향 스캔(Multi-Direction Scan) 모드 활성화","고속 카메라 트리거 및 데이터 케이블 연결 점검"]
+      },
+      deep:{
+        vi:"Kiểm tra nhiệt độ trong buồng quang học và thời gian hoạt động của bóng LED/Laser.",
+        en:"Check optical head internal temperature and cumulative LED/Laser runtime hours.",
+        zh:"检查光学检测头内部温度及 LED/激光光源累计运行小时数。",
+        ko:"광학 헤드 내부 온도 및 LED/레이저 광원 누적 가동 시간 점검."
+      }
+    }
   ],
   Mounter: [
-    {cat:"Hút chân không (Vacuum)",code:"MNT-01",t:"Lỗi hút chân không yếu hoặc rò rỉ (Vacuum / Suction Error)",c:["Đầu hút (Nozzle) bị tắc bởi bụi giấy băng linh kiện hoặc kem hàn","Gioăng cao su (O-ring) trên trục holder bị mòn hoặc rách","Van điện từ (Solenoid Valve) đóng mở chậm hoặc tắc bộ lọc khí"],f:["Tháo Nozzle ngâm siêu âm và thông lỗ bằng kim chuyên dụng","Kiểm tra, thay thế O-ring trục và vệ sinh bộ lọc Vacuum Filter","Đo kiểm mức chân không tại màn hình chẩn đoán (đạt < -60 kPa)"],pro:false,deep:"Kiểm tra độ rơ cơ khí của ống trục Z (Spline Shaft) và bôi mỡ chuyên dụng của hãng."},
-    {cat:"Nhận diện Camera (Vision)",code:"MNT-02",t:"Lỗi nhận diện hình ảnh linh kiện (Component Recognition Error)",c:["Chọn sai kích thước hoặc hình dạng thân linh kiện trong thư viện","Đèn chiếu sáng (Side/Front/Coaxial) bám bụi hoặc sai mức sáng","Đầu hút quá lớn lộ viền sau lưng linh kiện gây nhiễu nền"],f:["Kiểm tra kích thước L×W×T thực tế của linh kiện bằng thước cặp","Lau sạch mặt kính bảo vệ camera nhận diện (Line/Fly/Stage Camera)","Đổi sang Nozzle có đường kính nhỏ hơn thân linh kiện"],pro:false,deep:"Hiệu chuẩn lại độ sáng đèn Vision và thông số ngưỡng tương phản (Contrast/Threshold)."},
-    {cat:"Feeder & Cấp liệu",code:"MNT-03",t:"Lỗi bước tiến băng linh kiện hoặc kẹt băng phủ (Feeder Feed Error)",c:["Bánh răng kéo băng của Feeder bị mòn hoặc kẹt vụn băng nhựa","Băng phủ (Cover Tape) bị đứt hoặc cuốn lỏng tại hộp thu hồi","Đặt sai bước tiến Pitch (2mm vs 4mm) trên Feeder điện tử"],f:["Thay thế bằng Feeder dự phòng đã hiệu chuẩn và gắn thẻ bảo trì","Kiểm tra độ căng băng phủ và lắp lại chốt khóa Feeder trên bàn máy","Xác nhận đúng thông số Pitch trong chương trình sản xuất"],pro:false,deep:"Kiểm tra chân tiếp xúc nguồn/tín hiệu (Connector Pins) trên thanh Feeder Bank."},
-    {cat:"Gắn lệch & Gãy (Placement)",code:"MNT-04",t:"Linh kiện gắn lệch pad, dựng đứng (Tombstone) hoặc bị lật mặt",c:["Lực đặt (Placement Force) quá mạnh làm bắn linh kiện khỏi kem hàn","Chiều cao Z-Teach chưa chính xác hoặc PCB thiếu pin đỡ bên dưới","Tốc độ di chuyển đầu gắn quá cao với linh kiện nặng/lớn"],f:["Giảm lực đặt xuống 1.0–1.5 N cho chip nhỏ và hiệu chuẩn lại độ dày PCB","Bổ sung pin đỡ dưới gầm bo tại vị trí đặt IC/Connector lớn","Giảm tốc độ trục X/Y/Theta xuống mức 50–70% cho linh kiện đặc thù"],pro:true,deep:"Chạy quy trình hiệu chuẩn tự động (Auto Calibration / MAC) bù lệch giữa Camera và Head."},
-    {cat:"Đổi Nozzle (ANC)",code:"MNT-05",t:"Lỗi lấy hoặc trả Nozzle tại trạm đổi tự động (ANC Error)",c:["Vị trí lỗ khay ANC bị lệch tọa độ X/Y/Z so với đầu gắn","Chốt gài hoặc lò xo giữ Nozzle trên đầu gắn bị kẹt","Nozzle bị cong đầu hoặc kẹt dị vật không lọt xuống lỗ khay"],f:["Kiểm tra trực quan lỗ khay ANC và loại bỏ Nozzle bị biến dạng","Vệ sinh ổ giữ Nozzle và kiểm tra hành trình trượt lên xuống","Thực hiện dạy lại tọa độ trạm ANC (ANC Position Teaching)"],pro:true,deep:"Kiểm tra cảm biến xác nhận có/không Nozzle (Nozzle Presence Sensor) tại trạm ANC."},
-    {cat:"Servo & Trục X/Y/Z",code:"MNT-06",t:"Lỗi quá tải Servo trục X/Y/Z hoặc lệch gốc (Servo Overload / Origin)",c:["Thanh trượt tuyến tính (Linear Guide) và vít me bi bị khô mỡ","Vướng vật cản trên hành trình đầu gắn hoặc kẹt dây cáp kéo","Encoder hoặc driver động cơ Servo báo lỗi quá dòng"],f:["Tắt nguồn, kiểm tra cơ khí bằng tay xem trục có điểm kẹt cứng không","Vệ sinh bụi bẩn trên thanh ray và bơm mỡ bôi trơn đúng mã hãng","Khởi động lại máy và thực hiện về gốc (Origin Return)"],pro:true,deep:"Kiểm tra điện áp nguồn Servo 24V/200V và đọc mã cảnh báo chi tiết trên bộ Driver."}
+    {
+      code:"MNT-01", pro:false,
+      cat:{vi:"Hút chân không (Vacuum)",en:"Nozzle Vacuum & Suction",zh:"吸嘴真空吸附",ko:"노즐 진공 및 흡착"},
+      t:{vi:"Lỗi hút chân không yếu hoặc rò rỉ (Vacuum / Suction Error)",en:"Weak nozzle vacuum or suction leak alarm",zh:"吸嘴真空负压不足或漏气报警 (Vacuum Error)",ko:"노즐 진공 압력 저하 또는 누설 알람 (Vacuum Error)"},
+      c:{
+        vi:["Đầu hút (Nozzle) bị tắc bởi bụi giấy băng linh kiện hoặc kem hàn","Gioăng cao su (O-ring) trên trục holder bị mòn hoặc rách","Van điện từ (Solenoid Valve) đóng mở chậm hoặc tắc bộ lọc khí"],
+        en:["Nozzle tip clogged with paper carrier lint or solder paste","Holder shaft rubber O-ring worn, cracked, or missing","Solenoid valve sluggish or vacuum filter clogged"],
+        zh:["吸嘴(Nozzle)孔被纸带纤维碎屑或锡膏堵塞","吸嘴杆密封圈(O-ring)磨损老化或破损漏气","电磁阀响应迟缓或真空过滤器堵塞"],
+        ko:["지대 테이프 먼지 또는 솔더 페이스트로 노즐 팁 막힘","노즐 홀더 축 고무 O-ring 마모, 손상 또는 이탈","솔레노이드 밸브 응답 지연 또는 진공 필터 막힘"]
+      },
+      f:{
+        vi:["Tháo Nozzle ngâm siêu âm và thông lỗ bằng kim chuyên dụng","Kiểm tra, thay thế O-ring trục và vệ sinh bộ lọc Vacuum Filter","Đo kiểm mức chân không tại màn hình chẩn đoán (đạt < -60 kPa)"],
+        en:["Ultrasonic-clean nozzle and clear bore with cleaning pin","Inspect/replace shaft O-ring and clean vacuum filter","Verify vacuum reading in diagnostics (< -60 kPa)"],
+        zh:["拆下吸嘴进行超声波清洗并用专用通针疏通","检查更换吸嘴杆 O-ring 并清理真空滤芯","在诊断画面确认真空负压值（需达到 < -60 kPa）"],
+        ko:["노즐 탈거 후 초음파 세척 및 전용 핀으로 구멍 관통","홀더 축 O-ring 교체 및 진공 필터 세척/교체","진단 화면에서 진공 압력 확인 (< -60 kPa 기준)"]
+      },
+      deep:{
+        vi:"Kiểm tra độ rơ cơ khí của ống trục Z (Spline Shaft) và bôi mỡ chuyên dụng của hãng.",
+        en:"Inspect Z-axis spline shaft play and apply OEM-specified grease.",
+        zh:"检查 Z 轴花键轴(Spline Shaft)机械旷量并涂抹原厂指定润滑脂。",
+        ko:"Z축 스플라인 샤프트(Spline Shaft) 유격 점검 및 제조사 지정 그리스 도포."
+      }
+    },
+    {
+      code:"MNT-02", pro:false,
+      cat:{vi:"Nhận diện Camera (Vision)",en:"Component Vision Recognition",zh:"元件视觉识别",ko:"부품 비전 인식"},
+      t:{vi:"Lỗi nhận diện hình ảnh linh kiện (Component Recognition Error)",en:"Component vision recognition failure (Shape / Contrast)",zh:"元件视觉图像识别失败 (Component Recognition Error)",ko:"부품 비전 이미지 인식 불량 (Component Recognition Error)"},
+      c:{
+        vi:["Chọn sai kích thước hoặc hình dạng thân linh kiện trong thư viện","Đèn chiếu sáng (Side/Front/Coaxial) bám bụi hoặc sai mức sáng","Đầu hút quá lớn lộ viền sau lưng linh kiện gây nhiễu nền"],
+        en:["Incorrect component body L×W×T dimensions in part library","Vision illumination (Side/Front/Coaxial) dusty or misadjusted","Oversized nozzle tip visible behind component body"],
+        zh:["元件库中设定的本体尺寸 L×W×T 与实物不符","侧光/前光/同轴光源积灰或亮度参数偏移","吸嘴尺寸过大超出元件轮廓造成背景干扰"],
+        ko:["부품 라이브러리의 외형 치수(L×W×T) 설정 오류","측면/전면/동축 조명 오염 또는 광량 설정 이상","부품 외곽보다 큰 노즐 사용으로 배경 간섭 발생"]
+      },
+      f:{
+        vi:["Kiểm tra kích thước L×W×T thực tế của linh kiện bằng thước cặp","Lau sạch mặt kính bảo vệ camera nhận diện (Line/Fly/Stage Camera)","Đổi sang Nozzle có đường kính nhỏ hơn thân linh kiện"],
+        en:["Measure actual component L×W×T with digital calipers","Clean line/fly/stage vision camera protective glass","Select smaller nozzle diameter within component footprint"],
+        zh:["使用游标卡尺实测元件实际长宽高 L×W×T","擦拭飞行相机/固定相机保护玻璃镜片","更换直径小于元件本体的适配吸嘴"],
+        ko:["디지털 캘리퍼스로 실제 부품 치수(L×W×T) 측정 및 수정","라인/플라이/스테이지 비전 카메라 보호 유리 세척","부품 외형보다 작은 직경의 노즐로 교체"]
+      },
+      deep:{
+        vi:"Hiệu chuẩn lại độ sáng đèn Vision và thông số ngưỡng tương phản (Contrast/Threshold).",
+        en:"Calibrate vision LED intensity and binary contrast threshold levels.",
+        zh:"重新校准视觉光源亮度及二值化对比度阈值(Threshold)。",
+        ko:"비전 LED 광량 및 대비 임계값(Contrast/Threshold) 재교정."
+      }
+    },
+    {
+      code:"MNT-03", pro:false,
+      cat:{vi:"Feeder & Cấp liệu",en:"Feeder & Tape Advance",zh:"飞达供料与进带",ko:"피더 및 테이프 이송"},
+      t:{vi:"Lỗi bước tiến băng linh kiện hoặc kẹt băng phủ (Feeder Feed Error)",en:"Feeder tape pitch advance error or cover tape jam",zh:"飞达进料步距异常或盖带卡滞 (Feeder Feed Error)",ko:"피더 테이프 피치 이송 불량 또는 커버 테이프 걸림"},
+      c:{
+        vi:["Bánh răng kéo băng của Feeder bị mòn hoặc kẹt vụn băng nhựa","Băng phủ (Cover Tape) bị đứt hoặc cuốn lỏng tại hộp thu hồi","Đặt sai bước tiến Pitch (2mm vs 4mm) trên Feeder điện tử"],
+        en:["Feeder sprocket teeth worn or jammed with tape debris","Cover tape snapped or loose inside take-up reel","Wrong feed pitch (2mm vs 4mm) configured on electric feeder"],
+        zh:["飞达棘轮齿磨损或卡入载带碎屑","上盖带(Cover Tape)断裂或卷带盒张力松脱","电动飞达进料步距(2mm 与 4mm)设置错误"],
+        ko:["피더 스프로킷 기어 마모 또는 테이프 파편 끼임","커버 테이프 단선 또는 권취 릴 텐션 풀림","전동 피더의 이송 피치(2mm vs 4mm) 설정 오류"]
+      },
+      f:{
+        vi:["Thay thế bằng Feeder dự phòng đã hiệu chuẩn và gắn thẻ bảo trì","Kiểm tra độ căng băng phủ và lắp lại chốt khóa Feeder trên bàn máy","Xác nhận đúng thông số Pitch trong chương trình sản xuất"],
+        en:["Swap with calibrated spare feeder and tag faulty unit","Verify cover tape tension and re-seat feeder latch on bank","Confirm correct tape pitch setting in placement program"],
+        zh:["更换已校准的备用飞达并将故障飞达挂牌送修","检查盖带剥离张力并重新锁紧飞达台卡扣","在贴片程序中核对正确的载带步距(Pitch)"],
+        ko:["교정 완료된 예비 피더로 교체 후 불량 피더 수리 의뢰","커버 테이프 텐션 확인 및 피더 뱅크 록킹 재체결","생산 프로그램 내 테이프 피치(Pitch) 설정값 확인"]
+      },
+      deep:{
+        vi:"Kiểm tra chân tiếp xúc nguồn/tín hiệu (Connector Pins) trên thanh Feeder Bank.",
+        en:"Inspect power/communication connector pins on the feeder bank.",
+        zh:"检查飞达底座(Feeder Bank)电源及通讯连接器针脚接触状态。",
+        ko:"피더 뱅크(Feeder Bank)의 전원 및 통신 커넥터 핀 접촉 상태 점검."
+      }
+    },
+    {
+      code:"MNT-04", pro:true,
+      cat:{vi:"Gắn lệch & Gãy (Placement)",en:"Placement Shift & Tombstone",zh:"贴偏、立碑与翻转",ko:"실장 오프셋 및 툼스톤"},
+      t:{vi:"Linh kiện gắn lệch pad, dựng đứng (Tombstone) hoặc bị lật mặt",en:"Component placement shift, tombstoning, or flipped chip",zh:"元件贴装偏移、立碑 (Tombstone) 或翻面不良",ko:"부품 실장 위치 이탈, 툼스톤(맨해튼) 또는 뒤집힘 불량"},
+      c:{
+        vi:["Lực đặt (Placement Force) quá mạnh làm bắn linh kiện khỏi kem hàn","Chiều cao Z-Teach chưa chính xác hoặc PCB thiếu pin đỡ bên dưới","Tốc độ di chuyển đầu gắn quá cao với linh kiện nặng/lớn"],
+        en:["Excessive placement Z-force knocking small chips out of paste","Inaccurate Z-teach height or missing PCB underside support pins","Head X/Y/Theta acceleration too high for large/heavy parts"],
+        zh:["贴装下压力(Placement Force)过大将微小元件弹飞","贴装高度 Z-Teach 不准或 PCB 下方缺少支撑顶针","针对大尺寸/重型元件贴片头移动加速度过高"],
+        ko:["장착 압력(Z-Force) 과다로 소형 칩이 페이스트 밖으로 튕김","Z축 실장 높이 티칭 오차 또는 PCB 하부 서포트 핀 누락","대형/중량 부품에 대해 헤드 X/Y/Theta 이송 속도 과다"]
+      },
+      f:{
+        vi:["Giảm lực đặt xuống 1.0–1.5 N cho chip nhỏ và hiệu chuẩn lại độ dày PCB","Bổ sung pin đỡ dưới gầm bo tại vị trí đặt IC/Connector lớn","Giảm tốc độ trục X/Y/Theta xuống mức 50–70% cho linh kiện đặc thù"],
+        en:["Reduce placement force to 1.0–1.5 N for small chips and verify PCB thickness","Add underside support pins beneath large ICs and connectors","Lower X/Y/Theta speed to 50–70% for heavy/odd-form parts"],
+        zh:["将微小片式元件贴装压力降至 1.0–1.5 N 并核对板厚","在大型 IC 与连接器下方增设支撑顶针","针对异形/重型元件将 X/Y/Theta 速度降至 50–70%"],
+        ko:["소형 칩 장착 압력을 1.0–1.5 N으로 하향 및 PCB 두께 재확인","대형 IC 및 커넥터 하부 위치에 서포트 핀 추가","특수/중량 부품은 X/Y/Theta 축 속도를 50–70%로 감속"]
+      },
+      deep:{
+        vi:"Chạy quy trình hiệu chuẩn tự động (Auto Calibration / MAC) bù lệch giữa Camera và Head.",
+        en:"Execute machine auto-calibration (MAC) to compensate head-to-camera offsets.",
+        zh:"执行设备自动校准程序(Auto Calibration / MAC)补偿贴装头与相机偏差。",
+        ko:"헤드와 카메라 간 오프셋 보정을 위해 설비 자동 캘리브레이션(MAC) 실행."
+      }
+    },
+    {
+      code:"MNT-05", pro:true,
+      cat:{vi:"Đổi Nozzle (ANC)",en:"Auto Nozzle Changer (ANC)",zh:"自动换嘴站 (ANC)",ko:"자동 노즐 교환기 (ANC)"},
+      t:{vi:"Lỗi lấy hoặc trả Nozzle tại trạm đổi tự động (ANC Error)",en:"Nozzle pick/drop failure at Auto Nozzle Changer (ANC)",zh:"自动换嘴站取放吸嘴失败 (ANC Error)",ko:"자동 노즐 교환기(ANC) 노즐 픽업/반납 오류"},
+      c:{
+        vi:["Vị trí lỗ khay ANC bị lệch tọa độ X/Y/Z so với đầu gắn","Chốt gài hoặc lò xo giữ Nozzle trên đầu gắn bị kẹt","Nozzle bị cong đầu hoặc kẹt dị vật không lọt xuống lỗ khay"],
+        en:["ANC station pocket coordinates drifted in X/Y/Z relative to head","Nozzle locking pin or spring on head holder jammed","Bent nozzle tip or debris preventing insertion into ANC slot"],
+        zh:["ANC 换嘴站孔位坐标与贴装头存在 X/Y/Z 偏移","贴装头吸嘴卡扣或弹簧机构卡滞","吸嘴头部弯曲或有异物导致无法顺利插入孔位"],
+        ko:["ANC 스테이션 홀 좌표가 헤드 대비 X/Y/Z 방향으로 이탈","헤드 홀더의 노즐 고정 핀 또는 스프링 고착","노즐 팁 휨 또는 이물질 끼임으로 ANC 홀 삽입 불량"]
+      },
+      f:{
+        vi:["Kiểm tra trực quan lỗ khay ANC và loại bỏ Nozzle bị biến dạng","Vệ sinh ổ giữ Nozzle và kiểm tra hành trình trượt lên xuống","Thực hiện dạy lại tọa độ trạm ANC (ANC Position Teaching)"],
+        en:["Inspect ANC pockets visually and remove deformed nozzles","Clean nozzle holder socket and check smooth spring travel","Re-teach ANC station X/Y/Z coordinates"],
+        zh:["目视检查 ANC 换嘴盘孔位并剔除变形吸嘴","清洁吸嘴夹头并检查上下滑动行程是否顺畅","重新示教 ANC 换嘴站坐标位置(ANC Teaching)"],
+        ko:["ANC 트레이 홀 육안 점검 및 변형된 노즐 폐기","노즐 홀더 소켓 세척 및 스프링 상하 작동 상태 점검","ANC 스테이션 X/Y/Z 좌표 재티칭(ANC Position Teaching)"]
+      },
+      deep:{
+        vi:"Kiểm tra cảm biến xác nhận có/không Nozzle (Nozzle Presence Sensor) tại trạm ANC.",
+        en:"Check nozzle presence optical/fiber sensor at the ANC station.",
+        zh:"检查 ANC 换嘴站吸嘴有无检测光纤传感器状态。",
+        ko:"ANC 스테이션의 노즐 유무 감지 센서(Nozzle Presence Sensor) 점검."
+      }
+    },
+    {
+      code:"MNT-06", pro:true,
+      cat:{vi:"Servo & Trục X/Y/Z",en:"X/Y/Z Servo & Origin",zh:"X/Y/Z 伺服与原点",ko:"X/Y/Z 서보 및 원점"},
+      t:{vi:"Lỗi quá tải Servo trục X/Y/Z hoặc lệch gốc (Servo Overload / Origin)",en:"X/Y/Z axis servo overload or origin return alarm",zh:"X/Y/Z 轴伺服过载或回原点异常 (Servo Overload)",ko:"X/Y/Z 축 서보 과부하 또는 원점 복귀 알람 (Servo Overload)"},
+      c:{
+        vi:["Thanh trượt tuyến tính (Linear Guide) và vít me bi bị khô mỡ","Vướng vật cản trên hành trình đầu gắn hoặc kẹt dây cáp kéo","Encoder hoặc driver động cơ Servo báo lỗi quá dòng"],
+        en:["Linear guide rails and ball screws dry of lubrication","Mechanical obstruction in gantry path or drag-chain snag","Servo motor encoder or amplifier reporting over-current"],
+        zh:["直线导轨(Linear Guide)与滚珠丝杠缺油干磨","贴装头运动行程存在异物阻挡或拖链线缆卡住","伺服电机编码器或驱动器报过流故障"],
+        ko:["리니어 가이드(LM Guide) 및 볼스크류 윤활 그리스 부족","헤드 이동 경로 내 간섭물 또는 케이블 베어링 걸림","서보 모터 엔코더 또는 드라이버 과전류 알람 발생"]
+      },
+      f:{
+        vi:["Tắt nguồn, kiểm tra cơ khí bằng tay xem trục có điểm kẹt cứng không","Vệ sinh bụi bẩn trên thanh ray và bơm mỡ bôi trơn đúng mã hãng","Khởi động lại máy và thực hiện về gốc (Origin Return)"],
+        en:["Power off and manually move axis to check for binding points","Clean linear rails and lubricate with OEM-approved grease","Reboot machine and execute full Origin Return"],
+        zh:["断电后手动推动各轴检查是否存在卡阻点","清理导轨灰尘并加注原厂指定型号润滑脂","重启设备并执行全轴回原点操作(Origin Return)"],
+        ko:["전원 차단 후 수동으로 축을 이동하여 걸림 구간 점검","레일 이물질 제거 후 제조사 지정 그리스 주유","설비 재부팅 후 원점 복귀(Origin Return) 실행"]
+      },
+      deep:{
+        vi:"Kiểm tra điện áp nguồn Servo 24V/200V và đọc mã cảnh báo chi tiết trên bộ Driver.",
+        en:"Verify 24V/200V servo supply rails and read detailed alarm codes on servo drive.",
+        zh:"测量 24V/200V 伺服供电电压并读取伺服驱动器详细报警代码。",
+        ko:"서보 전원 24V/200V 전압 점검 및 서보 드라이버 상세 알람 코드 확인."
+      }
+    }
   ],
   Reflow: {
-    label: "Reflow Oven",
     list: [
-      {cat:"Nhiệt độ Zone",code:"RFL-01",t:"Nhiệt độ Zone không đạt điểm đặt (Heater / Thermocouple Alarm)",c:["Thanh điện trở gia nhiệt (Heater) bị đứt hoặc SSR đóng ngắt hỏng","Cảm biến nhiệt (Thermocouple) bị lỏng tiếp điểm hoặc sai lệch","Quạt tuần hoàn khí nóng (Blower Motor) quay yếu hoặc dừng"],f:["Kiểm tra dòng điện từng pha của cụm Heater bằng ampe kìm","Kiểm tra giắc cắm Thermocouple và đối chiếu bằng máy đo nhiệt ngoài","Kiểm tra biến tần/tụ điện quạt tuần hoàn Zone tương ứng"],pro:false,deep:"Chạy biểu đồ nhiệt thực tế (Thermal Profile) với 5–6 đầu dò K-type gắn trên bo mẫu."},
-      {cat:"Khuyết tật mối hàn",code:"RFL-02",t:"Lỗi bia mộ (Tombstone), bi thiếc (Solder Ball) hoặc hàn lạnh (Cold Joint)",c:["Tốc độ tăng nhiệt (Ramp-up Rate > 3°C/s) quá nhanh làm bay hơi dung môi đột ngột","Nhiệt độ đỉnh (Peak Temp) thấp hơn 235°C hoặc thời gian trên điểm nóng chảy (TAL) < 40s","Vùng ngâm nhiệt (Soak Zone) quá ngắn khiến hai đầu chip nóng không đều"],f:["Điều chỉnh tốc độ tăng nhiệt vùng Preheat ở mức 1.0–2.0°C/s","Kéo dài vùng Soak 150–180°C trong 60–90 giây để cân bằng nhiệt","Đặt nhiệt độ đỉnh 240–248°C và TAL 45–75 giây (cho kem không chì SAC305)"],pro:false,deep:"Kiểm tra lưu lượng khí Nitơ (N2) và nồng độ O2 (< 1000 ppm) đối với các bo mật độ cao."},
-      {cat:"Băng tải & Lưới lò",code:"RFL-03",t:"Kẹt PCB trong lò hàn hoặc tốc độ băng tải dao động (Conveyor Error)",c:["Xích tải (Chain) bị giãn hoặc khô dầu chịu nhiệt độ cao","Thanh ray dẫn hướng bị cong do giãn nở nhiệt không đều","Cảm biến đếm tốc độ (Encoder) băng tải mất xung"],f:["Bôi trơn xích tải bằng dầu chịu nhiệt chuyên dụng (chịu > 300°C)","Kiểm tra độ song song của ray dẫn hướng ở trạng thái lò nóng","Vệ sinh cảm biến đếm vòng quay trục truyền động"],pro:true,deep:"Đo kiểm tốc độ băng tải thực tế bằng thước và đồng hồ bấm giờ so với giá trị hiển thị."},
-      {cat:"Hút khí & Bảo trì",code:"RFL-04",t:"Cảnh báo áp suất ống xả thấp hoặc nghẹt bẫy nhựa thông (Flux Trap)",c:["Bộ lọc thu hồi nhựa thông (Flux Management System) bị bít đặc","Quạt hút khí thải tổng của nhà xưởng giảm áp suất","Cảm biến chênh áp (Differential Pressure Switch) báo ngưỡng bảo trì"],f:["Tháo vệ sinh dàn ngưng tụ Flux và thay lõi lọc theo lịch tuần","Kiểm tra van tiết lưu trên đường ống xả nối với hệ thống hút xưởng","Reset bộ đếm bảo trì sau khi làm sạch buồng làm mát (Cooling Zone)"],pro:true,deep:"Vệ sinh cánh quạt vùng làm mát (Cooling Zone) để đảm bảo tốc độ nguội đạt 2–4°C/s."}
+      {
+        code:"RFL-01", pro:false,
+        cat:{vi:"Nhiệt độ Zone",en:"Heating Zone Temp",zh:"炉膛温区异常",ko:"히팅 존 온도 이상"},
+        t:{vi:"Nhiệt độ Zone không đạt điểm đặt (Heater / Thermocouple Alarm)",en:"Heating zone temperature deviation (Heater / TC Alarm)",zh:"温区温度未达到设定值 (加热器 / 热电偶报警)",ko:"히팅 존 설정 온도 미달 (히터 / 열전대 알람)"},
+        c:{
+          vi:["Thanh điện trở gia nhiệt (Heater) bị đứt hoặc SSR đóng ngắt hỏng","Cảm biến nhiệt (Thermocouple) bị lỏng tiếp điểm hoặc sai lệch","Quạt tuần hoàn khí nóng (Blower Motor) quay yếu hoặc dừng"],
+          en:["Heating element open-circuit or Solid-State Relay (SSR) failed","K-type thermocouple loose connection or reading drift","Hot-air circulation blower motor stalled or running slow"],
+          zh:["加热管(Heater)烧断或固态继电器(SSR)击穿损坏","热电偶(Thermocouple)接触松动或测温漂移","热风循环风机(Blower)转速过慢或停转"],
+          ko:["히터 단선 또는 SSR(무접점 릴레이) 소손","열전대(Thermocouple) 접촉 불량 또는 온도 편차 발생","열풍 순환 블로워 모터 회전 저하 또는 정지"]
+        },
+        f:{
+          vi:["Kiểm tra dòng điện từng pha của cụm Heater bằng ampe kìm","Kiểm tra giắc cắm Thermocouple và đối chiếu bằng máy đo nhiệt ngoài","Kiểm tra biến tần/tụ điện quạt tuần hoàn Zone tương ứng"],
+          en:["Measure heater phase currents using a clamp meter","Inspect thermocouple plug and verify with external thermometer","Check blower inverter/capacitor for the affected zone"],
+          zh:["使用钳形电流表测量各相加热器工作电流","检查热电偶插头并用外置测温仪比对实际温度","检查对应温区循环风机的变频器或启动电容"],
+          ko:["클램프 미터로 히터 각 상별 전류 측정","열전대 커넥터 점검 및 외부 온도계로 실측 온도 비교","해당 존 순환 블로워 인버터 및 커패시터 점검"]
+        },
+        deep:{
+          vi:"Chạy biểu đồ nhiệt thực tế (Thermal Profile) với 5–6 đầu dò K-type gắn trên bo mẫu.",
+          en:"Run an actual thermal profile pass using a 5–6 channel K-type profiler board.",
+          zh:"使用安装有 5–6 根 K 型热电偶的测试板运行实际炉温曲线(Thermal Profile)。",
+          ko:"5–6채널 K타입 프로파일러 기판을 투입하여 실제 온도 프로파일(Thermal Profile) 측정."
+        }
+      },
+      {
+        code:"RFL-02", pro:false,
+        cat:{vi:"Khuyết tật mối hàn",en:"Reflow Solder Defects",zh:"回流焊接缺陷",ko:"리플로우 솔더링 불량"},
+        t:{vi:"Lỗi bia mộ (Tombstone), bi thiếc (Solder Ball) hoặc hàn lạnh (Cold Joint)",en:"Tombstoning, solder balling, or cold solder joints",zh:"立碑 (Tombstone)、锡珠 (Solder Ball) 或冷焊不良",ko:"툼스톤, 솔더볼(Solder Ball) 또는 냉납(Cold Joint) 불량"},
+        c:{
+          vi:["Tốc độ tăng nhiệt (Ramp-up Rate > 3°C/s) quá nhanh làm bay hơi dung môi đột ngột","Nhiệt độ đỉnh (Peak Temp) thấp hơn 235°C hoặc thời gian trên điểm nóng chảy (TAL) < 40s","Vùng ngâm nhiệt (Soak Zone) quá ngắn khiến hai đầu chip nóng không đều"],
+          en:["Preheat ramp-up rate > 3°C/s causing explosive solvent outgassing","Peak temperature < 235°C or Time Above Liquidus (TAL) < 40s","Soak zone too short causing uneven thermal wetting across chip ends"],
+          zh:["升温斜率(> 3°C/s)过快导致助焊剂溶剂剧烈沸腾飞溅","峰值温度(Peak Temp)低于 235°C 或液相线以上时间(TAL) < 40s","恒温区(Soak Zone)过短导致元件两端受热不均"],
+          ko:["승온 기울기(Ramp-up > 3°C/s) 과다로 용제 급격 기화","피크 온도(Peak Temp) 235°C 미만 또는 용융 유지 시간(TAL) < 40초","소크 존(Soak Zone) 부족으로 칩 양단 온도 불균일"]
+        },
+        f:{
+          vi:["Điều chỉnh tốc độ tăng nhiệt vùng Preheat ở mức 1.0–2.0°C/s","Kéo dài vùng Soak 150–180°C trong 60–90 giây để cân bằng nhiệt","Đặt nhiệt độ đỉnh 240–248°C và TAL 45–75 giây (cho kem không chì SAC305)"],
+          en:["Tune preheat ramp-up slope to 1.0–2.0°C/s","Extend soak zone (150–180°C) to 60–90s for thermal equilibrium","Set peak temperature to 240–248°C with TAL 45–75s (SAC305 lead-free)"],
+          zh:["将预热区升温斜率调整为 1.0–2.0°C/s","将 150–180°C 恒温区时间延长至 60–90 秒以均衡温差","针对 SAC305 无铅锡膏设定峰值温度 240–248°C、TAL 45–75 秒"],
+          ko:["예열 구간 승온 속도를 1.0–2.0°C/s로 조정","열 평형을 위해 150–180°C 소크 구간을 60–90초로 연장","무연 솔더(SAC305) 기준 피크 온도 240–248°C, TAL 45–75초 설정"]
+        },
+        deep:{
+          vi:"Kiểm tra lưu lượng khí Nitơ (N2) và nồng độ O2 (< 1000 ppm) đối với các bo mật độ cao.",
+          en:"Verify Nitrogen (N2) flow rate and O2 concentration (< 1000 ppm) on high-density PCBs.",
+          zh:"针对高密度 PCB 检查氮气(N2)流量及炉内氧含量浓度(< 1000 ppm)。",
+          ko:"고밀도 기판의 경우 질소(N2) 유량 및 산소 농도(< 1000 ppm) 상태 점검."
+        }
+      },
+      {
+        code:"RFL-03", pro:true,
+        cat:{vi:"Băng tải & Lưới lò",en:"Oven Chain & Mesh Conveyor",zh:"炉内链条与网带传输",ko:"오븐 체인 및 메쉬 컨베이어"},
+        t:{vi:"Kẹt PCB trong lò hàn hoặc tốc độ băng tải dao động (Conveyor Error)",en:"PCB jam inside reflow oven or conveyor speed fluctuation",zh:"回流焊炉内卡板或链条传输速度波动 (Conveyor Error)",ko:"리플로우 내부 PCB 걸림 또는 컨베이어 속도 변동"},
+        c:{
+          vi:["Xích tải (Chain) bị giãn hoặc khô dầu chịu nhiệt độ cao","Thanh ray dẫn hướng bị cong do giãn nở nhiệt không đều","Cảm biến đếm tốc độ (Encoder) băng tải mất xung"],
+          en:["Transport chain stretched or starved of high-temp lubricant","Guide rails bowed from uneven thermal expansion","Conveyor speed encoder missing pulse feedback"],
+          zh:["传输链条拉长或缺少高温链条油","导轨受热膨胀不均产生弯曲变形","传输测速编码器(Encoder)丢脉冲"],
+          ko:["이송 체인 늘어남 또는 고온용 체인 오일 부족","열팽창 불균형으로 인한 가이드 레일 휨 발생","컨베이어 속도 엔코더 펄스 신호 누락"]
+        },
+        f:{
+          vi:["Bôi trơn xích tải bằng dầu chịu nhiệt chuyên dụng (chịu > 300°C)","Kiểm tra độ song song của ray dẫn hướng ở trạng thái lò nóng","Vệ sinh cảm biến đếm vòng quay trục truyền động"],
+          en:["Lubricate transport chain with high-temp oil rated > 300°C","Verify rail parallelism while oven is at operating temperature","Clean drive-shaft speed encoder sensor"],
+          zh:["使用耐温 > 300°C 的专用高温链条油润滑链条","在炉膛热态下检查左右导轨平行度","清理传动轴测速编码器传感器"],
+          ko:["내열 온도 300°C 이상의 고온 전용 오일로 체인 윤활","오븐 가열 상태에서 좌우 가이드 레일 평행도 점검","구동축 속도 엔코더 센서 세척"]
+        },
+        deep:{
+          vi:"Đo kiểm tốc độ băng tải thực tế bằng thước và đồng hồ bấm giờ so với giá trị hiển thị.",
+          en:"Verify actual conveyor belt speed with ruler and stopwatch against HMI readout.",
+          zh:"使用尺子与秒表实测传输带实际线速度并与界面显示值比对。",
+          ko:"자와 스톱워치로 실제 컨베이어 이송 속도를 측정하여 HMI 표시값과 대조."
+        }
+      },
+      {
+        code:"RFL-04", pro:true,
+        cat:{vi:"Hút khí & Bảo trì",en:"Flux Management & Exhaust",zh:"助焊剂回收与排风",ko:"플럭스 회수 및 배기"},
+        t:{vi:"Cảnh báo áp suất ống xả thấp hoặc nghẹt bẫy nhựa thông (Flux Trap)",en:"Low exhaust pressure alarm or clogged flux management trap",zh:"排风管负压过低报警或助焊剂回收过滤堵塞 (Flux Trap)",ko:"배기 압력 저하 알람 또는 플럭스 트랩 막힘"},
+        c:{
+          vi:["Bộ lọc thu hồi nhựa thông (Flux Management System) bị bít đặc","Quạt hút khí thải tổng của nhà xưởng giảm áp suất","Cảm biến chênh áp (Differential Pressure Switch) báo ngưỡng bảo trì"],
+          en:["Flux condensation trap / filter cartridges saturated with residue","Facility main exhaust damper closed or static pressure low","Differential pressure switch triggered maintenance limit"],
+          zh:["助焊剂冷凝回收器或滤网被松香油污堵塞","车间主排风管道风阀关小或负压不足","压差开关(Differential Pressure Switch)触发保养阈值"],
+          ko:["플럭스 회수 필터/트랩에 레진 찌꺼기 과다 축적","공장 메인 배기 댐퍼 닫힘 또는 배기 정압 저하","차압 스위치(Differential Pressure Switch) 보전 알람 작동"]
+        },
+        f:{
+          vi:["Tháo vệ sinh dàn ngưng tụ Flux và thay lõi lọc theo lịch tuần","Kiểm tra van tiết lưu trên đường ống xả nối với hệ thống hút xưởng","Reset bộ đếm bảo trì sau khi làm sạch buồng làm mát (Cooling Zone)"],
+          en:["Clean flux condenser coils and replace filter media weekly","Check exhaust damper valve connected to factory duct","Reset maintenance timer after cleaning cooling zone"],
+          zh:["按周保养计划拆卸清洗助焊剂冷凝器并更换滤芯","检查连接车间主排风管的调节风阀开度","清理冷却区(Cooling Zone)后复位保养计时器"],
+          ko:["주간 보전 주기에 따라 플럭스 응축기 세척 및 필터 교체","공장 메인 배기 덕트 연결 댐퍼 밸브 개도 확인","냉각 존(Cooling Zone) 청소 후 보전 타이머 리셋"]
+        },
+        deep:{
+          vi:"Vệ sinh cánh quạt vùng làm mát (Cooling Zone) để đảm bảo tốc độ nguội đạt 2–4°C/s.",
+          en:"Clean cooling zone blower blades to maintain a 2–4°C/s cooling slope.",
+          zh:"清洁冷却区风轮叶片，确保焊点冷却斜率稳定在 2–4°C/s。",
+          ko:"냉각 기울기(2–4°C/s) 유지를 위해 쿨링 존 블로워 팬 블레이드 세척."
+        }
+      }
     ]
   },
   AOI: {
-    label: "AOI / AXI",
     list: [
-      {cat:"Báo lỗi giả (False Call)",code:"AOI-01",t:"Tỷ lệ báo lỗi giả (False Call) cao gây quá tải trạm kiểm tra lại",c:["Cửa sổ kiểm tra (Inspection Window) đặt quá sát mép linh kiện","Biến thiên màu sắc thân linh kiện giữa các lô cuộn khác nhau","Độ bóng mối hàn thay đổi làm lệch ngưỡng thuật toán màu/3D"],f:["Mở rộng nhẹ vùng tìm kiếm (Search Area) cho linh kiện bị xê dịch cho phép","Sử dụng thuật toán đa mẫu (Multi-Template) để học thêm màu lô mới","Tinh chỉnh ngưỡng OCV/OCR và chiều cao mối hàn 3D"],pro:false,deep:"Thống kê Top 5 mã vị trí (Ref Des) gây False Call nhiều nhất để tối ưu thư viện chuẩn."},
-      {cat:"Nhận diện khuyết tật",code:"AOI-02",t:"Lỗi lật linh kiện, sai cực tính, thiếu linh kiện hoặc bong chân IC",c:["Gắn ngược chiều Diode/Tụ hóa/IC so với dấu chấm Pin 1","Chân IC bị hở (Lifted Lead) hoặc thiếu thiếc bám lên chân (Fillet)","Cài đặt tắt nhầm cửa sổ kiểm tra tại bước chỉnh sửa chương trình"],f:["Kiểm tra dấu phân cực trên thân linh kiện và đối chiếu bản vẽ BOM/Silkscreen","Kiểm tra chiều cao góc vát mối hàn 3D (3D Solder Fillet Profile)","Bật kiểm tra bắt buộc đối với tất cả linh kiện phân cực và IC"],pro:false,deep:"Đối với BGA/QFN gầm kín, kết hợp kiểm tra X-Ray (AXI) để phát hiện bọt khí Void > 25%."},
-      {cat:"Quang học & Chiếu sáng",code:"AOI-03",t:"Hình ảnh chụp bị tối, mờ nét hoặc lệch tiêu cự (Focus / Lighting Error)",c:["Đèn LED vòng đa góc (RGBW Ring Light) suy giảm độ sáng theo giờ chạy","Độ dày PCB thay đổi nhưng chưa bù chiều cao tiêu cự Z-Axis","Bụi bẩn bám trên mặt kính camera chính hoặc camera góc nghiêng"],f:["Chạy chu trình hiệu chuẩn cân bằng trắng và độ sáng (White Balance / Light Cal)","Nhập đúng độ dày PCB vào thông số chương trình","Vệ sinh toàn bộ cụm kính quang học trong buồng kiểm tra"],pro:true,deep:"Kiểm tra độ đồng bộ kích xung đèn Strobe với màn trập camera tốc độ cao."},
-      {cat:"Băng tải & Truy xuất",code:"AOI-04",t:"Lỗi đọc mã vạch PCB (Barcode / DataMatrix) hoặc kẹt cửa ra NG/OK",c:["Tem mã vạch dán lệch vùng quét hoặc in mờ tương phản kém","Cơ cấu phân loại bo NG/OK (NG Buffer / Gate) kẹt xi-lanh khí nén","Mất kết nối truyền dữ liệu kết quả sang hệ thống MES"],f:["Điều chỉnh lại vùng đọc mã vạch (Barcode ROI) và độ sáng đèn đọc","Kiểm tra áp suất khí nén 0.5 MPa và cảm biến hành trình xi-lanh","Kiểm tra đường truyền mạng LAN và định dạng file log xuất MES"],pro:true,deep:"Cấu hình tự động khóa chuyền (Line Stop) khi phát hiện 3 bo liên tiếp mắc cùng 1 lỗi."}
+      {
+        code:"AOI-01", pro:false,
+        cat:{vi:"Báo lỗi giả (False Call)",en:"False Call Optimization",zh:"误报率优化 (False Call)",ko:"가성 불량 (False Call) 최적화"},
+      t:{vi:"Tỷ lệ báo lỗi giả (False Call) cao gây quá tải trạm kiểm tra lại",en:"High AOI false call rate overloading repair/review station",zh:"AOI 误报率 (False Call) 过高导致复判工位积压",ko:"AOI 가성 불량률(False Call) 과다로 리페어 스테이션 부하 증가"},
+        c:{
+          vi:["Cửa sổ kiểm tra (Inspection Window) đặt quá sát mép linh kiện","Biến thiên màu sắc thân linh kiện giữa các lô cuộn khác nhau","Độ bóng mối hàn thay đổi làm lệch ngưỡng thuật toán màu/3D"],
+          en:["Inspection ROI windows drawn too tightly around component edges","Component body color variation across different reel lots","Solder fillet gloss variation shifting RGB/3D threshold"],
+          zh:["检测框(Inspection Window)紧贴元件边缘容差过小","不同批次料盘元件本体颜色存在色差","焊点表面光泽度变化导致颜色/3D阈值偏移"],
+          ko:["검사 윈도우(ROI)가 부품 외곽에 너무 타이트하게 설정됨","부품 릴 로트(Lot) 변경에 따른 바디 색상 편차 발생","솔더 필렛 광택 변화로 RGB/3D 알고리즘 임계값 이탈"]
+        },
+        f:{
+          vi:["Mở rộng nhẹ vùng tìm kiếm (Search Area) cho linh kiện bị xê dịch cho phép","Sử dụng thuật toán đa mẫu (Multi-Template) để học thêm màu lô mới","Tinh chỉnh ngưỡng OCV/OCR và chiều cao mối hàn 3D"],
+          en:["Slightly expand search window for allowable placement tolerance","Use multi-template learning to register new reel lot colors","Fine-tune OCV/OCR contrast and 3D solder fillet height"],
+          zh:["适当放大允许贴装公差范围内的搜索框(Search Area)","使用多模板学习功能(Multi-Template)录入新批次颜色","微调 OCV/OCR 字符阈值及 3D 焊脚高度标准"],
+          ko:["허용 실장 공차 범위 내에서 탐색 영역(Search Area) 소폭 확대","다중 템플릿(Multi-Template) 학습으로 신규 로트 색상 추가 등록","OCV/OCR 대비 및 3D 솔더 필렛 높이 기준 미세 조정"]
+        },
+        deep:{
+          vi:"Thống kê Top 5 mã vị trí (Ref Des) gây False Call nhiều nhất để tối ưu thư viện chuẩn.",
+          en:"Analyze Top 5 Ref Des locations generating false calls to refine master library.",
+          zh:"统计误报次数最多的前 5 个位号(Ref Des)并优化标准元件库。",
+          ko:"가성 불량 상위 5개 부품 번호(Ref Des)를 집계하여 마스터 라이브러리 최적화."
+        }
+      },
+      {
+        code:"AOI-02", pro:false,
+        cat:{vi:"Nhận diện khuyết tật",en:"Solder & Polarity Defects",zh:"焊接与极性缺陷识别",ko:"솔더 및 극성 불량 검출"},
+        t:{vi:"Lỗi lật linh kiện, sai cực tính, thiếu linh kiện hoặc bong chân IC",en:"Flipped part, reversed polarity, missing part, or lifted IC lead",zh:"元件翻转、极性反向、缺件或 IC 引脚翘起虚焊",ko:"부품 뒤집힘, 극성 역삽, 미삽 또는 IC 리드 들뜸"},
+        c:{
+          vi:["Gắn ngược chiều Diode/Tụ hóa/IC so với dấu chấm Pin 1","Chân IC bị hở (Lifted Lead) hoặc thiếu thiếc bám lên chân (Fillet)","Cài đặt tắt nhầm cửa sổ kiểm tra tại bước chỉnh sửa chương trình"],
+          en:["Diode/tantalum/IC placed 180° reversed relative to Pin 1 mark","Lifted IC gull-wing lead or insufficient heel/toe solder fillet","Inspection window inadvertently bypassed during debug"],
+          zh:["二极管/钽电容/IC 方向贴反与丝印 Pin 1 标记不符","IC 引脚翘起(Lifted Lead)或焊锡爬坡(Fillet)不足","调试程序时误关闭了该元件的检测窗口"],
+          ko:["다이오드/탄탈 커패시터/IC가 Pin 1 마크 대비 역방향 실장","IC 리드 들뜸(Lifted Lead) 또는 솔더 필렛 형성 부족","프로그램 디버깅 중 해당 검사 윈도우가 실수로 비활성화됨"]
+        },
+        f:{
+          vi:["Kiểm tra dấu phân cực trên thân linh kiện và đối chiếu bản vẽ BOM/Silkscreen","Kiểm tra chiều cao góc vát mối hàn 3D (3D Solder Fillet Profile)","Bật kiểm tra bắt buộc đối với tất cả linh kiện phân cực và IC"],
+          en:["Verify component polarity marking against BOM and PCB silkscreen","Inspect 3D solder fillet height and wetting angle profile","Enforce mandatory polarity/OCV check on all polarized parts & ICs"],
+          zh:["核对元件本体极性标识与 BOM 及 PCB 丝印一致性","检查 3D 焊点爬坡高度与润湿角轮廓","对所有极性元件与 IC 强制开启字符/极性检测"],
+          ko:["부품 극성 마킹과 BOM 및 PCB 실크스크린 대조 확인","3D 솔더 필렛 높이 및 젖음각(Wetting Angle) 프로파일 검증","모든 극성 부품 및 IC에 대해 극성/OCV 필수 검사 활성화"]
+        },
+        deep:{
+          vi:"Đối với BGA/QFN gầm kín, kết hợp kiểm tra X-Ray (AXI) để phát hiện bọt khí Void > 25%.",
+          en:"For hidden-joint BGA/QFN packages, pair with 3D X-Ray (AXI) to catch solder voids > 25%.",
+          zh:"针对 BGA/QFN 底部隐藏焊点，建议配合 X-Ray (AXI) 检测气泡率 Void > 25%。",
+          ko:"BGA/QFN 등 하면 은폐 접합부는 3D X-Ray(AXI) 검사를 병행하여 보이드(Void > 25%) 검출."
+        }
+      },
+      {
+        code:"AOI-03", pro:true,
+        cat:{vi:"Quang học & Chiếu sáng",en:"Z-Focus & RGBW Lighting",zh:"光学对焦与多角度光源",ko:"광학 Z-포커스 및 RGBW 조명"},
+        t:{vi:"Hình ảnh chụp bị tối, mờ nét hoặc lệch tiêu cự (Focus / Lighting Error)",en:"Dark, blurry, or out-of-focus inspection image (Focus / Lighting)",zh:"抓拍图像偏暗、模糊或失焦 (Focus / Lighting Error)",ko:"촬영 이미지 어두움, 흐림 또는 초점 이탈 (Focus / Lighting Error)"},
+        c:{
+          vi:["Đèn LED vòng đa góc (RGBW Ring Light) suy giảm độ sáng theo giờ chạy","Độ dày PCB thay đổi nhưng chưa bù chiều cao tiêu cự Z-Axis","Bụi bẩn bám trên mặt kính camera chính hoặc camera góc nghiêng"],
+          en:["Multi-angle RGBW ring LED intensity degraded over runtime","PCB thickness changed without updating Z-axis focal height","Dust film on top-down main camera or angled side cameras"],
+          zh:["多角度 RGBW 环形 LED 光源随使用时间光强衰减","更换不同板厚 PCB 后未补偿 Z 轴焦距高度","主相机或倾斜侧相机镜头保护玻璃积灰"],
+          ko:["다각도 RGBW 링 LED 광원의 누적 가동으로 광량 저하","PCB 두께 변경 후 Z축 초점 높이 미보정","상부 메인 카메라 또는 측면 경사 카메라 보호 유리 오염"]
+        },
+        f:{
+          vi:["Chạy chu trình hiệu chuẩn cân bằng trắng và độ sáng (White Balance / Light Cal)","Nhập đúng độ dày PCB vào thông số chương trình","Vệ sinh toàn bộ cụm kính quang học trong buồng kiểm tra"],
+          en:["Run White Balance and Light Intensity calibration cycle","Enter exact PCB thickness in board setup parameters","Clean all optical lenses inside the AOI inspection chamber"],
+          zh:["运行白平衡与光源亮度校准程序(White Balance / Light Cal)","在基板参数中输入准确的 PCB 厚度","清洁检测腔体内所有主/侧相机光学镜片"],
+          ko:["화이트 밸런스 및 광량 캘리브레이션(Light Cal) 실행","기판 설정 파라미터에 정확한 PCB 두께 입력","검사 챔버 내 모든 광학 렌즈 세척"]
+        },
+        deep:{
+          vi:"Kiểm tra độ đồng bộ kích xung đèn Strobe với màn trập camera tốc độ cao.",
+          en:"Verify strobe illumination trigger synchronization with high-speed camera shutter.",
+          zh:"检查频闪光源(Strobe)触发脉冲与高速相机快门的同步性。",
+          ko:"스트로브 조명 트리거 펄스와 고속 카메라 셔터 간 동기화 상태 점검."
+        }
+      },
+      {
+        code:"AOI-04", pro:true,
+        cat:{vi:"Băng tải & Truy xuất",en:"Barcode ROI & MES Link",zh:"条码读取与 MES 追溯",ko:"바코드 리딩 및 MES 연동"},
+        t:{vi:"Lỗi đọc mã vạch PCB (Barcode / DataMatrix) hoặc kẹt cửa ra NG/OK",en:"PCB 2D DataMatrix/Barcode read error or NG/OK gate jam",zh:"PCB 条码/二维码读取失败或 NG/OK 分选门卡板",ko:"PCB 바코드/데이터매트릭스 리딩 불량 또는 NG/OK 게이트 걸림"},
+        c:{
+          vi:["Tem mã vạch dán lệch vùng quét hoặc in mờ tương phản kém","Cơ cấu phân loại bo NG/OK (NG Buffer / Gate) kẹt xi-lanh khí nén","Mất kết nối truyền dữ liệu kết quả sang hệ thống MES"],
+          en:["Barcode/DataMatrix label outside scan ROI or low print contrast","NG/OK sorting gate pneumatic cylinder sticking","Network/MES traceability upload connection lost"],
+          zh:["条码标签粘贴位置超出扫描框或打印对比度过低","NG/OK 分选挡板气缸卡滞动作不到位","与工厂 MES 追溯系统的网络数据通讯中断"],
+          ko:["바코드 라벨 부착 위치가 스캔 ROI 이탈 또는 인쇄 대비 불량","NG/OK 분기 게이트 공압 실린더 고착","MES 추적성 시스템과의 네트워크 데이터 전송 단절"]
+        },
+        f:{
+          vi:["Điều chỉnh lại vùng đọc mã vạch (Barcode ROI) và độ sáng đèn đọc","Kiểm tra áp suất khí nén 0.5 MPa và cảm biến hành trình xi-lanh","Kiểm tra đường truyền mạng LAN và định dạng file log xuất MES"],
+          en:["Adjust barcode scan ROI window and reader illumination","Check 0.5 MPa air pressure and gate cylinder reed switches","Verify LAN connection and MES result log export format"],
+          zh:["重新调整条码扫描区域(Barcode ROI)及读码照明亮度","检查 0.5 MPa 气源压力及分选气缸磁性开关信号","检查局域网连接及 MES 结果日志导出格式"],
+          ko:["바코드 스캔 영역(ROI) 및 리더 조명 밝기 재조정","공압(0.5 MPa) 및 게이트 실린더 리드 스위치 신호 점검","LAN 네트워크 연결 및 MES 결과 로그 출력 포맷 확인"]
+        },
+        deep:{
+          vi:"Cấu hình tự động khóa chuyền (Line Stop) khi phát hiện 3 bo liên tiếp mắc cùng 1 lỗi.",
+          en:"Configure automatic Line Stop interlock when 3 consecutive boards fail the same defect.",
+          zh:"建议配置连续 3 片板出现同类不良时自动触发停线联锁(Line Stop)。",
+          ko:"동일 불량이 3매 연속 발생 시 자동 라인 정지(Line Stop) 인터록 설정 권장."
+        }
+      }
     ]
   }
 };
 
-const LS_KEY = "smt_tech_ai_v6";
+/* ============================================================================
+ * 4. STATE & QUẢN LÝ NGƯỜI DÙNG / GÓI THÁNG
+ * ========================================================================== */
+const LS_KEY = "smt_tech_ai_v7";
 const DEFAULT_ADMIN = { email: "admin@smttech.ai", user: "admin", pass: "admin123" };
 
 let state = loadState();
@@ -661,9 +1532,10 @@ let searchTimer = null;
 
 function loadState() {
   try {
-    const raw = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    const raw = JSON.parse(localStorage.getItem(LS_KEY) || localStorage.getItem("smt_tech_ai_v6") || "{}");
+    const validLang = ["vi", "en", "zh", "ko"].includes(raw.lang) ? raw.lang : "vi";
     return {
-      lang: raw.lang === "en" ? "en" : "vi",
+      lang: validLang,
       stage: raw.stage || "Mounter",
       brand: raw.brand || "Yamaha",
       model: raw.model || "YRM20",
@@ -711,21 +1583,23 @@ function t() {
 }
 
 function getStageLabel(stageKey) {
-  if (state.lang === "en" && STAGE_LABELS_EN[stageKey]) return STAGE_LABELS_EN[stageKey];
-  return CATALOG[stageKey]?.label || stageKey;
+  const dict = STAGE_LABELS[state.lang] || STAGE_LABELS.vi;
+  return dict[stageKey] || stageKey;
 }
 
-function toggleLang() {
-  state.lang = state.lang === "vi" ? "en" : "vi";
+function changeLang(newLang) {
+  if (!I18N[newLang]) return;
+  state.lang = newLang;
   saveState();
   applyLanguageUI();
-  toast(state.lang === "en" ? "Switched to English" : "Đã chuyển sang Tiếng Việt");
+  const names = { vi: "Tiếng Việt", en: "English", zh: "中文 (简体)", ko: "한국어" };
+  toast(names[newLang] || newLang);
 }
 
 function applyLanguageUI() {
   const tr = t();
   document.documentElement.lang = tr.htmlLang;
-  document.getElementById("btnLangTop").textContent = tr.langBtn;
+  document.getElementById("selLang").value = state.lang;
   document.getElementById("hdrSub").textContent = tr.hdrSub;
   document.getElementById("btnSaveMachine").textContent = tr.saveMachine;
   document.getElementById("btnOpenAddErr").textContent = tr.addErr;
@@ -752,6 +1626,9 @@ function applyLanguageUI() {
   document.getElementById("aiInput").placeholder = tr.aiDescPh;
   document.getElementById("lblAiComp").textContent = tr.lblAiComp;
   document.getElementById("lblAiFreq").textContent = tr.lblAiFreq;
+  document.getElementById("optFreqCont").textContent = tr.freqCont;
+  document.getElementById("optFreqInt").textContent = tr.freqInt;
+  document.getElementById("optFreqChg").textContent = tr.freqChg;
   document.getElementById("btnRunAi").textContent = tr.runAi;
 
   document.getElementById("t1Title").textContent = tr.t1Title;
@@ -845,7 +1722,7 @@ function buildVietQRUrl(transferNote, priceNum) {
 function confirmVcbTransfer(note) {
   const el = document.getElementById("vcbConfirmMsg");
   if (el) el.innerHTML = t().vcbConfirmed(note);
-  toast(state.lang === "en" ? "Transfer confirmation noted" : "Đã ghi nhận xác nhận chuyển khoản");
+  toast(state.lang === "en" ? "Transfer confirmation noted" : state.lang === "zh" ? "已记录转账确认" : state.lang === "ko" ? "입금 확인 접수됨" : "Đã ghi nhận xác nhận chuyển khoản");
 }
 
 function getTemplatesForStage(stage) {
@@ -853,38 +1730,45 @@ function getTemplatesForStage(stage) {
   return TEMPLATES[stage];
 }
 
+function pickLangField(obj, lang) {
+  if (!obj) return "";
+  if (typeof obj === "string") return obj;
+  return obj[lang] || obj.vi || "";
+}
+
 function buildErrorsForMachine(stage, brand, model) {
+  const lang = state.lang;
   const baseList = getTemplatesForStage(stage);
   const out = [];
   const modTag = model.replace(/[^A-Za-z0-9]/g, "").slice(0, 6).toUpperCase();
-
-  const variants = [
-    { suffix: "A", note: "Cấp độ cảnh báo vận hành", forcePro: false },
-    { suffix: "B", note: "Lỗi cảm biến / phản hồi tín hiệu", forcePro: false },
-    { suffix: "C", note: "Sai lệch thông số hiệu chuẩn", forcePro: true },
-    { suffix: "D", note: "Hao mòn cơ khí / Khí nén", forcePro: true },
-    { suffix: "E", note: "Lỗi lặp lại theo lô sản phẩm", forcePro: true }
-  ];
+  const varNotes = VARIANT_LABELS[lang] || VARIANT_LABELS.vi;
 
   let idx = 1;
   baseList.forEach((tpl) => {
-    variants.forEach((v, vIdx) => {
+    varNotes.forEach((vNote, vIdx) => {
       if (out.length >= 28) return;
       const id = `${stage}|${brand}|${model}|${idx}`;
       const code = `${modTag}-${String(idx).padStart(3, "0")}`;
       const isPro = vIdx >= 2 ? true : tpl.pro;
+      const catText = pickLangField(tpl.cat, lang);
+      const titleText = pickLangField(tpl.t, lang);
+      const causesArr = (tpl.c && (tpl.c[lang] || tpl.c.vi)) || [];
+      const fixesArr = (tpl.f && (tpl.f[lang] || tpl.f.vi)) || [];
+      const deepText = pickLangField(tpl.deep, lang);
+
       out.push({
         id,
+        tplCode: tpl.code,
         stage,
         brand,
         model,
-        cat: tpl.cat,
+        cat: catText,
         code,
-        title: `[${model}] ${tpl.t} (${v.note})`,
-        causes: tpl.c.map((x, k) => k === 0 ? `${x} trên cụm ${model}` : x),
-        fixes: tpl.f.map((x, k) => k === 0 ? `Kiểm tra trực tiếp trên máy ${brand} ${model}: ${x}` : x),
+        title: `[${model}] ${titleText} (${vNote})`,
+        causes: causesArr,
+        fixes: fixesArr,
         pro: isPro,
-        deep: `${tpl.deep} (Khuyến nghị kiểm tra định kỳ theo chuẩn bảo trì ${brand} ${model}).`
+        deep: deepText
       });
       idx++;
     });
@@ -892,7 +1776,7 @@ function buildErrorsForMachine(stage, brand, model) {
 
   const key = `${stage}|${brand}|${model}`;
   const custom = state.customErrors[key] || [];
-  custom.forEach(c => out.unshift(c));
+  custom.forEach(c => out.unshift({ ...c, tplCode: c.tplCode || c.code }));
   return out;
 }
 
@@ -934,14 +1818,13 @@ function onMachineChanged() {
 
 function saveDefaultMachine() {
   saveState();
-  toast(state.lang === "en" ? `Saved default: ${state.brand} ${state.model}` : `Đã lưu mặc định: ${state.brand} ${state.model}`);
+  toast(`${t().saveMachine}: ${state.brand} ${state.model}`);
 }
 
 function renderCatChips() {
   const cats = ["ALL", ...new Set(currentErrors.map(e => e.cat))];
-  const allTxt = state.lang === "en" ? "All groups" : "Tất cả nhóm";
   document.getElementById("catChips").innerHTML = cats.map(c =>
-    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${c === "ALL" ? allTxt : c}</button>`
+    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${c === "ALL" ? t().allGroups : c}</button>`
   ).join("");
 }
 
@@ -966,7 +1849,7 @@ function applyFilters() {
     if (activeAcc === "pro" && !e.pro) return false;
     if (activeAcc === "bm" && !state.bookmarks[e.id]) return false;
     if (q) {
-      const hay = `${e.code} ${e.title} ${e.cat} ${e.causes.join(" ")} ${e.fixes.join(" ")}`.toLowerCase();
+      const hay = `${e.code} ${e.tplCode} ${e.title} ${e.cat} ${e.causes.join(" ")} ${e.fixes.join(" ")}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -989,28 +1872,26 @@ function renderErrorList(proOk) {
   box.innerHTML = slice.map(e => {
     const locked = e.pro && !proOk;
     const isBm = !!state.bookmarks[e.id];
-    const savedTag = state.lang === "en" ? "★ Saved" : "★ Đã lưu";
-    const lockTag = state.lang === "en" ? "🔒 Pro 50k" : "🔒 Gói 50k";
-    const openTag = state.lang === "en" ? "Open" : "Mở";
-    const lockSub = state.lang === "en"
-      ? "Upgrade to Monthly 50,000 VND plan to view full root causes & procedures."
-      : "Đăng ký Gói Tháng 50.000đ/tháng để xem toàn bộ nguyên nhân & quy trình xử lý chuyên sâu.";
-    const causeSub = state.lang === "en" ? `Top cause: ${e.causes[0]}` : `Nguyên nhân chính: ${e.causes[0]}`;
-
+    const svgHtml = getDefectIllustrationSVG(e.tplCode || e.code);
     return `
       <div class="item" data-eid="${e.id}">
-        <div class="row">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span class="code">${e.code}</span>
-            <span class="muted">${e.cat}</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:5px">
-            ${isBm ? `<span class="tag bm">${savedTag}</span>` : ""}
-            ${locked ? `<span class="tag lock">${lockTag}</span>` : `<span class="tag free">${openTag}</span>`}
+        <div class="item-flex">
+          <div class="item-thumb" title="${tr.illusCaption}">${svgHtml}</div>
+          <div style="flex:1;min-width:0">
+            <div class="row">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="code">${e.code}</span>
+                <span class="muted">${e.cat}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:5px">
+                ${isBm ? `<span class="tag bm">${tr.savedTag}</span>` : ""}
+                ${locked ? `<span class="tag lock">${tr.lockTag}</span>` : `<span class="tag free">${tr.openTag}</span>`}
+              </div>
+            </div>
+            <div class="ititle">${e.title}</div>
+            <div class="isub">${locked ? tr.lockSub : `${tr.causePrefix}: ${e.causes[0]}`}</div>
           </div>
         </div>
-        <div class="ititle">${e.title}</div>
-        <div class="isub">${locked ? lockSub : causeSub}</div>
       </div>
     `;
   }).join("");
@@ -1042,35 +1923,45 @@ function openDetail(id) {
   const locked = e.pro && !hasProAccess();
   if (locked) {
     openSubModal();
-    toast(state.lang === "en" ? "Pro diagnostic requires Monthly Plan" : "Mã lỗi chuyên sâu thuộc Gói Tháng 50.000đ/tháng");
+    toast(t().lockSub);
     return;
   }
   const isBm = !!state.bookmarks[e.id];
   const note = state.notes[e.id] || "";
+  const lblStage = state.lang === "en" ? "Stage" : state.lang === "zh" ? "工序" : state.lang === "ko" ? "공정" : "Công đoạn";
+  const lblGroup = state.lang === "en" ? "Category" : state.lang === "zh" ? "分类" : state.lang === "ko" ? "분류" : "Nhóm";
+  const lblCause = state.lang === "en" ? "Common Root Causes" : state.lang === "zh" ? "常见根本原因" : state.lang === "ko" ? "주요 발생 원인" : "Nguyên nhân thường gặp";
+  const lblFix = state.lang === "en" ? "Standard Corrective Procedures" : state.lang === "zh" ? "标准处理步骤" : state.lang === "ko" ? "표준 조치 절차" : "Các bước xử lý chuẩn kỹ thuật";
+  const lblDeep = state.lang === "en" ? "Deep Analysis & Prevention" : state.lang === "zh" ? "深度分析与预防措施" : state.lang === "ko" ? "심층 분석 및 재발 방지" : "Phân tích chuyên sâu & Phòng ngừa";
+  const lblNote = state.lang === "en" ? "Technician Field Notes" : state.lang === "zh" ? "技术员现场调试笔记" : state.lang === "ko" ? "엔지니어 현장 메모" : "Ghi chú kinh nghiệm riêng của bạn";
+
   document.getElementById("mdTitle").textContent = `${e.code} · ${e.brand} ${e.model}`;
   document.getElementById("mdBody").innerHTML = `
     <div style="font-weight:700;color:#f8fafc;font-size:14px">${e.title}</div>
-    <div class="muted" style="margin-top:2px">${state.lang === "en" ? "Stage" : "Công đoạn"}: ${e.stage} · ${state.lang === "en" ? "Group" : "Nhóm"}: ${e.cat}</div>
+    <div class="muted" style="margin-top:2px">${lblStage}: ${e.stage} · ${lblGroup}: ${e.cat}</div>
+    <div class="detail-illus">
+      ${getDefectIllustrationSVG(e.tplCode || e.code)}
+    </div>
     <div class="kv">
-      <div class="kvt">${state.lang === "en" ? "Common Causes" : "Nguyên nhân thường gặp"}</div>
+      <div class="kvt">${lblCause}</div>
       <ul class="list">${e.causes.map(c => `<li>${c}</li>`).join("")}</ul>
     </div>
     <div class="kv">
-      <div class="kvt">${state.lang === "en" ? "Troubleshooting Steps" : "Các bước xử lý chuẩn kỹ thuật"}</div>
+      <div class="kvt">${lblFix}</div>
       <ol class="list">${e.fixes.map(f => `<li>${f}</li>`).join("")}</ol>
     </div>
     <div class="kv">
-      <div class="kvt">${state.lang === "en" ? "Deep Analysis & Prevention" : "Phân tích chuyên sâu & Phòng ngừa"}</div>
+      <div class="kvt">${lblDeep}</div>
       <div style="font-size:13px;color:#cbd5e1">${e.deep}</div>
     </div>
     <div class="kv">
-      <div class="kvt">${state.lang === "en" ? "Personal Notes" : "Ghi chú kinh nghiệm riêng của bạn"}</div>
-      <textarea class="txt" id="mdNoteInp" placeholder="${state.lang === "en" ? "Record parameters tuned on your line..." : "Ghi lại thông số đã chỉnh thành công trên chuyền của bạn..."}">${note}</textarea>
+      <div class="kvt">${lblNote}</div>
+      <textarea class="txt" id="mdNoteInp">${note}</textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? (state.lang === "en" ? "★ Unsave" : "★ Bỏ lưu") : (state.lang === "en" ? "☆ Save" : "☆ Lưu dấu trang")}</button>
+        <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? "★" : "☆"}</button>
         <div style="display:flex;gap:6px">
-          <button class="btn sm" onclick="sendErrToLog('${e.id}')">${state.lang === "en" ? "+ To Log" : "+ Ghi Nhật ký"}</button>
-          <button class="btn sm pri" onclick="saveErrNote('${e.id}')">${state.lang === "en" ? "Save Note" : "Lưu ghi chú"}</button>
+          <button class="btn sm" onclick="sendErrToLog('${e.id}')">+ ${t().navLog}</button>
+          <button class="btn sm pri" onclick="saveErrNote('${e.id}')">${t().btnAddLog}</button>
         </div>
       </div>
     </div>
@@ -1084,14 +1975,13 @@ function toggleBm(id) {
   saveState();
   applyFilters();
   openDetail(id);
-  toast(state.bookmarks[id] ? (state.lang === "en" ? "Saved" : "Đã lưu mã lỗi") : (state.lang === "en" ? "Unsaved" : "Đã bỏ lưu mã lỗi"));
 }
 
 function saveErrNote(id) {
   const val = document.getElementById("mdNoteInp").value.trim();
   if (val) state.notes[id] = val; else delete state.notes[id];
   saveState();
-  toast(state.lang === "en" ? "Note saved" : "Đã lưu ghi chú riêng");
+  toast("OK");
 }
 
 function sendErrToLog(id) {
@@ -1101,11 +1991,10 @@ function sendErrToLog(id) {
   switchTab("secLog");
   document.getElementById("logCode").value = `${e.code} - ${e.title}`;
   document.getElementById("logFix").value = e.fixes[0] || "";
-  toast(state.lang === "en" ? "Sent to Maintenance Log" : "Đã chuyển thông tin sang Nhật ký");
 }
 
 function openAddErrModal() {
-  const cats = [...new Set(getTemplatesForStage(state.stage).map(t => t.cat)), state.lang === "en" ? "Other" : "Khác"];
+  const cats = [...new Set(getTemplatesForStage(state.stage).map(tpl => pickLangField(tpl.cat, state.lang)))];
   document.getElementById("aeCat").innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join("");
   document.getElementById("aeCode").value = "";
   document.getElementById("aeTitle").value = "";
@@ -1120,45 +2009,42 @@ function saveCustomErr() {
   const title = document.getElementById("aeTitle").value.trim();
   const causes = document.getElementById("aeCause").value.split("\n").map(s => s.trim()).filter(Boolean);
   const fixes = document.getElementById("aeFix").value.split("\n").map(s => s.trim()).filter(Boolean);
-  if (!title) { toast(state.lang === "en" ? "Please enter issue title" : "Vui lòng nhập tên sự cố"); return; }
+  if (!title) { toast(t().lblAeTitle); return; }
 
   const key = `${state.stage}|${state.brand}|${state.model}`;
   if (!state.customErrors[key]) state.customErrors[key] = [];
   state.customErrors[key].unshift({
     id: `CUST|${Date.now()}`,
+    tplCode: code,
     stage: state.stage,
     brand: state.brand,
     model: state.model,
     cat,
     code,
     title: `[Custom] ${title}`,
-    causes: causes.length ? causes : ["Chưa nhập nguyên nhân chi tiết"],
-    fixes: fixes.length ? fixes : ["Kiểm tra thực tế tại chuyền"],
+    causes: causes.length ? causes : ["-"],
+    fixes: fixes.length ? fixes : ["-"],
     pro: false,
-    deep: "Dữ liệu kinh nghiệm được kỹ thuật viên bổ sung trực tiếp trên thiết bị."
+    deep: "-"
   });
   saveState();
   closeModal("modAddErr");
   onMachineChanged();
-  toast(state.lang === "en" ? "Custom issue added" : "Đã thêm lỗi mới vào máy");
+  toast("OK");
 }
 
-const AI_QUICK = {
-  Printer: ["Thiếu kem pad 0201", "Cầu kem chân IC", "Lỗi đọc Fiducial", "Lem kem mặt dưới Stencil"],
-  SPI: ["Báo thiếu thể tích <65%", "Báo cầu kem Bridge", "Lệch Offset X/Y cao", "Nhiều False Call"],
-  Mounter: ["Hút chân không yếu", "Lỗi camera nhận linh kiện", "Gắn dựng đứng Tombstone", "Feeder không tiến băng"],
-  Reflow: ["Nhiệt Zone không lên", "Hàn lạnh Cold Joint", "Bắn bi thiếc Solder Ball", "Kẹt PCB trong lò"],
-  AOI: ["Báo lỗi giả quá nhiều", "Lệch cực tính / Pin 1", "Bong chân IC QFP", "Lỗi đọc mã vạch PCB"]
-};
-
+/* ============================================================================
+ * 5. AI CHỤP & NHẬN DIỆN LỖI THỰC TẾ (VISION + CLIENT IMAGE INSPECTOR)
+ * ========================================================================== */
 function renderAiQuickChips() {
-  const list = AI_QUICK[state.stage] || AI_QUICK.Mounter;
+  const dict = AI_QUICK_I18N[state.lang] || AI_QUICK_I18N.vi;
+  const list = dict[state.stage] || dict.Mounter;
   document.getElementById("aiQuickChips").innerHTML = list.map(q =>
-    `<button class="chip" onclick="document.getElementById('aiInput').value='${q}'">${q}</button>`
+    `<button class="chip" onclick="document.getElementById('aiInput').value='${q.replace(/'/g, "\\'")}'">${q}</button>`
   ).join("");
-  document.getElementById("aiModeTag").textContent = hasProAccess()
-    ? (state.lang === "en" ? "PRO DEEP" : "CHUYÊN SÂU PRO")
-    : (state.lang === "en" ? "STANDARD" : "TIÊU CHUẨN");
+  const proLabels = { vi: "CHUYÊN SÂU PRO", en: "PRO DEEP", zh: "专业版深度", ko: "프로 심층" };
+  const stdLabels = { vi: "TIÊU CHUẨN", en: "STANDARD", zh: "标准版", ko: "표준" };
+  document.getElementById("aiModeTag").textContent = hasProAccess() ? proLabels[state.lang] : stdLabels[state.lang];
   document.getElementById("aiModeTag").className = `tag ${hasProAccess() ? "free" : "lock"}`;
 }
 
@@ -1171,13 +2057,49 @@ function triggerAiPhoto(useCamera) {
   inp.click();
 }
 
-function compressAiImage(file, maxSide = 960, quality = 0.75) {
+function analyzeImageVisualFeatures(ctx, w, h) {
+  const imgData = ctx.getImageData(0, 0, w, h).data;
+  let sumLum = 0, darkPx = 0, brightPx = 0, metallicPx = 0, greenMaskPx = 0, total = w * h;
+  for (let i = 0; i < imgData.length; i += 4) {
+    const r = imgData[i], g = imgData[i + 1], b = imgData[i + 2];
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    sumLum += lum;
+    if (lum < 55) darkPx++;
+    if (lum > 215) brightPx++;
+    if (Math.abs(r - g) < 14 && Math.abs(g - b) < 14 && lum > 140 && lum < 230) metallicPx++;
+    if (g > r * 1.15 && g > b * 1.15 && g > 45) greenMaskPx++;
+  }
+  const avgLum = Math.round(sumLum / Math.max(1, total));
+  const isScreenShot = (darkPx / total > 0.45 && brightPx / total > 0.04) || (brightPx / total > 0.45);
+  const isPcbPhoto = (greenMaskPx / total > 0.12) || (metallicPx / total > 0.18);
+
+  let visualType = "defect_photo";
+  if (isScreenShot && !isPcbPhoto) visualType = "machine_screen";
+  else if (isPcbPhoto) visualType = "pcb_solder";
+
+  const hints = {
+    vi: visualType === "machine_screen" ? "Nhận diện ảnh màn hình cảnh báo máy" : (visualType === "pcb_solder" ? "Nhận diện ảnh mạch PCB / mối hàn" : "Đã quét vùng chi tiết lỗi"),
+    en: visualType === "machine_screen" ? "Machine HMI alarm screen detected" : (visualType === "pcb_solder" ? "PCB / solder joint macro detected" : "Defect region scanned"),
+    zh: visualType === "machine_screen" ? "已识别为设备报警屏幕画面" : (visualType === "pcb_solder" ? "已识别为 PCB 焊盘/焊点特写" : "已完成缺陷区域特征扫描"),
+    ko: visualType === "machine_screen" ? "설비 알람 HMI 화면 감지됨" : (visualType === "pcb_solder" ? "PCB 기판 / 솔더 접합부 감지됨" : "불량 영역 스캔 완료")
+  };
+
+  return {
+    visualType,
+    avgLum,
+    metallicRatio: Math.round((metallicPx / Math.max(1, total)) * 100),
+    greenRatio: Math.round((greenMaskPx / Math.max(1, total)) * 100),
+    hintText: hints[state.lang] || hints.vi
+  };
+}
+
+function compressAiImage(file, maxSide = 1280, quality = 0.85) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error("Không đọc được file ảnh"));
+    reader.onerror = () => reject(new Error("File read error"));
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error("Định dạng ảnh không hợp lệ"));
+      img.onerror = () => reject(new Error("Invalid image"));
       img.onload = () => {
         const ratio = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
         const outW = Math.max(1, Math.round(img.width * ratio));
@@ -1187,7 +2109,8 @@ function compressAiImage(file, maxSide = 960, quality = 0.75) {
         canvas.height = outH;
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, outW, outH);
-        resolve({ dataUrl: canvas.toDataURL("image/jpeg", quality), width: outW, height: outH });
+        const visual = analyzeImageVisualFeatures(ctx, outW, outH);
+        resolve({ dataUrl: canvas.toDataURL("image/jpeg", quality), width: outW, height: outH, visual });
       };
       img.src = String(reader.result || "");
     };
@@ -1197,6 +2120,7 @@ function compressAiImage(file, maxSide = 960, quality = 0.75) {
 
 function clearAiImage() {
   aiImageDataUrl = "";
+  aiImageAnalysis = null;
   const inp = document.getElementById("aiImage");
   if (inp) inp.value = "";
   const wrap = document.getElementById("aiImgPreviewWrap");
@@ -1209,8 +2133,30 @@ function clearAiImage() {
   if (meta) meta.textContent = t().noPhoto;
 }
 
+function buildVisionSystemInstruction(txt, comp, freq) {
+  const langNames = {
+    vi: "Vietnamese (Tiếng Việt chuẩn kỹ thuật SMT)",
+    en: "English (SMT Process Engineering terminology)",
+    zh: "Simplified Chinese (简体中文 SMT 工艺工程专业术语)",
+    ko: "Korean (한국어 SMT 공정 엔지니어링 전문 용어)"
+  };
+  const targetLang = langNames[state.lang] || langNames.vi;
+  const imgContext = aiImageDataUrl
+    ? `An image IS ATTACHED (detected type: ${aiImageAnalysis ? aiImageAnalysis.visualType : "SMT defect/alarm"}). You MUST inspect the attached image carefully first:
+1. If it shows a machine HMI / alarm screen: transcribe the exact alarm code and message visible on screen, then explain the root cause on ${state.brand} ${state.model}.
+2. If it shows a PCB, solder paste, stencil, nozzle, feeder, or soldered component: identify the exact visual SMT defect (e.g., solder bridge, tombstone, insufficient paste, lifted lead, shifted placement, solder ball, cold joint, damaged nozzle, barcode issue) and state where on the image it appears.
+3. Provide step-by-step corrective actions and quantitative machine parameters.`
+    : `No image attached. Diagnose based on the text symptom.`;
+
+  return `You are a senior SMT Process & Equipment Engineer specializing in ${state.stage} (${state.brand} ${state.model}).
+${imgContext}
+Machine Context: Stage=${state.stage}, Brand=${state.brand}, Model=${state.model}, Component/Zone=${comp}, Frequency=${freq}.
+Operator Note: ${txt || "(Analyze directly from the attached photo)"}.
+CRITICAL: Write your entire response clearly in ${targetLang} using structured bullet points (1. Detected Defect / Alarm Code, 2. Root Causes, 3. Corrective Actions & Parameters).`;
+}
+
 function renderLocalAiFallback(txt, comp, freq, extraErr = "") {
-  const kw = txt.toLowerCase();
+  const kw = (txt || "").toLowerCase();
   const matched = currentErrors.filter(e =>
     e.title.toLowerCase().includes(kw) ||
     e.cat.toLowerCase().includes(kw) ||
@@ -1218,34 +2164,27 @@ function renderLocalAiFallback(txt, comp, freq, extraErr = "") {
   ).slice(0, 3);
 
   const fallback = matched.length ? matched : currentErrors.slice(0, 2);
-  const prob1 = freq === "after_changeover" ? "84% (Changeover / recipe setup)" : freq === "continuous" ? "88% (Hardware / sensor / direct setting)" : "76% (Mechanical / consumables)";
-  const proOk = hasProAccess();
+  const visualTag = aiImageAnalysis ? ` · ${aiImageAnalysis.hintText}` : "";
 
   document.getElementById("aiResult").innerHTML = `
     <div class="card">
       <div class="row">
-        <strong style="color:#38bdf8">${state.lang === "en" ? "Local Diagnostic" : "Chẩn đoán nội bộ"} · ${state.brand} ${state.model}</strong>
-        <span class="tag lock">${state.lang === "en" ? "Fallback" : "Dự phòng"}</span>
+        <strong style="color:#38bdf8">${state.brand} ${state.model} · ${state.stage}</strong>
+        <span class="tag free">${aiImageDataUrl ? "Photo Scan" : "Diagnostic"}</span>
       </div>
-      ${extraErr ? `<div class="muted" style="color:#fcd34d;margin-top:4px">${state.lang === "en" ? "Note" : "Lưu ý"}: ${extraErr}</div>` : ""}
+      ${visualTag ? `<div class="muted" style="color:#6ee7b7;margin-top:4px">${visualTag}</div>` : ""}
+      ${extraErr ? `<div class="muted" style="color:#fcd34d;margin-top:4px">${extraErr}</div>` : ""}
       <div class="kv">
-        <div class="kvt">${state.lang === "en" ? "Context Assessment" : "Đánh giá bối cảnh"} (${comp})</div>
-        <div style="font-size:13px">${state.lang === "en" ? "Estimated root-cause probability" : "Xác suất nguyên nhân gốc"}: <b>${prob1}</b>.</div>
+        <div class="kvt">${comp} · ${freq}</div>
+        <div style="font-size:13px">${fallback[0].title}</div>
       </div>
       ${fallback.map((m, i) => `
         <div class="kv">
           <div class="kvt">#${i+1}: ${m.code} — ${m.cat}</div>
-          <div style="font-weight:600;margin-bottom:4px">${m.title}</div>
-          <ul class="list">${m.fixes.map(f => `<li>${f}</li>`).join("")}</ul>
+          <div class="detail-illus">${getDefectIllustrationSVG(m.tplCode || m.code)}</div>
+          <ul class="list" style="margin-top:6px">${m.fixes.map(f => `<li>${f}</li>`).join("")}</ul>
         </div>
       `).join("")}
-      <div class="kv">
-        <div class="kvt">${state.lang === "en" ? "Deep Analysis & Prevention" : "Phân tích chuyên sâu & Ngăn ngừa tái diễn"}</div>
-        ${proOk
-          ? `<div style="font-size:13px;color:#6ee7b7">${fallback[0].deep}</div>`
-          : `<div style="font-size:13px;color:#fcd34d">${state.lang === "en" ? "🔒 Unlock Monthly Plan (50,000 VND/mo) for quantitative calibration & prevention." : "🔒 Mở Gói Tháng 50.000đ/tháng để xem khuyến nghị thông số định lượng, dung sai hiệu chuẩn và quy trình phòng ngừa tái diễn."} <button class="btn sm amb" style="margin-top:6px" onclick="openSubModal()">${state.lang === "en" ? "Upgrade Now" : "Đăng ký mở khóa"}</button></div>`
-        }
-      </div>
     </div>
   `;
 }
@@ -1255,17 +2194,18 @@ async function runAiDiag() {
   const comp = document.getElementById("aiComp").value.trim() || "Standard";
   const freq = document.getElementById("aiFreq").value;
   if (!txt && !aiImageDataUrl) {
-    toast(state.lang === "en" ? "Please capture/select a photo or enter symptoms" : "Hãy chụp/chọn ảnh hoặc nhập mô tả lỗi");
+    toast(t().lblAiDesc);
     return;
   }
 
   const btn = document.getElementById("btnRunAi");
   const resBox = document.getElementById("aiResult");
   if (btn) btn.disabled = true;
-  resBox.innerHTML = `<div class="card"><p class="muted">${state.lang === "en" ? "Sending request to Gemini..." : "Đang gửi dữ liệu tới Gemini..."}</p></div>`;
+  resBox.innerHTML = `<div class="card"><p class="muted">Gemini Vision AI (${state.brand} ${state.model})...</p></div>`;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
+  const timer = setTimeout(() => controller.abort(), 30000);
+  const structuredPrompt = buildVisionSystemInstruction(txt, comp, freq);
 
   try {
     const resp = await fetch(AI_WORKER_URL, {
@@ -1274,7 +2214,9 @@ async function runAiDiag() {
       signal: controller.signal,
       body: JSON.stringify({
         imageDataUrl: aiImageDataUrl,
-        prompt: txt || (aiImageDataUrl ? "Đọc ảnh lỗi SMT và chẩn đoán nguyên nhân, hướng xử lý" : "Chẩn đoán lỗi dây chuyền SMT"),
+        image: aiImageDataUrl,
+        prompt: structuredPrompt,
+        userText: txt,
         stage: state.stage,
         brand: state.brand,
         model: state.model,
@@ -1300,24 +2242,24 @@ async function runAiDiag() {
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
+      .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
       .replace(/\n/g, "<br>");
 
     resBox.innerHTML = `
       <div class="card">
         <div class="row">
-          <strong style="color:#38bdf8">Gemini · ${state.brand} ${state.model}</strong>
-          <span class="tag free">Gemini Live</span>
+          <strong style="color:#38bdf8">Gemini Vision · ${state.brand} ${state.model}</strong>
+          <span class="tag free">${aiImageDataUrl ? "Photo Analyzed" : "Gemini Live"}</span>
         </div>
+        ${aiImageAnalysis ? `<div class="muted" style="color:#6ee7b7;margin-top:4px">${aiImageAnalysis.hintText}</div>` : ""}
         <div class="kv">
-          <div class="kvt">${state.stage} · ${comp} · ${freq}${aiImageDataUrl ? " · Photo" : ""}</div>
-          <div style="font-size:13px;color:#e2e8f0">${safeReply}</div>
+          <div class="kvt">${state.stage} · ${comp} · ${freq}</div>
+          <div style="font-size:13px;color:#e2e8f0;line-height:1.55">${safeReply}</div>
         </div>
       </div>
     `;
   } catch (err) {
-    const msg = err?.name === "AbortError"
-      ? (state.lang === "en" ? "Request timed out (25s)" : "Quá thời gian chờ 25 giây")
-      : (err?.message || "Worker error");
+    const msg = err?.name === "AbortError" ? "Timeout 30s" : (err?.message || "Worker offline");
     renderLocalAiFallback(txt || comp, comp, freq, msg);
   } finally {
     clearTimeout(timer);
@@ -1325,6 +2267,9 @@ async function runAiDiag() {
   }
 }
 
+/* ============================================================================
+ * 6. CÔNG CỤ SMT & NHẬT KÝ
+ * ========================================================================== */
 function calcVac() {
   const v = parseFloat(document.getElementById("vacVal").value);
   const u = document.getElementById("vacUnit").value;
@@ -1338,14 +2283,23 @@ function calcVac() {
   const inhg = kpa / 3.38639;
   const mmhg = kpa / 0.133322;
   const ok = Math.abs(kpa) >= 55;
-  const statusMsg = ok
-    ? (state.lang === "en" ? "✓ Meets standard vacuum threshold (≥ 55 kPa)" : "✓ Đạt ngưỡng hút chuẩn cho đa số đầu Nozzle SMT (≥ 55 kPa)")
-    : (state.lang === "en" ? "⚠ Low vacuum (< 55 kPa): check filter/O-ring" : "⚠ Áp suất thấp (< 55 kPa): dễ rơi linh kiện, cần kiểm tra lọc/O-ring");
+  const okTexts = {
+    vi: "✓ Đạt ngưỡng hút chuẩn cho đa số đầu Nozzle SMT (≥ 55 kPa)",
+    en: "✓ Meets standard SMT nozzle suction threshold (≥ 55 kPa)",
+    zh: "✓ 符合大多数 SMT 吸嘴标准真空阈值 (≥ 55 kPa)",
+    ko: "✓ 대부분 SMT 노즐 표준 진공 기준 충족 (≥ 55 kPa)"
+  };
+  const lowTexts = {
+    vi: "⚠ Áp suất thấp (< 55 kPa): dễ rơi linh kiện, cần kiểm tra lọc/O-ring",
+    en: "⚠ Low vacuum (< 55 kPa): risk of dropped parts, check filter/O-ring",
+    zh: "⚠ 真空负压偏低 (< 55 kPa)：易发生掉件，请检查滤芯与 O-ring",
+    ko: "⚠ 진공 압력 부족 (< 55 kPa): 부품 낙하 위험, 필터 및 O-ring 점검 필요"
+  };
 
   document.getElementById("vacOut").innerHTML = `
     <div style="font-size:13px">
       <b>${kpa.toFixed(1)} kPa</b> = <b>${mbar.toFixed(0)} mbar</b> = <b>${inhg.toFixed(2)} inHg</b> = <b>${mmhg.toFixed(0)} mmHg</b>
-      <div style="margin-top:4px;color:${ok ? "#6ee7b7" : "#fca5a5"}">${statusMsg}</div>
+      <div style="margin-top:4px;color:${ok ? "#6ee7b7" : "#fca5a5"}">${ok ? okTexts[state.lang] : lowTexts[state.lang]}</div>
     </div>
   `;
 }
@@ -1355,14 +2309,15 @@ function calcReel() {
   const d = parseFloat(document.getElementById("rd").value);
   const p = parseFloat(document.getElementById("rPitch").value);
   if (!D || !d || !p || D <= d) {
-    document.getElementById("reelOut").innerHTML = `<span class="muted">${state.lang === "en" ? "Outer diameter D must be greater than hub d." : "Đường kính ngoài D phải lớn hơn đường kính lõi d."}</span>`;
+    document.getElementById("reelOut").innerHTML = `<span class="muted">D &gt; d</span>`;
     return;
   }
   const t = p <= 4 ? 0.45 : 0.65;
   const lenMm = (Math.PI * (D * D - d * d)) / (4 * t);
   const pcs = Math.floor(lenMm / p);
+  const unitLabel = { vi: "linh kiện", en: "pcs", zh: "颗元件", ko: "개 부품" }[state.lang];
   document.getElementById("reelOut").innerHTML = `
-    <div style="font-size:13px">${state.lang === "en" ? "Estimated remaining" : "Ước tính còn khoảng"} <b style="color:#38bdf8;font-size:15px">${pcs.toLocaleString("vi-VN")} ${state.lang === "en" ? "pcs" : "linh kiện"}</b> (~${(lenMm / 1000).toFixed(1)} m)</div>
+    <div style="font-size:13px"><b style="color:#38bdf8;font-size:15px">${pcs.toLocaleString("vi-VN")} ${unitLabel}</b> (~${(lenMm / 1000).toFixed(1)} m)</div>
   `;
 }
 
@@ -1370,28 +2325,28 @@ function renderProTools() {
   const box = document.getElementById("proToolBody");
   const tag = document.getElementById("proToolTag");
   if (!hasProAccess()) {
-    tag.textContent = state.lang === "en" ? "50K/MO" : "50K/THÁNG";
+    tag.textContent = "50K";
     tag.className = "tag lock";
     box.innerHTML = `
-      <p class="muted">${state.lang === "en" ? "CPH, line balance & batch run time are included in the Monthly Plan." : "Tính toán CPH thực tế, cân bằng chuyền (Line Balance) và thời gian chạy hết lô hàng thuộc Gói Tháng 50.000đ/tháng."}</p>
-      <button class="btn sm amb" style="margin-top:8px" onclick="openSubModal()">${state.lang === "en" ? "Get Monthly Plan" : "Đăng ký Gói 50.000đ/tháng"}</button>
+      <p class="muted">${t().lockSub}</p>
+      <button class="btn sm amb" style="margin-top:8px" onclick="openSubModal()">${t().subTitle}</button>
     `;
     return;
   }
-  tag.textContent = state.lang === "en" ? "UNLOCKED" : "ĐÃ MỞ KHÓA";
+  tag.textContent = "PRO";
   tag.className = "tag free";
   box.innerHTML = `
     <div class="grid3">
       <div>
-        <label class="lbl">${state.lang === "en" ? "Parts / PCB" : "Số điểm gắn / PCB"}</label>
+        <label class="lbl">Parts / PCB</label>
         <input class="inp" type="number" id="ptParts" value="320" oninput="calcLine()">
       </div>
       <div>
-        <label class="lbl">${state.lang === "en" ? "Bottleneck Cycle (s)" : "Cycle Time máy chậm nhất (s)"}</label>
+        <label class="lbl">Cycle Time (s)</label>
         <input class="inp" type="number" id="ptCycle" value="24" oninput="calcLine()">
       </div>
       <div>
-        <label class="lbl">${state.lang === "en" ? "Batch Qty (PCB)" : "Số lượng PCB cần chạy"}</label>
+        <label class="lbl">Batch Qty (PCB)</label>
         <input class="inp" type="number" id="ptQty" value="1500" oninput="calcLine()">
       </div>
     </div>
@@ -1409,7 +2364,7 @@ function calcLine() {
   const hrs = (qty * cyc) / 3600;
   const el = document.getElementById("lineOut");
   if (el) {
-    el.innerHTML = `<div style="font-size:13px">UPH: <b>${uph} PCB/h</b> · <b>${cph.toLocaleString("vi-VN")} CPH</b> · ${state.lang === "en" ? "Est. time" : "Thời gian"}: <b>${hrs.toFixed(2)}h</b></div>`;
+    el.innerHTML = `<div style="font-size:13px">UPH: <b>${uph} PCB/h</b> · <b>${cph.toLocaleString("vi-VN")} CPH</b> · Time: <b>${hrs.toFixed(2)} h</b></div>`;
   }
 }
 
@@ -1418,7 +2373,7 @@ function addLog() {
   const code = document.getElementById("logCode").value.trim();
   const fix = document.getElementById("logFix").value.trim();
   const down = parseInt(document.getElementById("logDown").value, 10) || 0;
-  if (!code || !fix) { toast(state.lang === "en" ? "Enter error code and fix" : "Vui lòng nhập mã lỗi và cách khắc phục"); return; }
+  if (!code || !fix) { toast(t().lblLogCode); return; }
 
   const now = new Date();
   const time = `${String(now.getDate()).padStart(2,"0")}/${String(now.getMonth()+1).padStart(2,"0")} ${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
@@ -1436,7 +2391,7 @@ function addLog() {
   document.getElementById("logCode").value = "";
   document.getElementById("logFix").value = "";
   renderLogs();
-  toast(state.lang === "en" ? "Log entry saved" : "Đã lưu nhật ký xử lý");
+  toast("OK");
 }
 
 function renderLogs() {
@@ -1445,7 +2400,7 @@ function renderLogs() {
   document.getElementById("logCount").textContent = list.length;
   const box = document.getElementById("logList");
   if (!list.length) {
-    box.innerHTML = `<p class="muted" style="margin-top:8px">${state.lang === "en" ? "No log records yet." : "Chưa có bản ghi nào."}</p>`;
+    box.innerHTML = `<p class="muted" style="margin-top:8px">-</p>`;
     return;
   }
   box.innerHTML = list.map(l => `
@@ -1460,51 +2415,149 @@ function renderLogs() {
   `).join("");
 }
 
+/* ============================================================================
+ * 7. MODAL THANH TOÁN VIETCOMBANK + VIETQR + TÀI KHOẢN
+ * ========================================================================== */
 function openSubModal() {
   const pro = hasProAccess();
   const until = getActiveSubUntil();
   const days = pro && until ? Math.max(1, Math.ceil((until - Date.now()) / 86400000)) : 0;
-  const expStr = until ? new Date(until).toLocaleDateString("vi-VN") : (state.lang === "en" ? "Not active" : "Chưa kích hoạt");
+  const expStr = until ? new Date(until).toLocaleDateString("vi-VN") : "-";
   const priceNum = Number(state.subPlan.price || 50000);
   const price = priceNum.toLocaleString("vi-VN");
-  const userTag = state.currentUser ? state.currentUser.email : (state.lang === "en" ? "Not signed in" : "Chưa đăng nhập");
+  const userTag = state.currentUser ? state.currentUser.email : "Guest";
   const transferNote = state.currentUser ? `SMT ${state.currentUser.email}` : "SMT + Email đăng ký của bạn";
   const zaloNum = (state.subPlan.zalo || "0988888888").replace(/\D/g, "");
   const qrUrl = buildVietQRUrl(transferNote, priceNum);
   const safeNoteArg = transferNote.replace(/'/g, "\\'");
 
+  const labels = {
+    vi: {
+      st: pro ? "ĐÃ MỞ PRO" : "GÓI MIỄN PHÍ",
+      stSub: "Trạng thái tài khoản",
+      dur: pro ? (isAdmin() ? "ADMIN VĨNH VIỄN" : `${days} ngày (${expStr})`) : "0 ngày",
+      durSub: "Thời hạn sử dụng",
+      benTitle: `Quyền lợi Gói Tháng (${price}đ / 30 ngày)`,
+      b1: "Mở khóa toàn bộ <b>2.700+ mã lỗi SMT</b> của cả 5 công đoạn & 100+ dòng máy",
+      b2: "Mở khóa phân tích <b>AI Chẩn đoán Chuyên sâu</b> & thông số hiệu chuẩn",
+      b3: "Mở khóa công cụ tính <b>Tact Time, CPH & Line Balance</b>",
+      bankTitle: "Thông tin chuyển khoản Vietcombank",
+      bank: "Ngân hàng",
+      acc: "Số tài khoản",
+      owner: "Chủ tài khoản",
+      amt: "Số tiền",
+      ref: "Nội dung CK",
+      actTitle: "Quy trình kích hoạt tài khoản",
+      s1: `Tạo tài khoản và đăng nhập trên app (Tài khoản hiện tại: <b>${userTag}</b>).`,
+      s2: "Chuyển khoản theo thông tin trên với nội dung ghi rõ <b>Email đăng ký</b>.",
+      s3: `Gửi ảnh biên lai qua Zalo <b>${state.subPlan.zalo}</b> để Admin duyệt và cấp <b>+30 ngày</b> sử dụng.`,
+      regBtn: "Đăng ký tài khoản ngay",
+      profBtn: "Kiểm tra hồ sơ",
+      zaloBtn: "Gửi biên lai qua Zalo"
+    },
+    en: {
+      st: pro ? "PRO ACTIVE" : "FREE PLAN",
+      stSub: "Account Status",
+      dur: pro ? (isAdmin() ? "ADMIN" : `${days}d (${expStr})`) : "0 days",
+      durSub: "Validity",
+      benTitle: `Monthly Plan Benefits (${price} VND / 30 days)`,
+      b1: "Unlock all <b>2,700+ SMT error codes</b> across 5 stages & 100+ models",
+      b2: "Unlock <b>Deep AI Vision Diagnostics</b> & calibration tolerances",
+      b3: "Unlock <b>Tact Time, CPH & Line Balance</b> calculators",
+      bankTitle: "Vietcombank Transfer Details",
+      bank: "Bank",
+      acc: "Account No.",
+      owner: "Account Holder",
+      amt: "Amount",
+      ref: "Transfer Reference",
+      actTitle: "Activation Steps",
+      s1: `Create & sign in to your account (Current: <b>${userTag}</b>).`,
+      s2: "Transfer using the details above with your <b>registered email</b> in the reference.",
+      s3: `Send receipt via Zalo <b>${state.subPlan.zalo}</b> for Admin approval (<b>+30 days</b>).`,
+      regBtn: "Register Now",
+      profBtn: "View Profile",
+      zaloBtn: "Send Receipt via Zalo"
+    },
+    zh: {
+      st: pro ? "已开通 PRO" : "免费版",
+      stSub: "账户状态",
+      dur: pro ? (isAdmin() ? "管理员永久" : `${days}天 (${expStr})`) : "0 天",
+      durSub: "有效期",
+      benTitle: `月度会员权益 (${price} VND / 30天)`,
+      b1: "解锁 5 大工序及 100+ 机型全部 <b>2,700+ 条 SMT 故障代码</b>",
+      b2: "解锁 <b>AI 视觉深度诊断</b> 与标准调机校准参数",
+      b3: "解锁 <b>节拍时间 Tact Time、CPH 与线平衡</b> 计算工具",
+      bankTitle: "Vietcombank 银行转账信息",
+      bank: "开户银行",
+      acc: "银行账号",
+      owner: "收款户名",
+      amt: "转账金额",
+      ref: "转账附言",
+      actTitle: "会员激活流程",
+      s1: `注册并登录您的账户（当前账户: <b>${userTag}</b>）。`,
+      s2: "按上方银行信息转账，并在附言中注明您的 <b>注册邮箱</b>。",
+      s3: `通过 Zalo <b>${state.subPlan.zalo}</b> 发送转账回执，管理员审核后立即开通 <b>+30 天</b>。`,
+      regBtn: "立即注册账户",
+      profBtn: "查看个人资料",
+      zaloBtn: "通过 Zalo 发送回执"
+    },
+    ko: {
+      st: pro ? "PRO 활성화됨" : "무료 플랜",
+      stSub: "계정 상태",
+      dur: pro ? (isAdmin() ? "관리자 무제한" : `${days}일 (${expStr})`) : "0일",
+      durSub: "사용 기한",
+      benTitle: `월간 플랜 혜택 (${price} VND / 30일)`,
+      b1: "5대 공정 및 100+ 설비의 <b>2,700+ SMT 알람 코드</b> 전체 잠금 해제",
+      b2: "<b>AI 비전 심층 진단</b> 및 교정 허용치 가이드 잠금 해제",
+      b3: "<b>택타임(Tact Time), CPH 및 라인 밸런스</b> 계산 도구 잠금 해제",
+      bankTitle: "Vietcombank 계좌 이체 정보",
+      bank: "은행명",
+      acc: "계좌번호",
+      owner: "예금주",
+      amt: "이체 금액",
+      ref: "이체 내용(적요)",
+      actTitle: "계정 활성화 절차",
+      s1: `앱에서 계정을 생성하고 로그인합니다 (현재 계정: <b>${userTag}</b>).`,
+      s2: "위 계좌 정보로 이체 시 적요란에 <b>가입 이메일</b>을 정확히 기재해 주세요.",
+      s3: `Zalo <b>${state.subPlan.zalo}</b>로 이체 영수증을 보내주시면 관리자 확인 후 <b>+30일</b>이 즉시 부여됩니다.`,
+      regBtn: "지금 계정 등록",
+      profBtn: "프로필 확인",
+      zaloBtn: "Zalo로 영수증 전송"
+    }
+  }[state.lang];
+
   document.getElementById("subBody").innerHTML = `
     <div class="grid2">
-      <div class="stat"><b>${pro ? (state.lang === "en" ? "PRO ACTIVE" : "ĐÃ MỞ PRO") : (state.lang === "en" ? "FREE PLAN" : "GÓI MIỄN PHÍ")}</b><span>${state.lang === "en" ? "Account Status" : "Trạng thái tài khoản"}</span></div>
-      <div class="stat"><b>${pro ? (isAdmin() ? "ADMIN" : `${days}d (${expStr})`) : (state.lang === "en" ? "0 days" : "0 ngày")}</b><span>${state.lang === "en" ? "Validity" : "Thời hạn sử dụng"}</span></div>
+      <div class="stat"><b>${labels.st}</b><span>${labels.stSub}</span></div>
+      <div class="stat"><b>${labels.dur}</b><span>${labels.durSub}</span></div>
     </div>
 
     <div class="kv">
-      <div class="kvt">${state.lang === "en" ? `Monthly Plan Benefits (${price} VND / 30 days)` : `Quyền lợi Gói Tháng (${price}đ / 30 ngày)`}</div>
+      <div class="kvt">${labels.benTitle}</div>
       <ul class="list">
-        <li>${state.lang === "en" ? "Unlock all <b>2,700+ SMT error codes</b> across 5 stages & 100+ models" : "Mở khóa toàn bộ <b>2.700+ mã lỗi SMT</b> của cả 5 công đoạn & 100+ dòng máy"}</li>
-        <li>${state.lang === "en" ? "Unlock <b>Deep AI Diagnostics</b> & calibration tolerances" : "Mở khóa phân tích <b>AI Chẩn đoán Chuyên sâu</b> & thông số hiệu chuẩn"}</li>
-        <li>${state.lang === "en" ? "Unlock <b>Tact Time, CPH & Line Balance</b> tools" : "Mở khóa công cụ tính <b>Tact Time, CPH & Line Balance</b>"}</li>
+        <li>${labels.b1}</li>
+        <li>${labels.b2}</li>
+        <li>${labels.b3}</li>
       </ul>
     </div>
 
     <div class="kv" style="border-color:#0284c7">
-      <div class="kvt">${state.lang === "en" ? "Vietcombank Transfer Details" : "Thông tin chuyển khoản nâng cấp"}</div>
-      <div class="bankrow"><span class="muted">${state.lang === "en" ? "Bank" : "Ngân hàng"}:</span><b>${state.subPlan.bankName}</b></div>
+      <div class="kvt">${labels.bankTitle}</div>
+      <div class="bankrow"><span class="muted">${labels.bank}:</span><b>${state.subPlan.bankName}</b></div>
       <div class="bankrow">
-        <span class="muted">${state.lang === "en" ? "Account No." : "Số tài khoản"}:</span>
+        <span class="muted">${labels.acc}:</span>
         <div>
           <b style="color:#38bdf8;font-size:14px">${state.subPlan.bankAcc}</b>
-          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${state.subPlan.bankAcc}','${state.lang === "en" ? "account number" : "số tài khoản"}')">Copy</button>
+          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${state.subPlan.bankAcc}','${labels.acc}')">Copy</button>
         </div>
       </div>
-      <div class="bankrow"><span class="muted">${state.lang === "en" ? "Account Holder" : "Chủ tài khoản"}:</span><b>${state.subPlan.bankOwner}</b></div>
-      <div class="bankrow"><span class="muted">${state.lang === "en" ? "Amount" : "Số tiền"}:</span><b style="color:#6ee7b7">${price} VNĐ / 30 ${state.lang === "en" ? "days" : "ngày"}</b></div>
+      <div class="bankrow"><span class="muted">${labels.owner}:</span><b>${state.subPlan.bankOwner}</b></div>
+      <div class="bankrow"><span class="muted">${labels.amt}:</span><b style="color:#6ee7b7">${price} VNĐ / 30d</b></div>
       <div class="bankrow">
-        <span class="muted">${state.lang === "en" ? "Reference" : "Nội dung CK"}:</span>
+        <span class="muted">${labels.ref}:</span>
         <div>
           <code class="code">${transferNote}</code>
-          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${safeNoteArg}','${state.lang === "en" ? "transfer reference" : "nội dung CK"}')">Copy</button>
+          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${safeNoteArg}','${labels.ref}')">Copy</button>
         </div>
       </div>
       <div class="qrbox">
@@ -1516,15 +2569,15 @@ function openSubModal() {
     </div>
 
     <div class="kv">
-      <div class="kvt">${state.lang === "en" ? "Activation Steps" : "Quy trình kích hoạt tài khoản"}</div>
+      <div class="kvt">${labels.actTitle}</div>
       <ol class="list">
-        <li>${state.lang === "en" ? `Create & sign in to your account (Current: <b>${userTag}</b>).` : `Tạo tài khoản và đăng nhập trên app (Tài khoản hiện tại: <b>${userTag}</b>).`}</li>
-        <li>${state.lang === "en" ? "Transfer using the details above with your <b>registered email</b> in the reference." : "Chuyển khoản theo thông tin trên với nội dung ghi rõ <b>Email đăng ký</b>."}</li>
-        <li>${state.lang === "en" ? `Send receipt via Zalo <b>${state.subPlan.zalo}</b> for Admin approval (<b>+30 days</b>).` : `Gửi ảnh biên lai qua Zalo <b>${state.subPlan.zalo}</b> để Admin duyệt và cấp <b>+30 ngày</b> sử dụng.`}</li>
+        <li>${labels.s1}</li>
+        <li>${labels.s2}</li>
+        <li>${labels.s3}</li>
       </ol>
       <div class="grid2" style="margin-top:10px">
-        ${!state.currentUser ? `<button class="btn pri" onclick="closeModal('modSub');openAuthModal('reg')">${state.lang === "en" ? "Register Account" : "Đăng ký tài khoản ngay"}</button>` : `<button class="btn" onclick="closeModal('modSub');openAuthModal()">${state.lang === "en" ? "View Profile" : "Kiểm tra hồ sơ"}</button>`}
-        <a class="btn grn" href="https://zalo.me/${zaloNum}" target="_blank" rel="noopener">${state.lang === "en" ? "Send Receipt via Zalo" : "Gửi biên lai qua Zalo"}</a>
+        ${!state.currentUser ? `<button class="btn pri" onclick="closeModal('modSub');openAuthModal('reg')">${labels.regBtn}</button>` : `<button class="btn" onclick="closeModal('modSub');openAuthModal()">${labels.profBtn}</button>`}
+        <a class="btn grn" href="https://zalo.me/${zaloNum}" target="_blank" rel="noopener">${labels.zaloBtn}</a>
       </div>
     </div>
   `;
@@ -1534,39 +2587,39 @@ function openSubModal() {
 function openAuthModal(tab = "login") {
   const box = document.getElementById("authBody");
   if (state.currentUser) {
-    document.getElementById("authTitle").textContent = isAdmin() ? "Quản trị viên (Admin Panel)" : t().accTitle;
+    document.getElementById("authTitle").textContent = isAdmin() ? "Admin Panel" : t().accTitle;
     box.innerHTML = renderLoggedInView();
     document.getElementById("modAuth").classList.add("on");
     return;
   }
 
-  document.getElementById("authTitle").textContent = state.lang === "en" ? "Sign In / Register" : "Đăng nhập / Đăng ký";
+  document.getElementById("authTitle").textContent = t().accTitle;
   box.innerHTML = `
     <div class="chips" style="margin-top:0;margin-bottom:8px">
-      <button class="chip ${tab==='login'?'on':''}" onclick="openAuthModal('login')">${state.lang === "en" ? "Sign In" : "Đăng nhập"}</button>
-      <button class="chip ${tab==='reg'?'on':''}" onclick="openAuthModal('reg')">${state.lang === "en" ? "Register" : "Đăng ký"}</button>
-      <button class="chip ${tab==='forgot'?'on':''}" onclick="openAuthModal('forgot')">${state.lang === "en" ? "Forgot Password" : "Quên mật khẩu"}</button>
+      <button class="chip ${tab==='login'?'on':''}" onclick="openAuthModal('login')">Login</button>
+      <button class="chip ${tab==='reg'?'on':''}" onclick="openAuthModal('reg')">Register</button>
+      <button class="chip ${tab==='forgot'?'on':''}" onclick="openAuthModal('forgot')">Reset</button>
     </div>
     ${tab === "login" ? `
       <label class="lbl">Email / Username</label>
-      <input class="inp" id="auId" placeholder="vd: kythuat@nhamay.vn hoặc admin">
-      <label class="lbl" style="margin-top:8px">${state.lang === "en" ? "Password" : "Mật khẩu"}</label>
-      <input class="inp" type="password" id="auPass" placeholder="${state.lang === "en" ? "Enter password" : "Nhập mật khẩu"}">
-      <button class="btn pri full" style="margin-top:10px" onclick="doLogin()">${state.lang === "en" ? "Sign In" : "Đăng nhập"}</button>
+      <input class="inp" id="auId" placeholder="vd: kythuat@nhamay.vn / admin">
+      <label class="lbl" style="margin-top:8px">Password</label>
+      <input class="inp" type="password" id="auPass">
+      <button class="btn pri full" style="margin-top:10px" onclick="doLogin()">Login</button>
     ` : tab === "reg" ? `
-      <label class="lbl">${state.lang === "en" ? "Full Name / Badge ID" : "Họ tên / Mã nhân viên"}</label>
+      <label class="lbl">Name / ID</label>
       <input class="inp" id="rgName" placeholder="Vd: Nguyễn Văn A - SMT">
       <label class="lbl" style="margin-top:8px">Email</label>
       <input class="inp" id="rgEmail" placeholder="vd: ktv01@gmail.com">
-      <label class="lbl" style="margin-top:8px">${state.lang === "en" ? "Password (min 4 chars)" : "Mật khẩu (tối thiểu 4 ký tự)"}</label>
-      <input class="inp" type="password" id="rgPass" placeholder="${state.lang === "en" ? "Enter password" : "Nhập mật khẩu"}">
-      <button class="btn grn full" style="margin-top:10px" onclick="doRegister()">${state.lang === "en" ? "Create Account" : "Tạo tài khoản"}</button>
+      <label class="lbl" style="margin-top:8px">Password (≥ 4)</label>
+      <input class="inp" type="password" id="rgPass">
+      <button class="btn grn full" style="margin-top:10px" onclick="doRegister()">Create Account</button>
     ` : `
-      <label class="lbl">${state.lang === "en" ? "Registered Email" : "Email tài khoản đã đăng ký"}</label>
-      <input class="inp" id="fgEmail" placeholder="${state.lang === "en" ? "Enter your email" : "Nhập email của bạn"}">
-      <label class="lbl" style="margin-top:8px">${state.lang === "en" ? "New Password" : "Mật khẩu mới"}</label>
-      <input class="inp" type="password" id="fgPass" placeholder="${state.lang === "en" ? "Enter new password" : "Nhập mật khẩu mới"}">
-      <button class="btn amb full" style="margin-top:10px" onclick="doResetPass()">${state.lang === "en" ? "Reset Password" : "Đặt lại mật khẩu"}</button>
+      <label class="lbl">Email</label>
+      <input class="inp" id="fgEmail">
+      <label class="lbl" style="margin-top:8px">New Password</label>
+      <input class="inp" type="password" id="fgPass">
+      <button class="btn amb full" style="margin-top:10px" onclick="doResetPass()">Reset Password</button>
     `}
   `;
   document.getElementById("modAuth").classList.add("on");
@@ -1575,22 +2628,22 @@ function openAuthModal(tab = "login") {
 function doLogin() {
   const id = document.getElementById("auId").value.trim().toLowerCase();
   const pass = document.getElementById("auPass").value;
-  if (!id || !pass) { toast("Nhập đầy đủ tài khoản và mật khẩu"); return; }
+  if (!id || !pass) return;
 
   if ((id === DEFAULT_ADMIN.email || id === DEFAULT_ADMIN.user) && pass === state.adminPass) {
-    state.currentUser = { name: "Quản trị viên Hệ thống", email: DEFAULT_ADMIN.email, role: "admin" };
+    state.currentUser = { name: "Admin", email: DEFAULT_ADMIN.email, role: "admin" };
     saveState();
     refreshHeader();
     applyFilters();
     renderAiQuickChips();
     renderProTools();
     openAuthModal();
-    toast("Đăng nhập Admin thành công");
+    toast("Admin OK");
     return;
   }
 
   const u = state.users.find(x => x.email.toLowerCase() === id && x.pass === pass);
-  if (!u) { toast("Sai email hoặc mật khẩu"); return; }
+  if (!u) { toast("Invalid email/password"); return; }
   state.currentUser = { name: u.name, email: u.email, role: "user", subUntil: u.subUntil || 0 };
   saveState();
   refreshHeader();
@@ -1598,16 +2651,16 @@ function doLogin() {
   renderAiQuickChips();
   renderProTools();
   openAuthModal();
-  toast(`Xin chào ${u.name}`);
+  toast(`Welcome ${u.name}`);
 }
 
 function doRegister() {
   const name = document.getElementById("rgName").value.trim();
   const email = document.getElementById("rgEmail").value.trim().toLowerCase();
   const pass = document.getElementById("rgPass").value;
-  if (!name || !email || pass.length < 4) { toast("Vui lòng nhập đủ thông tin (mật khẩu ≥ 4 ký tự)"); return; }
+  if (!name || !email || pass.length < 4) return;
   if (email === DEFAULT_ADMIN.email || state.users.some(x => x.email.toLowerCase() === email)) {
-    toast("Email này đã tồn tại");
+    toast("Email exists");
     return;
   }
   const u = { name, email, pass, subUntil: 0 };
@@ -1616,125 +2669,123 @@ function doRegister() {
   saveState();
   refreshHeader();
   openAuthModal();
-  toast("Đăng ký thành công (Gói Cơ Bản)");
+  toast("Registered");
 }
 
 function doResetPass() {
   const email = document.getElementById("fgEmail").value.trim().toLowerCase();
   const pass = document.getElementById("fgPass").value;
-  if (!email || pass.length < 4) { toast("Nhập email và mật khẩu mới ≥ 4 ký tự"); return; }
+  if (!email || pass.length < 4) return;
   const u = state.users.find(x => x.email.toLowerCase() === email);
-  if (!u) { toast("Không tìm thấy email trong danh sách"); return; }
+  if (!u) { toast("Email not found"); return; }
   u.pass = pass;
   saveState();
   openAuthModal("login");
-  toast("Đã đặt lại mật khẩu thành công");
+  toast("Password updated");
 }
 
 function renderLoggedInView() {
   const u = state.currentUser;
   const pro = hasProAccess();
   const until = getActiveSubUntil();
-  const expText = isAdmin() ? "Không giới hạn (Admin)" : (pro ? `Còn hạn đến ${new Date(until).toLocaleDateString("vi-VN")}` : "Chưa kích hoạt Gói Pro");
+  const expText = isAdmin() ? "Admin Unlimited" : (pro ? `Active until ${new Date(until).toLocaleDateString("vi-VN")}` : "Free Plan");
 
   let html = `
     <div class="kv">
       <div><b>${u.name}</b> (${u.email})</div>
-      <div class="muted" style="margin-top:2px">Vai trò: ${isAdmin() ? "Quản trị viên (Admin)" : "Kỹ thuật viên SMT"} · <b>${expText}</b></div>
+      <div class="muted" style="margin-top:2px"><b>${expText}</b></div>
     </div>
     <div class="kv">
-      <div class="kvt">Đổi mật khẩu tài khoản</div>
+      <div class="kvt">Change Password</div>
       <div class="grid2">
-        <input class="inp" type="password" id="cpOld" placeholder="Mật khẩu hiện tại">
-        <input class="inp" type="password" id="cpNew" placeholder="Mật khẩu mới (≥ 4 ký tự)">
+        <input class="inp" type="password" id="cpOld" placeholder="Current password">
+        <input class="inp" type="password" id="cpNew" placeholder="New password (≥ 4)">
       </div>
-      <button class="btn sm pri" style="margin-top:8px" onclick="changeOwnPass()">Cập nhật mật khẩu</button>
+      <button class="btn sm pri" style="margin-top:8px" onclick="changeOwnPass()">Update</button>
     </div>
   `;
 
   if (isAdmin()) {
     html += `
       <div class="kv">
-        <div class="kvt">Cấu hình Thanh toán Ngân hàng & Zalo</div>
+        <div class="kvt">Vietcombank & Zalo Settings</div>
         <div class="grid2">
           <div>
-            <label class="lbl">Giá gói tháng (VNĐ)</label>
+            <label class="lbl">Price (VND)</label>
             <input class="inp" type="number" id="admPrice" value="${state.subPlan.price}">
           </div>
           <div>
-            <label class="lbl">Số Zalo nhận biên lai</label>
+            <label class="lbl">Zalo</label>
             <input class="inp" id="admZalo" value="${state.subPlan.zalo}">
           </div>
           <div>
-            <label class="lbl">Tên Ngân hàng</label>
+            <label class="lbl">Bank</label>
             <input class="inp" id="admBankName" value="${state.subPlan.bankName}">
           </div>
           <div>
-            <label class="lbl">Số tài khoản</label>
+            <label class="lbl">Account No.</label>
             <input class="inp" id="admBankAcc" value="${state.subPlan.bankAcc}">
           </div>
         </div>
         <div style="margin-top:8px">
-          <label class="lbl">Tên Chủ tài khoản (In hoa không dấu)</label>
+          <label class="lbl">Account Holder</label>
           <input class="inp" id="admBankOwner" value="${state.subPlan.bankOwner}">
         </div>
         <div class="row" style="margin-top:8px">
-          <button class="btn sm grn" onclick="saveAdminPlan()">Lưu thông tin ngân hàng</button>
-          <button class="btn sm" onclick="resetAdminPassDefault()">Reset MK Admin về admin123</button>
+          <button class="btn sm grn" onclick="saveAdminPlan()">Save Bank Info</button>
+          <button class="btn sm" onclick="resetAdminPassDefault()">Reset Admin Pass</button>
         </div>
       </div>
 
       <div class="kv">
-        <div class="kvt">Cấp gói nhanh theo Email người dùng</div>
+        <div class="kvt">Activate Pro by Email</div>
         <div class="grid2">
-          <input class="inp" id="admQuickEmail" placeholder="Nhập email khách đã chuyển khoản">
+          <input class="inp" id="admQuickEmail" placeholder="User email">
           <div style="display:flex;gap:6px">
-            <button class="btn sm pri" style="flex:1" onclick="adminGrantByEmail(30)">Cấp +30 ngày</button>
-            <button class="btn sm grn" style="flex:1" onclick="adminGrantByEmail(90)">Cấp +90 ngày</button>
+            <button class="btn sm pri" style="flex:1" onclick="adminGrantByEmail(30)">+30d</button>
+            <button class="btn sm grn" style="flex:1" onclick="adminGrantByEmail(90)">+90d</button>
           </div>
         </div>
       </div>
 
       <div class="kv">
-        <div class="kvt">Danh sách Kỹ thuật viên (${state.users.length} tài khoản)</div>
+        <div class="kvt">Users (${state.users.length})</div>
         ${state.users.length ? state.users.map((usr, i) => `
           <div class="row" style="padding:6px 0;border-bottom:1px solid #1e293b">
             <div>
               <div style="font-weight:600">${usr.name}</div>
-              <div class="muted">${usr.email} · ${usr.subUntil > Date.now() ? "<span style='color:#6ee7b7'>Pro đến " + new Date(usr.subUntil).toLocaleDateString("vi-VN") + "</span>" : "Chưa nạp gói"}</div>
+              <div class="muted">${usr.email} · ${usr.subUntil > Date.now() ? "<span style='color:#6ee7b7'>" + new Date(usr.subUntil).toLocaleDateString("vi-VN") + "</span>" : "Free"}</div>
             </div>
             <div style="display:flex;gap:4px">
-              <button class="btn sm pri" onclick="adminGrantSub(${i},30)">+30 ngày</button>
-              <button class="btn sm red" onclick="adminGrantSub(${i},0)">Hủy gói</button>
+              <button class="btn sm pri" onclick="adminGrantSub(${i},30)">+30d</button>
+              <button class="btn sm red" onclick="adminGrantSub(${i},0)">Revoke</button>
             </div>
           </div>
-        `).join("") : `<p class="muted">Chưa có người dùng tự đăng ký trên thiết bị này.</p>`}
+        `).join("") : `<p class="muted">-</p>`}
       </div>
     `;
   }
 
-  html += `<button class="btn red full" style="margin-top:10px" onclick="doLogout()">${state.lang === "en" ? "Sign Out" : "Đăng xuất"}</button>`;
+  html += `<button class="btn red full" style="margin-top:10px" onclick="doLogout()">Logout</button>`;
   return html;
 }
 
 function changeOwnPass() {
   const oldP = document.getElementById("cpOld").value;
   const newP = document.getElementById("cpNew").value;
-  if (newP.length < 4) { toast("Mật khẩu mới phải từ 4 ký tự"); return; }
-
+  if (newP.length < 4) return;
   if (isAdmin()) {
-    if (oldP !== state.adminPass) { toast("Mật khẩu Admin hiện tại không đúng"); return; }
+    if (oldP !== state.adminPass) return;
     state.adminPass = newP;
     saveState();
-    toast("Đã đổi mật khẩu Admin");
+    toast("Updated");
     return;
   }
-
   const u = state.users.find(x => x.email === state.currentUser.email);
-  if (!u || u.pass !== oldP) { toast("Mật khẩu hiện tại không đúng"); return; }
+  if (!u || u.pass !== oldP) return;
   u.pass = newP;
   saveState();
-  toast("Đã đổi mật khẩu thành công");
+  toast("Updated");
 }
 
 function saveAdminPlan() {
@@ -1745,18 +2796,18 @@ function saveAdminPlan() {
   state.subPlan.bankOwner = document.getElementById("admBankOwner").value.trim() || "NGUYEN VIET THANG";
   saveState();
   refreshHeader();
-  toast("Đã cập nhật thông tin ngân hàng & Zalo");
+  toast("Saved");
 }
 
 function resetAdminPassDefault() {
   state.adminPass = DEFAULT_ADMIN.pass;
   saveState();
-  toast("Đã khôi phục mật khẩu Admin: admin123");
+  toast("admin123");
 }
 
 function adminGrantByEmail(days) {
   const email = document.getElementById("admQuickEmail").value.trim().toLowerCase();
-  if (!email) { toast("Vui lòng nhập email người dùng"); return; }
+  if (!email) return;
   let idx = state.users.findIndex(x => x.email.toLowerCase() === email);
   if (idx === -1) {
     state.users.push({ name: email.split("@")[0], email, pass: "123456", subUntil: 0 });
@@ -1771,7 +2822,7 @@ function adminGrantSub(idx, days) {
   u.subUntil = days > 0 ? Math.max(Date.now(), u.subUntil || 0) + days * 86400000 : 0;
   saveState();
   openAuthModal();
-  toast(days > 0 ? `Đã cấp +${days} ngày cho ${u.email}` : `Đã hủy gói của ${u.email}`);
+  toast("Updated");
 }
 
 function doLogout() {
@@ -1782,7 +2833,6 @@ function doLogout() {
   renderAiQuickChips();
   renderProTools();
   closeModal("modAuth");
-  toast(state.lang === "en" ? "Signed out" : "Đã đăng xuất");
 }
 
 function refreshHeader() {
@@ -1791,10 +2841,11 @@ function refreshHeader() {
   const priceK = Math.round((state.subPlan.price || 50000) / 1000);
 
   if (hasProAccess()) {
-    subBtn.textContent = isAdmin() ? "PRO ADMIN" : (state.lang === "en" ? "PRO ACTIVE" : "PRO ĐÃ MỞ");
+    subBtn.textContent = isAdmin() ? "PRO ADMIN" : "PRO";
     subBtn.className = "pill vip";
   } else {
-    subBtn.textContent = state.lang === "en" ? `${priceK}k/mo Plan` : `Gói ${priceK}k/tháng`;
+    const planLabel = { vi: `Gói ${priceK}k/tháng`, en: `${priceK}k/mo`, zh: `月卡 ${priceK}k`, ko: `월간 ${priceK}k` }[state.lang];
+    subBtn.textContent = planLabel;
     subBtn.className = "pill pro";
   }
 
@@ -1802,7 +2853,7 @@ function refreshHeader() {
     accBtn.textContent = isAdmin() ? "Admin" : state.currentUser.name.split(" ").pop();
     accBtn.className = isAdmin() ? "pill adm" : "pill";
   } else {
-    accBtn.textContent = state.lang === "en" ? "Account" : "Tài khoản";
+    accBtn.textContent = { vi: "Tài khoản", en: "Account", zh: "账户", ko: "계정" }[state.lang];
     accBtn.className = "pill";
   }
 }
@@ -1868,21 +2919,22 @@ document.getElementById("aiImage").addEventListener("change", async e => {
   const file = e.target.files?.[0];
   if (!file) { clearAiImage(); return; }
   const meta = document.getElementById("aiImgMeta");
-  if (meta) meta.textContent = state.lang === "en" ? "Processing photo..." : "Đang xử lý ảnh...";
+  if (meta) meta.textContent = "...";
   try {
-    const res = await compressAiImage(file, 960, 0.75);
+    const res = await compressAiImage(file, 1280, 0.85);
     aiImageDataUrl = res.dataUrl;
+    aiImageAnalysis = res.visual;
     const img = document.getElementById("aiImgPreview");
     const wrap = document.getElementById("aiImgPreviewWrap");
     const clrBtn = document.getElementById("btnClearAiImg");
     if (img) img.src = aiImageDataUrl;
     if (wrap) wrap.style.display = "block";
     if (clrBtn) clrBtn.style.display = "inline-flex";
-    if (meta) meta.textContent = t().photoReady(res.width, res.height);
-    toast(state.lang === "en" ? "Photo uploaded" : "Đã tải ảnh lỗi lên");
+    if (meta) meta.textContent = t().photoReady(res.width, res.height, res.visual.hintText);
+    toast(res.visual.hintText);
   } catch (err) {
     clearAiImage();
-    toast(err.message || "Lỗi tải ảnh");
+    toast(err.message || "Error");
   }
 });
 
@@ -1895,6 +2947,7 @@ document.querySelectorAll(".modal").forEach(m => {
   m.addEventListener("click", e => { if (e.target === m) m.classList.remove("on"); });
 });
 
+populateBrands();
 applyLanguageUI();
 </script>
 </body>
