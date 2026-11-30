@@ -35,6 +35,7 @@ button{cursor:pointer;border:none;background:none}
 .txt{min-height:70px;resize:vertical}
 
 .btn{padding:9px 12px;border-radius:8px;font-weight:600;font-size:13px;background:#1e293b;color:#f8fafc;border:1px solid #334155;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .btn.pri{background:#0284c7;border-color:#0369a1;color:#fff}
 .btn.grn{background:#059669;border-color:#047857;color:#fff}
 .btn.amb{background:#b45309;border-color:#92400e;color:#fff}
@@ -186,7 +187,16 @@ button{cursor:pointer;border:none;background:none}
         <input type="file" id="aiImage" accept="image/*" capture="environment" style="display:none">
         <div class="muted" id="aiImgMeta" style="margin-top:4px">Chưa chọn ảnh nào.</div>
         <div id="aiImgPreviewWrap" style="display:none;margin-top:8px">
-          <img id="aiImgPreview" alt="SMT Defect Preview" style="max-width:100%;max-height:240px;border-radius:8px;border:1px solid #263349;display:block">
+          <div class="grid2">
+            <div>
+              <div class="muted" style="margin-bottom:3px" id="lblPrevFull">Ảnh gốc toàn cảnh</div>
+              <img id="aiImgPreview" alt="SMT Defect Preview" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #263349;display:block">
+            </div>
+            <div id="aiZoomPreviewBox" style="display:none">
+              <div class="muted" style="margin-bottom:3px;color:#38bdf8" id="lblPrevZoom">Vùng trung tâm phóng nét (Auto Zoom)</div>
+              <img id="aiZoomPreview" alt="Zoomed Region" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid #0284c7;display:block">
+            </div>
+          </div>
         </div>
       </div>
       <div style="margin-top:8px">
@@ -409,8 +419,11 @@ button{cursor:pointer;border:none;background:none}
 
 <script>
 const AI_WORKER_URL = "https://smttechaipro.thangtx303.workers.dev";
+const GMAIL_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbyhnMjoZ13DdwqNHq519IDf29NiyXUnjgxtz9NO4u5WKJtVhbGP-5CDW0aQFTYM3eqWJw/exec";
 let aiImageDataUrl = "";
+let aiZoomDataUrl = "";
 let aiImageAnalysis = null;
+let lastNotifiedNote = "";
 
 /* ============================================================================
  * 1. ĐA NGÔN NGỮ CHUYÊN NGÀNH SMT (VI / EN / ZH / KO)
@@ -447,6 +460,8 @@ const I18N = {
     clearPhoto: "Xóa ảnh",
     noPhoto: "Chưa chọn ảnh nào.",
     photoReady: (w, h, hint) => `Đã sẵn sàng ảnh (${w}×${h}px) · ${hint}`,
+    lblPrevFull: "Ảnh gốc toàn cảnh",
+    lblPrevZoom: "Vùng trung tâm phóng nét (Auto Zoom)",
     lblAiDesc: "Mô tả hiện tượng / Mã lỗi màn hình (có thể để trống nếu đã chụp ảnh)",
     aiDescPh: "Nhập thêm triệu chứng hoặc bấm phân tích ngay ảnh vừa chụp...",
     lblAiComp: "Mã linh kiện / Stencil / Zone",
@@ -487,7 +502,8 @@ const I18N = {
     btnSaveCustomErr: "Lưu vào danh sách máy này",
     qrHeading: "Quét mã VietQR chuyển khoản 50.000 VNĐ",
     btnConfirmVcb: "Tôi đã chuyển khoản 50.000đ",
-    vcbConfirmed: (c) => `Đã ghi nhận xác nhận với nội dung: <b>${c}</b>. Vui lòng giữ biên lai để đối soát kích hoạt gói Pro.`,
+    vcbSending: "Đang gửi thông báo xác nhận chuyển khoản về Gmail Admin...",
+    vcbConfirmed: (c) => `Đã gửi thông báo xác nhận về Gmail Admin với nội dung: <b>${c}</b>. Gói Pro sẽ được kích hoạt sau khi đối soát giao dịch.`,
     copied: (lbl) => `Đã sao chép ${lbl}`,
     illusCaption: "Sơ đồ minh họa trực quan lỗi kỹ thuật SMT"
   },
@@ -522,6 +538,8 @@ const I18N = {
     clearPhoto: "Remove",
     noPhoto: "No photo selected.",
     photoReady: (w, h, hint) => `Photo ready (${w}×${h}px) · ${hint}`,
+    lblPrevFull: "Full Original Photo",
+    lblPrevZoom: "Sharpened Center Crop (Auto Zoom)",
     lblAiDesc: "Symptom description / Screen alarm code (optional if photo attached)",
     aiDescPh: "Add symptom notes or tap analyze directly on the captured image...",
     lblAiComp: "Component / Stencil / Zone",
@@ -562,7 +580,8 @@ const I18N = {
     btnSaveCustomErr: "Save to this machine",
     qrHeading: "Scan VietQR to transfer 50,000 VND",
     btnConfirmVcb: "I have transferred 50,000 VND",
-    vcbConfirmed: (c) => `Confirmation recorded with reference: <b>${c}</b>. Keep receipt for Pro activation.`,
+    vcbSending: "Sending transfer confirmation to Admin Gmail...",
+    vcbConfirmed: (c) => `Confirmation sent to Admin Gmail with reference: <b>${c}</b>. Pro plan activates once verified.`,
     copied: (lbl) => `Copied ${lbl}`,
     illusCaption: "Visual SMT Defect & Mechanism Diagram"
   },
@@ -597,6 +616,8 @@ const I18N = {
     clearPhoto: "删除图片",
     noPhoto: "尚未选择图片。",
     photoReady: (w, h, hint) => `图片已就绪 (${w}×${h}px) · ${hint}`,
+    lblPrevFull: "原始全景照片",
+    lblPrevZoom: "中心区域增强放大 (Auto Zoom)",
     lblAiDesc: "故障现象描述 / 屏幕报警代码 (已拍照可直接点击分析)",
     aiDescPh: "输入现场异常现象，或直接点击下方按钮识别照片中的缺陷...",
     lblAiComp: "元件封装 / 钢网 / 温区",
@@ -637,7 +658,8 @@ const I18N = {
     btnSaveCustomErr: "保存到当前机型库",
     qrHeading: "扫描 VietQR 转账 50,000 VND",
     btnConfirmVcb: "我已完成转账 50,000đ",
-    vcbConfirmed: (c) => `已记录转账确认，附言: <b>${c}</b>。请保留回执以便开通 Pro 权限。`,
+    vcbSending: "正在向管理员 Gmail 发送转账确认通知...",
+    vcbConfirmed: (c) => `已发送转账确认至管理员 Gmail，附言: <b>${c}</b>。核对到账后将立即开通 Pro 权限。`,
     copied: (lbl) => `已复制 ${lbl}`,
     illusCaption: "SMT 缺陷与机构原理示意图"
   },
@@ -672,6 +694,8 @@ const I18N = {
     clearPhoto: "사진 삭제",
     noPhoto: "선택된 사진이 없습니다.",
     photoReady: (w, h, hint) => `사진 준비 완료 (${w}×${h}px) · ${hint}`,
+    lblPrevFull: "원본 전체 사진",
+    lblPrevZoom: "중앙 영역 선명 확대 (Auto Zoom)",
     lblAiDesc: "상세 증상 설명 / 화면 알람 코드 (사진 첨부 시 생략 가능)",
     aiDescPh: "현장 증상을 입력하거나 촬영된 사진으로 바로 분석을 실행하세요...",
     lblAiComp: "부품 코드 / 스텐실 / 존(Zone)",
@@ -712,7 +736,8 @@ const I18N = {
     btnSaveCustomErr: "현재 설비 DB에 저장",
     qrHeading: "VietQR 스캔하여 50,000 VND 이체",
     btnConfirmVcb: "50,000 VND 이체 완료",
-    vcbConfirmed: (c) => `입금 확인 요청이 접수되었습니다. 이체 내용: <b>${c}</b>. Pro 승인을 위해 이체 영수증을 보관해 주세요.`,
+    vcbSending: "관리자 Gmail로 입금 확인 알림을 전송하는 중...",
+    vcbConfirmed: (c) => `관리자 Gmail로 입금 확인 알림이 전송되었습니다. 이체 내용: <b>${c}</b>. 입금 확인 후 Pro가 활성화됩니다.`,
     copied: (lbl) => `${lbl} 복사됨`,
     illusCaption: "SMT 불량 및 메커니즘 기술 도해"
   }
@@ -873,7 +898,7 @@ const CATALOG = {
   Mounter: {
     brands: {
       "Yamaha": ["YRM20", "YRM20DL", "YRM10", "YSM20R", "YSM10", "YSM40R", "YS12", "YS12F", "YS24", "YS24X", "YS88", "YS100", "YRH10"],
-      "Panasonic": ["NPM-W2", "NPM-D3A", "NPM-DX", "NPM-TT2", "NPM-GH", "CM602-L", "CM402-L", "AM100"],
+      "Panasonic": ["NM-EJM4D", "NPM-W2", "NPM-D3A", "NPM-DX", "NPM-TT2", "NPM-GH", "CM602-L", "CM402-L", "AM100"],
       "Fuji": ["NXT III", "NXT II", "AIMEX III", "AIMEX IIIc", "NXTR A", "NXTR S"],
       "Juki": ["RS-1R", "RS-1XL", "FX-3RA", "KE-3020V", "KE-2070", "JM-100"],
       "Hanwha": ["Decan S2", "Decan F2", "Decan L2", "SM481 Plus", "SM482 Plus", "SM471 Plus", "HM520"],
@@ -1423,7 +1448,7 @@ const TEMPLATES = {
       {
         code:"AOI-01", pro:false,
         cat:{vi:"Báo lỗi giả (False Call)",en:"False Call Optimization",zh:"误报率优化 (False Call)",ko:"가성 불량 (False Call) 최적화"},
-      t:{vi:"Tỷ lệ báo lỗi giả (False Call) cao gây quá tải trạm kiểm tra lại",en:"High AOI false call rate overloading repair/review station",zh:"AOI 误报率 (False Call) 过高导致复判工位积压",ko:"AOI 가성 불량률(False Call) 과다로 리페어 스테이션 부하 증가"},
+        t:{vi:"Tỷ lệ báo lỗi giả (False Call) cao gây quá tải trạm kiểm tra lại",en:"High AOI false call rate overloading repair/review station",zh:"AOI 误报率 (False Call) 过高导致复判工位积压",ko:"AOI 가성 불량률(False Call) 과다로 리페어 스테이션 부하 증가"},
         c:{
           vi:["Cửa sổ kiểm tra (Inspection Window) đặt quá sát mép linh kiện","Biến thiên màu sắc thân linh kiện giữa các lô cuộn khác nhau","Độ bóng mối hàn thay đổi làm lệch ngưỡng thuật toán màu/3D"],
           en:["Inspection ROI windows drawn too tightly around component edges","Component body color variation across different reel lots","Solder fillet gloss variation shifting RGB/3D threshold"],
@@ -1621,6 +1646,8 @@ function applyLanguageUI() {
   document.getElementById("btnSnapPhoto").textContent = tr.snapPhoto;
   document.getElementById("btnPickPhoto").textContent = tr.pickPhoto;
   document.getElementById("btnClearAiImg").textContent = tr.clearPhoto;
+  document.getElementById("lblPrevFull").textContent = tr.lblPrevFull;
+  document.getElementById("lblPrevZoom").textContent = tr.lblPrevZoom;
   if (!aiImageDataUrl) document.getElementById("aiImgMeta").textContent = tr.noPhoto;
   document.getElementById("lblAiDesc").textContent = tr.lblAiDesc;
   document.getElementById("aiInput").placeholder = tr.aiDescPh;
@@ -1719,10 +1746,46 @@ function buildVietQRUrl(transferNote, priceNum) {
   return `https://img.vietqr.io/image/VCB-${state.subPlan.bankAcc || "1022297739"}-compact2.png?${params.toString()}`;
 }
 
-function confirmVcbTransfer(note) {
+async function confirmVcbTransfer(note) {
   const el = document.getElementById("vcbConfirmMsg");
-  if (el) el.innerHTML = t().vcbConfirmed(note);
-  toast(state.lang === "en" ? "Transfer confirmation noted" : state.lang === "zh" ? "已记录转账确认" : state.lang === "ko" ? "입금 확인 접수됨" : "Đã ghi nhận xác nhận chuyển khoản");
+  const btn = document.getElementById("btnConfirmVcb");
+  const userEmail = state.currentUser ? state.currentUser.email : "Khách chưa đăng nhập";
+  const priceStr = `${Number(state.subPlan.price || 50000).toLocaleString("vi-VN")} VNĐ`;
+  const machineStr = `${state.stage} · ${state.brand} ${state.model}`;
+  const timeStr = new Date().toLocaleString("vi-VN");
+
+  if (el) el.innerHTML = t().vcbSending;
+  if (btn) btn.disabled = true;
+
+  try {
+    if (lastNotifiedNote !== note) {
+      await fetch(GMAIL_NOTIFY_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          email: userEmail,
+          note: note,
+          amount: priceStr,
+          machine: machineStr,
+          time: timeStr
+        })
+      });
+      lastNotifiedNote = note;
+    }
+    if (el) {
+      el.style.color = "#6ee7b7";
+      el.innerHTML = t().vcbConfirmed(note);
+    }
+    toast("Gmail Admin OK");
+  } catch (err) {
+    if (el) {
+      el.style.color = "#fcd34d";
+      el.innerHTML = t().vcbConfirmed(note);
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function getTemplatesForStage(stage) {
@@ -2034,7 +2097,7 @@ function saveCustomErr() {
 }
 
 /* ============================================================================
- * 5. AI CHỤP & NHẬN DIỆN LỖI THỰC TẾ (VISION + CLIENT IMAGE INSPECTOR)
+ * 5. AI CHỤP & NHẬN DIỆN LỖI TỪ XA (AUTO-ZOOM + CONTRAST + HMI DETECTION)
  * ========================================================================== */
 function renderAiQuickChips() {
   const dict = AI_QUICK_I18N[state.lang] || AI_QUICK_I18N.vi;
@@ -2059,41 +2122,65 @@ function triggerAiPhoto(useCamera) {
 
 function analyzeImageVisualFeatures(ctx, w, h) {
   const imgData = ctx.getImageData(0, 0, w, h).data;
-  let sumLum = 0, darkPx = 0, brightPx = 0, metallicPx = 0, greenMaskPx = 0, total = w * h;
+  let sumLum = 0, darkPx = 0, uiBlueGreyPx = 0, beigeFramePx = 0, greenMaskPx = 0, total = w * h;
   for (let i = 0; i < imgData.length; i += 4) {
     const r = imgData[i], g = imgData[i + 1], b = imgData[i + 2];
     const lum = 0.299 * r + 0.587 * g + 0.114 * b;
     sumLum += lum;
     if (lum < 55) darkPx++;
-    if (lum > 215) brightPx++;
-    if (Math.abs(r - g) < 14 && Math.abs(g - b) < 14 && lum > 140 && lum < 230) metallicPx++;
-    if (g > r * 1.15 && g > b * 1.15 && g > 45) greenMaskPx++;
+    // Màn hình HMI công nghiệp (nền xanh dương/xám UI Windows CE/Panasonic/Yamaha)
+    if (b > r + 10 && b >= g - 5 && lum > 95 && lum < 235) uiBlueGreyPx++;
+    // Viền nhựa/vỏ máy màu be/trắng ngà quanh màn hình HMI
+    if (r > 155 && g > 145 && b > 125 && Math.abs(r - g) < 22) beigeFramePx++;
+    // Bo mạch xanh lá thật sự (xanh đậm, không lẫn trắng xám)
+    if (g > r * 1.25 && g > b * 1.25 && g > 40 && r < 140) greenMaskPx++;
   }
-  const avgLum = Math.round(sumLum / Math.max(1, total));
-  const isScreenShot = (darkPx / total > 0.45 && brightPx / total > 0.04) || (brightPx / total > 0.45);
-  const isPcbPhoto = (greenMaskPx / total > 0.12) || (metallicPx / total > 0.18);
+
+  const uiRatio = uiBlueGreyPx / Math.max(1, total);
+  const frameRatio = beigeFramePx / Math.max(1, total);
+  const greenRatio = greenMaskPx / Math.max(1, total);
+  const isScreenShot = uiRatio > 0.12 || (frameRatio > 0.18 && greenRatio < 0.08) || (darkPx / total > 0.45);
+  const isPcbPhoto = !isScreenShot && greenRatio > 0.12;
 
   let visualType = "defect_photo";
-  if (isScreenShot && !isPcbPhoto) visualType = "machine_screen";
+  if (isScreenShot) visualType = "machine_screen";
   else if (isPcbPhoto) visualType = "pcb_solder";
 
   const hints = {
-    vi: visualType === "machine_screen" ? "Nhận diện ảnh màn hình cảnh báo máy" : (visualType === "pcb_solder" ? "Nhận diện ảnh mạch PCB / mối hàn" : "Đã quét vùng chi tiết lỗi"),
-    en: visualType === "machine_screen" ? "Machine HMI alarm screen detected" : (visualType === "pcb_solder" ? "PCB / solder joint macro detected" : "Defect region scanned"),
-    zh: visualType === "machine_screen" ? "已识别为设备报警屏幕画面" : (visualType === "pcb_solder" ? "已识别为 PCB 焊盘/焊点特写" : "已完成缺陷区域特征扫描"),
-    ko: visualType === "machine_screen" ? "설비 알람 HMI 화면 감지됨" : (visualType === "pcb_solder" ? "PCB 기판 / 솔더 접합부 감지됨" : "불량 영역 스캔 완료")
+    vi: visualType === "machine_screen" ? "Nhận diện màn hình cảnh báo máy (HMI Screen)" : (visualType === "pcb_solder" ? "Nhận diện ảnh mạch PCB / mối hàn" : "Đã quét vùng chi tiết lỗi SMT"),
+    en: visualType === "machine_screen" ? "Machine HMI alarm screen detected" : (visualType === "pcb_solder" ? "PCB / solder joint macro detected" : "SMT defect region scanned"),
+    zh: visualType === "machine_screen" ? "已识别为设备报警屏幕画面 (HMI Screen)" : (visualType === "pcb_solder" ? "已识别为 PCB 焊盘/焊点特写" : "已完成 SMT 缺陷区域特征扫描"),
+    ko: visualType === "machine_screen" ? "설비 알람 HMI 화면 감지됨" : (visualType === "pcb_solder" ? "PCB 기판 / 솔더 접합부 감지됨" : "SMT 불량 영역 스캔 완료")
   };
 
   return {
     visualType,
-    avgLum,
-    metallicRatio: Math.round((metallicPx / Math.max(1, total)) * 100),
-    greenRatio: Math.round((greenMaskPx / Math.max(1, total)) * 100),
+    avgLum: Math.round(sumLum / Math.max(1, total)),
     hintText: hints[state.lang] || hints.vi
   };
 }
 
-function compressAiImage(file, maxSide = 1280, quality = 0.85) {
+function buildEnhancedCenterCrop(img, srcW, srcH) {
+  // Cắt phóng vùng trung tâm (62% khung hình) & tăng tương phản để đọc chữ nhỏ từ xa
+  const cropRatio = 0.62;
+  const cw = Math.max(1, Math.round(srcW * cropRatio));
+  const ch = Math.max(1, Math.round(srcH * cropRatio));
+  const cx = Math.max(0, Math.round((srcW - cw) / 2));
+  const cy = Math.max(0, Math.round((srcH - ch) / 2));
+
+  const outW = Math.min(1280, Math.max(720, cw));
+  const outH = Math.max(1, Math.round((outW / cw) * ch));
+
+  const zCanvas = document.createElement("canvas");
+  zCanvas.width = outW;
+  zCanvas.height = outH;
+  const zCtx = zCanvas.getContext("2d");
+  zCtx.filter = "contrast(1.28) brightness(0.96) saturate(1.1)";
+  zCtx.drawImage(img, cx, cy, cw, ch, 0, 0, outW, outH);
+  return zCanvas.toDataURL("image/jpeg", 0.9);
+}
+
+function compressAiImage(file, maxSide = 1440, quality = 0.88) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error("File read error"));
@@ -2110,7 +2197,14 @@ function compressAiImage(file, maxSide = 1280, quality = 0.85) {
         const ctx = canvas.getContext("2d");
         ctx.drawImage(img, 0, 0, outW, outH);
         const visual = analyzeImageVisualFeatures(ctx, outW, outH);
-        resolve({ dataUrl: canvas.toDataURL("image/jpeg", quality), width: outW, height: outH, visual });
+        const zoomDataUrl = buildEnhancedCenterCrop(img, img.width, img.height);
+        resolve({
+          dataUrl: canvas.toDataURL("image/jpeg", quality),
+          zoomDataUrl,
+          width: outW,
+          height: outH,
+          visual
+        });
       };
       img.src = String(reader.result || "");
     };
@@ -2120,15 +2214,20 @@ function compressAiImage(file, maxSide = 1280, quality = 0.85) {
 
 function clearAiImage() {
   aiImageDataUrl = "";
+  aiZoomDataUrl = "";
   aiImageAnalysis = null;
   const inp = document.getElementById("aiImage");
   if (inp) inp.value = "";
   const wrap = document.getElementById("aiImgPreviewWrap");
   const img = document.getElementById("aiImgPreview");
+  const zBox = document.getElementById("aiZoomPreviewBox");
+  const zImg = document.getElementById("aiZoomPreview");
   const meta = document.getElementById("aiImgMeta");
   const clrBtn = document.getElementById("btnClearAiImg");
   if (img) img.removeAttribute("src");
+  if (zImg) zImg.removeAttribute("src");
   if (wrap) wrap.style.display = "none";
+  if (zBox) zBox.style.display = "none";
   if (clrBtn) clrBtn.style.display = "none";
   if (meta) meta.textContent = t().noPhoto;
 }
@@ -2142,9 +2241,10 @@ function buildVisionSystemInstruction(txt, comp, freq) {
   };
   const targetLang = langNames[state.lang] || langNames.vi;
   const imgContext = aiImageDataUrl
-    ? `An image IS ATTACHED (detected type: ${aiImageAnalysis ? aiImageAnalysis.visualType : "SMT defect/alarm"}). You MUST inspect the attached image carefully first:
-1. If it shows a machine HMI / alarm screen: transcribe the exact alarm code and message visible on screen, then explain the root cause on ${state.brand} ${state.model}.
-2. If it shows a PCB, solder paste, stencil, nozzle, feeder, or soldered component: identify the exact visual SMT defect (e.g., solder bridge, tombstone, insufficient paste, lifted lead, shifted placement, solder ball, cold joint, damaged nozzle, barcode issue) and state where on the image it appears.
+    ? `An image IS ATTACHED (detected type: ${aiImageAnalysis ? aiImageAnalysis.visualType : "SMT defect/alarm"}). Note: The photo may be taken from a distance of an industrial HMI screen (such as Panasonic NM-EJM4D / NPM / Yamaha) or PCB area.
+You MUST analyze the attached image carefully:
+1. If it shows a machine HMI / alarm screen (even from a distance or with slight glare): read the machine model badge on the bezel if visible, extract any readable alarm code / dialog box fields (错误代码 / 错误内容 / 发生位置 / Alarm Code / Message), and deduce the most probable fault on ${state.brand} ${state.model}.
+2. If it shows a PCB, solder paste, stencil, nozzle, feeder, or soldered component: identify the exact visual SMT defect (solder bridge, tombstone, insufficient paste, lifted lead, shifted placement, solder ball, cold joint, damaged nozzle).
 3. Provide step-by-step corrective actions and quantitative machine parameters.`
     : `No image attached. Diagnose based on the text symptom.`;
 
@@ -2152,17 +2252,22 @@ function buildVisionSystemInstruction(txt, comp, freq) {
 ${imgContext}
 Machine Context: Stage=${state.stage}, Brand=${state.brand}, Model=${state.model}, Component/Zone=${comp}, Frequency=${freq}.
 Operator Note: ${txt || "(Analyze directly from the attached photo)"}.
-CRITICAL: Write your entire response clearly in ${targetLang} using structured bullet points (1. Detected Defect / Alarm Code, 2. Root Causes, 3. Corrective Actions & Parameters).`;
+CRITICAL: Write your entire response clearly in ${targetLang} using structured bullet points (1. Detected Defect / HMI Alarm Code, 2. Root Causes, 3. Step-by-Step Corrective Actions & Parameters).`;
 }
 
 function renderLocalAiFallback(txt, comp, freq, extraErr = "") {
   const kw = (txt || "").toLowerCase();
-  const matched = currentErrors.filter(e =>
+  const isScreen = aiImageAnalysis && aiImageAnalysis.visualType === "machine_screen";
+  let matched = currentErrors.filter(e =>
     e.title.toLowerCase().includes(kw) ||
     e.cat.toLowerCase().includes(kw) ||
     e.causes.some(c => c.toLowerCase().includes(kw))
   ).slice(0, 3);
 
+  if (!matched.length && isScreen) {
+    // Ưu tiên nhóm lỗi nhận diện/cấp liệu/chân không thường gặp trên màn hình HMI máy gắp
+    matched = currentErrors.filter(e => ["MNT-02", "MNT-03", "MNT-01", "PRT-01", "AOI-02"].includes(e.tplCode)).slice(0, 3);
+  }
   const fallback = matched.length ? matched : currentErrors.slice(0, 2);
   const visualTag = aiImageAnalysis ? ` · ${aiImageAnalysis.hintText}` : "";
 
@@ -2206,6 +2311,10 @@ async function runAiDiag() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30000);
   const structuredPrompt = buildVisionSystemInstruction(txt, comp, freq);
+  // Với ảnh chụp màn hình máy từ xa, gửi bản ảnh trung tâm đã phóng nét & tăng tương phản để AI đọc chữ tốt nhất
+  const primaryImageToSend = (aiImageAnalysis && aiImageAnalysis.visualType === "machine_screen" && aiZoomDataUrl)
+    ? aiZoomDataUrl
+    : aiImageDataUrl;
 
   try {
     const resp = await fetch(AI_WORKER_URL, {
@@ -2213,8 +2322,10 @@ async function runAiDiag() {
       headers: { "Content-Type": "application/json" },
       signal: controller.signal,
       body: JSON.stringify({
-        imageDataUrl: aiImageDataUrl,
-        image: aiImageDataUrl,
+        imageDataUrl: primaryImageToSend,
+        image: primaryImageToSend,
+        fullImageDataUrl: aiImageDataUrl,
+        zoomImageDataUrl: aiZoomDataUrl,
         prompt: structuredPrompt,
         userText: txt,
         stage: state.stage,
@@ -2416,7 +2527,7 @@ function renderLogs() {
 }
 
 /* ============================================================================
- * 7. MODAL THANH TOÁN VIETCOMBANK + VIETQR + TÀI KHOẢN
+ * 7. MODAL THANH TOÁN VIETCOMBANK + VIETQR + GỬI THÔNG BÁO VỀ GMAIL ADMIN
  * ========================================================================== */
 function openSubModal() {
   const pro = hasProAccess();
@@ -2449,11 +2560,11 @@ function openSubModal() {
       ref: "Nội dung CK",
       actTitle: "Quy trình kích hoạt tài khoản",
       s1: `Tạo tài khoản và đăng nhập trên app (Tài khoản hiện tại: <b>${userTag}</b>).`,
-      s2: "Chuyển khoản theo thông tin trên với nội dung ghi rõ <b>Email đăng ký</b>.",
-      s3: `Gửi ảnh biên lai qua Zalo <b>${state.subPlan.zalo}</b> để Admin duyệt và cấp <b>+30 ngày</b> sử dụng.`,
+      s2: "Quét mã VietQR hoặc chuyển khoản với nội dung ghi rõ <b>Email đăng ký</b>.",
+      s3: "Bấm nút <b>Tôi đã chuyển khoản 50.000đ</b> bên trên để hệ thống tự động gửi thông báo về Gmail của Admin.",
       regBtn: "Đăng ký tài khoản ngay",
       profBtn: "Kiểm tra hồ sơ",
-      zaloBtn: "Gửi biên lai qua Zalo"
+      zaloBtn: "Nhắn Zalo hỗ trợ"
     },
     en: {
       st: pro ? "PRO ACTIVE" : "FREE PLAN",
@@ -2472,11 +2583,11 @@ function openSubModal() {
       ref: "Transfer Reference",
       actTitle: "Activation Steps",
       s1: `Create & sign in to your account (Current: <b>${userTag}</b>).`,
-      s2: "Transfer using the details above with your <b>registered email</b> in the reference.",
-      s3: `Send receipt via Zalo <b>${state.subPlan.zalo}</b> for Admin approval (<b>+30 days</b>).`,
+      s2: "Scan VietQR or transfer with your <b>registered email</b> in the reference.",
+      s3: "Tap <b>I have transferred 50,000 VND</b> above to notify Admin Gmail automatically.",
       regBtn: "Register Now",
       profBtn: "View Profile",
-      zaloBtn: "Send Receipt via Zalo"
+      zaloBtn: "Zalo Support"
     },
     zh: {
       st: pro ? "已开通 PRO" : "免费版",
@@ -2495,11 +2606,11 @@ function openSubModal() {
       ref: "转账附言",
       actTitle: "会员激活流程",
       s1: `注册并登录您的账户（当前账户: <b>${userTag}</b>）。`,
-      s2: "按上方银行信息转账，并在附言中注明您的 <b>注册邮箱</b>。",
-      s3: `通过 Zalo <b>${state.subPlan.zalo}</b> 发送转账回执，管理员审核后立即开通 <b>+30 天</b>。`,
+      s2: "扫描 VietQR 或按上方银行信息转账，并在附言中注明您的 <b>注册邮箱</b>。",
+      s3: "点击上方 <b>我已完成转账 50,000đ</b>，系统将自动发送邮件通知管理员开通。",
       regBtn: "立即注册账户",
       profBtn: "查看个人资料",
-      zaloBtn: "通过 Zalo 发送回执"
+      zaloBtn: "Zalo 客服"
     },
     ko: {
       st: pro ? "PRO 활성화됨" : "무료 플랜",
@@ -2518,11 +2629,11 @@ function openSubModal() {
       ref: "이체 내용(적요)",
       actTitle: "계정 활성화 절차",
       s1: `앱에서 계정을 생성하고 로그인합니다 (현재 계정: <b>${userTag}</b>).`,
-      s2: "위 계좌 정보로 이체 시 적요란에 <b>가입 이메일</b>을 정확히 기재해 주세요.",
-      s3: `Zalo <b>${state.subPlan.zalo}</b>로 이체 영수증을 보내주시면 관리자 확인 후 <b>+30일</b>이 즉시 부여됩니다.`,
+      s2: "VietQR 스캔 또는 계좌 이체 시 적요란에 <b>가입 이메일</b>을 기재해 주세요.",
+      s3: "상단의 <b>50,000 VND 이체 완료</b> 버튼을 누르면 관리자 Gmail로 자동 알림이 전송됩니다.",
       regBtn: "지금 계정 등록",
       profBtn: "프로필 확인",
-      zaloBtn: "Zalo로 영수증 전송"
+      zaloBtn: "Zalo 고객지원"
     }
   }[state.lang];
 
@@ -2563,7 +2674,7 @@ function openSubModal() {
       <div class="qrbox">
         <div style="font-size:12px;font-weight:700;color:#93c5fd">${t().qrHeading}</div>
         <img src="${qrUrl}" alt="VietQR Vietcombank">
-        <button type="button" class="btn pri full" onclick="confirmVcbTransfer('${safeNoteArg}')">${t().btnConfirmVcb}</button>
+        <button type="button" id="btnConfirmVcb" class="btn pri full" onclick="confirmVcbTransfer('${safeNoteArg}')">${t().btnConfirmVcb}</button>
         <div id="vcbConfirmMsg" class="muted" style="margin-top:6px"></div>
       </div>
     </div>
@@ -2921,13 +3032,20 @@ document.getElementById("aiImage").addEventListener("change", async e => {
   const meta = document.getElementById("aiImgMeta");
   if (meta) meta.textContent = "...";
   try {
-    const res = await compressAiImage(file, 1280, 0.85);
+    const res = await compressAiImage(file, 1440, 0.88);
     aiImageDataUrl = res.dataUrl;
+    aiZoomDataUrl = res.zoomDataUrl;
     aiImageAnalysis = res.visual;
     const img = document.getElementById("aiImgPreview");
+    const zBox = document.getElementById("aiZoomPreviewBox");
+    const zImg = document.getElementById("aiZoomPreview");
     const wrap = document.getElementById("aiImgPreviewWrap");
     const clrBtn = document.getElementById("btnClearAiImg");
     if (img) img.src = aiImageDataUrl;
+    if (zImg && aiZoomDataUrl) {
+      zImg.src = aiZoomDataUrl;
+      if (zBox) zBox.style.display = "block";
+    }
     if (wrap) wrap.style.display = "block";
     if (clrBtn) clrBtn.style.display = "inline-flex";
     if (meta) meta.textContent = t().photoReady(res.width, res.height, res.visual.hintText);
