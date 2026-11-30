@@ -1,177 +1,266 @@
 /**
- * Vietcombank Payment Integration
- * -------------------------------------------------
- * This script dynamically creates a "Thanh toán Vietcombank" button
- * and a modal dialog that allows users to view payment details,
- * copy them quickly, and confirm that they have completed the transfer.
+ * vietcombank.js
  *
- * Features:
- *  - Reads payment data from the current URL using `URLSearchParams`.
- *    Expected query parameters:
- *      * `account`   – Vietcombank account number
- *      * `name`      – Account holder's name
- *      * `amount`    – Amount to transfer (numeric, will be formatted)
- *      * `content`   – Transfer description/content
- *      * `qr`        – (optional) raw VietQR data string. If omitted,
- *                      the script builds the QR data from the above params.
+ * Modal component for the "Gói Tháng SMT TECH AI Pro" payment via Vietcombank.
+ * Includes:
+ *   - Account number: 1022297739
+ *   - Account holder: NGUYEN VIET THANG
+ *   - Amount: 50.000 VNĐ (30 days)
+ *   - Transfer content: "SMT + Email đăng ký của bạn"
+ *   - Copy‑to‑clipboard button for the transfer content
+ *   - QR code (VietQR) generation
+ *   - Confirmation button that validates the transfer status (mocked)
  *
- *  - Generates a VietQR image using the official QR generator:
- *      https://img.vietqr.io/image/{qrData}.png
- *
- *  - Provides a "Copy" button that copies all payment details to the clipboard.
- *
- *  - Provides a "Xác nhận đã chuyển khoản" button that simply closes the modal
- *    (you can extend it to call your backend if needed).
- *
- *  - No external dependencies; pure vanilla JavaScript.
+ * This file is written in plain JavaScript (ES6) and can be imported into any
+ * front‑end framework (React, Vue, plain HTML) with minimal adjustments.
  */
 
 (() => {
-    // Utility: format number as VND currency (e.g., 1,000,000₫)
-    const formatVND = (num) => {
-        const n = Number(num);
-        if (isNaN(n)) return num;
-        return n.toLocaleString('vi-VN') + '₫';
-    };
+  // -------------------------------------------------------------------------
+  // Configuration – update only if any payment detail changes
+  // -------------------------------------------------------------------------
+  const CONFIG = {
+    bankName: "Vietcombank",
+    accountNumber: "1022297739",
+    accountHolder: "NGUYEN VIET THANG",
+    amountVND: 50000,
+    amountFormatted: "50.000 VNĐ",
+    duration: "30 ngày",
+    transferContentTemplate: "SMT {email}",
+    qrDataTemplate:
+      "bank://VietQR?account={account}&amount={amount}&content={content}",
+    // Mock API endpoint for confirming the transfer (replace with real one)
+    confirmEndpoint: "https://api.example.com/vietcombank/confirm",
+  };
 
-    // Parse URL parameters
-    const params = new URLSearchParams(window.location.search);
-    const paymentInfo = {
-        account: params.get('account') || '',
-        name: params.get('name') || '',
-        amount: params.get('amount') || '',
-        content: params.get('content') || '',
-        // If a raw QR string is supplied we use it directly; otherwise we build it.
-        qrRaw: params.get('qr') || null,
-    };
+  // -------------------------------------------------------------------------
+  // Helper utilities
+  // -------------------------------------------------------------------------
+  /**
+   * Formats a number as VND currency with dot as thousands separator.
+   * @param {number} value
+   * @returns {string}
+   */
+  const formatVND = (value) =>
+    value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
-    // Build VietQR data string if not provided.
-    // VietQR format reference: https://github.com/vietqr/vietqr-code
-    // Basic format: 000201010211... (simplified for demo)
-    const buildVietQR = () => {
-        // This is a minimal example; for production you should follow the official spec.
-        const { account, name, amount, content } = paymentInfo;
-        const amountStr = Number(amount).toFixed(0);
-        // Example: "bank:account|name|amount|content"
-        // We'll encode as a simple query string for the QR generator.
-        const qrPayload = new URLSearchParams({
-            bank: 'VCB',
-            account,
-            name,
-            amount: amountStr,
-            content,
-        }).toString(); // e.g., "bank=VCB&account=123456789&name=John+Doe&amount=1000000&content=Invoice+123"
-        return qrPayload;
-    };
+  /**
+   * Generates the transfer content string using the user's email.
+   * @param {string} email
+   * @returns {string}
+   */
+  const generateTransferContent = (email) =>
+    CONFIG.transferContentTemplate.replace("{email}", email.trim());
 
-    const qrData = paymentInfo.qrRaw || buildVietQR();
-    const qrImgUrl = `https://img.vietqr.io/image/${encodeURIComponent(qrData)}.png`;
+  /**
+   * Generates the VietQR data string.
+   * @param {string} email
+   * @returns {string}
+   */
+  const generateQRData = (email) => {
+    const content = encodeURIComponent(generateTransferContent(email));
+    const amount = encodeURIComponent(CONFIG.amountVND);
+    const account = encodeURIComponent(CONFIG.accountNumber);
+    return CONFIG.qrDataTemplate
+      .replace("{account}", account)
+      .replace("{amount}", amount)
+      .replace("{content}", content);
+  };
 
-    // Create the button that opens the modal
-    const createTriggerButton = () => {
-        const btn = document.createElement('button');
-        btn.id = 'vnb-pay-btn';
-        btn.textContent = 'Thanh toán Vietcombank';
-        btn.style.padding = '10px 20px';
-        btn.style.backgroundColor = '#0066cc';
-        btn.style.color = '#fff';
-        btn.style.border = 'none';
-        btn.style.borderRadius = '4px';
-        btn.style.cursor = 'pointer';
-        btn.addEventListener('click', () => {
-            document.getElementById('vnb-modal').style.display = 'flex';
-        });
-        document.body.appendChild(btn);
-    };
+  /**
+   * Copies a given text to the clipboard.
+   * @param {string} text
+   */
+  const copyToClipboard = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("Nội dung chuyển khoản đã được sao chép!");
+    } catch (err) {
+      console.error("Copy failed", err);
+      alert("Không thể sao chép nội dung. Vui lòng sao chép thủ công.");
+    }
+  };
 
-    // Create the modal markup
-    const createModal = () => {
-        const modalOverlay = document.createElement('div');
-        modalOverlay.id = 'vnb-modal';
-        modalOverlay.style.position = 'fixed';
-        modalOverlay.style.top = '0';
-        modalOverlay.style.left = '0';
-        modalOverlay.style.width = '100%';
-        modalOverlay.style.height = '100%';
-        modalOverlay.style.backgroundColor = 'rgba(0,0,0,0.5)';
-        modalOverlay.style.display = 'none';
-        modalOverlay.style.alignItems = 'center';
-        modalOverlay.style.justifyContent = 'center';
-        modalOverlay.style.zIndex = '1000';
+  /**
+   * Calls the mock confirmation endpoint.
+   * Replace with real API logic as needed.
+   * @param {string} email
+   * @returns {Promise<boolean>}
+   */
+  const confirmTransfer = async (email) => {
+    try {
+      const response = await fetch(CONFIG.confirmEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, amount: CONFIG.amountVND }),
+      });
+      const data = await response.json();
+      return data.success === true;
+    } catch (e) {
+      console.error("Confirmation error:", e);
+      return false;
+    }
+  };
 
-        const modalContent = document.createElement('div');
-        modalContent.style.backgroundColor = '#fff';
-        modalContent.style.padding = '20px';
-        modalContent.style.borderRadius = '8px';
-        modalContent.style.maxWidth = '400px';
-        modalContent.style.width = '90%';
-        modalContent.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
-        modalContent.innerHTML = `
-            <h2 style="margin-top:0;">Thanh toán Vietcombank</h2>
-            <div style="margin-bottom:10px;">
-                <strong>Số tài khoản:</strong> <span id="vnb-account">${paymentInfo.account}</span>
-            </div>
-            <div style="margin-bottom:10px;">
-                <strong>Tên chủ tài khoản:</strong> <span id="vnb-name">${paymentInfo.name}</span>
-            </div>
-            <div style="margin-bottom:10px;">
-                <strong>Số tiền:</strong> <span id="vnb-amount">${formatVND(paymentInfo.amount)}</span>
-            </div>
-            <div style="margin-bottom:10px;">
-                <strong>Nội dung chuyển khoản:</strong> <span id="vnb-content">${paymentInfo.content}</span>
-            </div>
-            <div style="margin:15px 0; text-align:center;">
-                <img id="vnb-qr-img" src="${qrImgUrl}" alt="VietQR Code" style="max-width:100%; height:auto;">
-            </div>
-            <div style="display:flex; gap:10px; justify-content:space-between;">
-                <button id="vnb-copy-btn" style="flex:1; padding:8px; background:#28a745; color:#fff; border:none; border-radius:4px; cursor:pointer;">
-                    Sao chép nhanh
-                </button>
-                <button id="vnb-confirm-btn" style="flex:1; padding:8px; background:#0066cc; color:#fff; border:none; border-radius:4px; cursor:pointer;">
-                    Xác nhận đã chuyển khoản
-                </button>
-            </div>
-        `;
+  // -------------------------------------------------------------------------
+  // Modal creation
+  // -------------------------------------------------------------------------
+  /**
+   * Creates and shows the payment modal.
+   * @param {string} userEmail - Email of the user who is buying the plan.
+   */
+  const showVietcombankModal = (userEmail) => {
+    // Guard: ensure email is provided
+    if (!userEmail) {
+      alert("Vui lòng nhập email để tạo nội dung chuyển khoản.");
+      return;
+    }
 
-        // Close modal when clicking outside content
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) {
-                modalOverlay.style.display = 'none';
-            }
-        });
+    // Remove any existing modal
+    const existing = document.getElementById("vietcombank-modal");
+    if (existing) existing.remove();
 
-        // Copy button logic
-        modalContent.querySelector('#vnb-copy-btn').addEventListener('click', async () => {
-            const textToCopy = `
-Số tài khoản: ${paymentInfo.account}
-Tên chủ tài khoản: ${paymentInfo.name}
-Số tiền: ${formatVND(paymentInfo.amount)}
-Nội dung: ${paymentInfo.content}
-`.trim();
+    // Build modal container
+    const modal = document.createElement("div");
+    modal.id = "vietcombank-modal";
+    modal.style.position = "fixed";
+    modal.style.top = "0";
+    modal.style.left = "0";
+    modal.style.width = "100%";
+    modal.style.height = "100%";
+    modal.style.backgroundColor = "rgba(0,0,0,0.6)";
+    modal.style.display = "flex";
+    modal.style.alignItems = "center";
+    modal.style.justifyContent = "center";
+    modal.style.zIndex = "10000";
 
-            try {
-                await navigator.clipboard.writeText(textToCopy);
-                alert('Đã sao chép thông tin thanh toán vào clipboard.');
-            } catch (err) {
-                console.error('Copy failed', err);
-                alert('Không thể sao chép. Vui lòng sao chép thủ công.');
-            }
-        });
+    // Modal content box
+    const box = document.createElement("div");
+    box.style.background = "#fff";
+    box.style.borderRadius = "8px";
+    box.style.maxWidth = "500px";
+    box.style.width = "90%";
+    box.style.padding = "20px";
+    box.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
+    box.style.fontFamily = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
-        // Confirm button logic
-        modalContent.querySelector('#vnb-confirm-btn').addEventListener('click', () => {
-            // Placeholder: you can replace this with an API call.
-            alert('Cảm ơn! Bạn đã xác nhận đã chuyển khoản.');
-            modalOverlay.style.display = 'none';
-        });
+    // Title
+    const title = document.createElement("h2");
+    title.innerText = "Thanh toán gói tháng SMT TECH AI Pro";
+    title.style.marginTop = "0";
+    title.style.color = "#2c3e50";
+    box.appendChild(title);
 
-        modalOverlay.appendChild(modalContent);
-        document.body.appendChild(modalOverlay);
-    };
-
-    // Initialize on DOM ready
-    document.addEventListener('DOMContentLoaded', () => {
-        createTriggerButton();
-        createModal();
+    // Bank details table
+    const table = document.createElement("table");
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+    const rows = [
+      ["Ngân hàng", CONFIG.bankName],
+      ["Số tài khoản", CONFIG.accountNumber],
+      ["Chủ tài khoản", CONFIG.accountHolder],
+      ["Số tiền", `${CONFIG.amountFormatted} (${CONFIG.duration})`],
+      [
+        "Nội dung CK",
+        generateTransferContent(userEmail),
+      ],
+    ];
+    rows.forEach(([label, value]) => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.innerText = label;
+      th.style.textAlign = "left";
+      th.style.padding = "6px 0";
+      th.style.width = "40%";
+      const td = document.createElement("td");
+      td.innerText = value;
+      td.style.padding = "6px 0";
+      tr.appendChild(th);
+      tr.appendChild(td);
+      table.appendChild(tr);
     });
+    box.appendChild(table);
+
+    // Copy button for transfer content
+    const copyBtn = document.createElement("button");
+    copyBtn.innerText = "Sao chép nội dung CK";
+    copyBtn.style.marginTop = "12px";
+    copyBtn.style.padding = "8px 12px";
+    copyBtn.style.background = "#27ae60";
+    copyBtn.style.color = "#fff";
+    copyBtn.style.border = "none";
+    copyBtn.style.borderRadius = "4px";
+    copyBtn.style.cursor = "pointer";
+    copyBtn.onclick = () =>
+      copyToClipboard(generateTransferContent(userEmail));
+    box.appendChild(copyBtn);
+
+    // QR Code (using Google Chart API for simplicity)
+    const qrImg = document.createElement("img");
+    const qrData = generateQRData(userEmail);
+    const qrUrl = `https://chart.googleapis.com/chart?chs=200x200&cht=qr&chl=${encodeURIComponent(
+      qrData
+    )}`;
+    qrImg.src = qrUrl;
+    qrImg.alt = "VietQR";
+    qrImg.style.display = "block";
+    qrImg.style.margin = "20px auto";
+    box.appendChild(qrImg);
+
+    // Confirmation button
+    const confirmBtn = document.createElement("button");
+    confirmBtn.innerText = "Xác nhận đã chuyển khoản";
+    confirmBtn.style.marginTop = "10px";
+    confirmBtn.style.padding = "10px 16px";
+    confirmBtn.style.background = "#2980b9";
+    confirmBtn.style.color = "#fff";
+    confirmBtn.style.border = "none";
+    confirmBtn.style.borderRadius = "4px";
+    confirmBtn.style.cursor = "pointer";
+    confirmBtn.onclick = async () => {
+      confirmBtn.disabled = true;
+      confirmBtn.innerText = "Đang kiểm tra...";
+      const ok = await confirmTransfer(userEmail);
+      if (ok) {
+        alert("Xác nhận thành công! Bạn đã được nâng cấp lên gói Pro.");
+        modal.remove();
+        // TODO: trigger UI refresh / upgrade logic here
+      } else {
+        alert(
+          "Chưa nhận được xác nhận. Vui lòng kiểm tra lại giao dịch và thử lại."
+        );
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = "Xác nhận đã chuyển khoản";
+      }
+    };
+    box.appendChild(confirmBtn);
+
+    // Close (X) button
+    const closeBtn = document.createElement("span");
+    closeBtn.innerHTML = "&times;";
+    closeBtn.style.position = "absolute";
+    closeBtn.style.top = "12px";
+    closeBtn.style.right = "20px";
+    closeBtn.style.fontSize = "24px";
+    closeBtn.style.cursor = "pointer";
+    closeBtn.onclick = () => modal.remove();
+    box.appendChild(closeBtn);
+
+    modal.appendChild(box);
+    document.body.appendChild(modal);
+  };
+
+  // -------------------------------------------------------------------------
+  // Export (for module bundlers) or attach to window (for plain script)
+  // -------------------------------------------------------------------------
+  if (typeof module !== "undefined" && module.exports) {
+    // CommonJS
+    module.exports = { showVietcombankModal };
+  } else if (typeof define === "function" && define.amd) {
+    // AMD
+    define([], () => ({ showVietcombankModal }));
+  } else {
+    // Browser global
+    window.showVietcombankModal = showVietcombankModal;
+  }
 })();
