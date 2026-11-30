@@ -429,11 +429,11 @@ const STEP_PHOTO_BANK = {
 function pickStepMedia(stepText) {
   const s = String(stepText || "").toLowerCase();
   let key = "verify_test";
-  if (/nozzle|đầu hút|kim|suction|hút/.test(s)) key = "nozzle_clean";
+  if (/camera|vision|fiducial|cmr|recognition|nhận diện|đèn|ánh sáng|quang học|polar|cực|thư viện|library/.test(s)) key = "vision_camera";
+  else if (/feeder|băng|tape|cuộn|cấp liệu|adr|tbl/.test(s)) key = "feeder_check";
+  else if (/nozzle|đầu hút|kim|suction|hút/.test(s)) key = "nozzle_clean";
   else if (/o-ring|gioăng|filter|lọc|vacuum|áp suất|khí/.test(s)) key = "oring_filter";
-  else if (/feeder|băng|tape|cuộn|cấp liệu/.test(s)) key = "feeder_check";
   else if (/stencil|lưới|squeegee|dao gạt|kem|bridge|cầu|pad/.test(s)) key = "stencil_wipe";
-  else if (/camera|vision|fiducial|đèn|ánh sáng|quang học|polar|cực/.test(s)) key = "vision_camera";
 
   const customMap = (typeof state !== "undefined" && state.stepFixPhotos) ? state.stepFixPhotos : {};
   const media = STEP_PHOTO_BANK[key];
@@ -613,28 +613,28 @@ const AI_QUICK_I18N = {
   vi:{
     Printer:["Thiếu kem pad 0201","Cầu kem chân IC","Lỗi đọc Fiducial","Chỉnh lực dao gạt chuẩn?"],
     SPI:["Thiếu thể tích <65%","Báo cầu kem Bridge","Lệch Offset X/Y cao","Giảm False Call SPI?"],
-    Mounter:["Hút chân không yếu","Lỗi camera nhận linh kiện","Gắn dựng đứng Tombstone","Feeder không tiến băng"],
+    Mounter:["Parts Recognition Error","Hút chân không yếu","Gắn dựng đứng Tombstone","Feeder không tiến băng"],
     Reflow:["Nhiệt Zone không lên","Hàn lạnh Cold Joint","Bắn bi thiếc Solder Ball","Chỉnh Profile SAC305?"],
     AOI:["Báo lỗi giả quá nhiều","Lệch cực tính / Pin 1","Bong chân IC QFP","Chỉnh ROI giảm báo giả?"]
   },
   en:{
     Printer:["Insufficient paste 0201","IC lead bridging","Fiducial failure","Optimal squeegee pressure?"],
     SPI:["Low volume <65%","SPI bridge alarm","High X/Y offset","Reduce SPI false calls?"],
-    Mounter:["Low nozzle vacuum","Component vision error","Chip tombstoning","Feeder tape jam"],
+    Mounter:["Parts Recognition Error","Low nozzle vacuum","Chip tombstoning","Feeder tape jam"],
     Reflow:["Zone temp drop","Cold solder joint","Solder balling","SAC305 profile setup?"],
     AOI:["High false call rate","Reversed polarity","QFP lifted lead","Tune ROI for false calls?"]
   },
   zh:{
     Printer:["0201焊盘少锡","IC引脚连锡","基准点识别失败","刮刀压力怎么调?"],
     SPI:["体积不足 <65%","SPI 桥接报警","X/Y 偏移过大","如何降低 SPI 误报?"],
-    Mounter:["吸嘴真空不足","元件视觉识别失败","片式元件立碑","飞达进料卡带"],
+    Mounter:["Parts Recognition Error","吸嘴真空不足","片式元件立碑","飞达进料卡带"],
     Reflow:["温区温度上不去","冷焊 / 虚焊","锡珠飞溅","SAC305 炉温曲线设置?"],
     AOI:["AOI 误报率过高","极性反向","QFP 引脚翘起","如何优化检测框?"]
   },
   ko:{
     Printer:["0201 패드 납 부족","IC 리드 브릿지","피듀셜 인식 불량","적정 스퀴지 압력은?"],
     SPI:["체적 부족 <65%","SPI 브릿지 알람","X/Y 오프셋 과다","SPI 가성 불량 줄이는 법?"],
-    Mounter:["노즐 진공 부족","부품 비전 인식 에러","칩 툼스톤 불량","피더 테이프 걸림"],
+    Mounter:["Parts Recognition Error","노즐 진공 부족","칩 툼스톤 불량","피더 테이프 걸림"],
     Reflow:["히터 존 온도 저하","냉납 (Cold Joint)","솔더볼 발생","SAC305 프로파일 기준?"],
     AOI:["AOI 가성 불량 과다","극성 역삽","QFP 리드 들뜸","검사 ROI 튜닝 방법?"]
   }
@@ -675,7 +675,7 @@ const TEMPLATES = {
   ],
   Mounter:[
     {code:"MNT-01",pro:false,cat:{vi:"Hút chân không (Vacuum)",en:"Nozzle Vacuum & Suction",zh:"吸嘴真空吸附",ko:"노즐 진공 및 흡착"},t:{vi:"Lỗi hút chân không yếu hoặc rò rỉ (Vacuum / Suction Error)",en:"Weak nozzle vacuum or suction leak alarm",zh:"吸嘴真空负压不足或漏气报警",ko:"노즐 진공 압력 저하 또는 누설 알람"},c:{vi:["Đầu hút (Nozzle) tắc bụi giấy hoặc kem hàn","Gioăng O-ring trên trục holder bị mòn/rách","Tắc bộ lọc chân không (Vacuum Filter)"],en:["Nozzle tip clogged with paper lint or paste","Holder shaft O-ring worn or torn","Vacuum filter clogged"],zh:["吸嘴孔被纸屑或锡膏堵塞","吸嘴杆 O-ring 磨损漏气","真空滤芯堵塞"],ko:["노즐 팁에 먼지 또는 페이스트 막힘","홀더 축 O-ring 마모/손상","진공 필터 막힘"]},f:{vi:["Ngâm siêu âm Nozzle và thông lỗ bằng kim chuyên dụng","Thay O-ring trục và vệ sinh Vacuum Filter","Kiểm tra áp suất chân không đạt < -60 kPa"],en:["Ultrasonic-clean nozzle & clear bore","Replace O-ring & clean vacuum filter","Verify vacuum reading < -60 kPa"],zh:["超声波清洗吸嘴并通针疏通","更换 O-ring 并清理真空滤芯","确认负压达到 < -60 kPa"],ko:["노즐 초음파 세척 및 핀 관통","O-ring 교체 및 진공 필터 세척","진공 압력 < -60 kPa 확인"]},deep:{vi:"Kiểm tra độ rơ ống trục Z (Spline Shaft) và bôi mỡ chuyên dụng.",en:"Inspect Z-axis spline shaft play and grease.",zh:"检查 Z 轴花键轴旷量并加注润滑脂。",ko:"Z축 스플라인 샤프트 유격 점검 및 그리스 주유."}},
-    {code:"MNT-02",pro:false,cat:{vi:"Nhận diện Camera (Vision)",en:"Component Vision Recognition",zh:"元件视觉识别",ko:"부품 비전 인식"},t:{vi:"Lỗi nhận diện hình ảnh linh kiện (Component Recognition Error)",en:"Component vision recognition failure",zh:"元件视觉图像识别失败",ko:"부품 비전 이미지 인식 불량"},c:{vi:["Sai kích thước L×W×T trong thư viện linh kiện","Đèn chiếu camera bẩn hoặc sai cường độ sáng","Nozzle quá lớn lộ viền sau linh kiện"],en:["Wrong L×W×T body size in part library","Vision lighting dirty or misadjusted","Oversized nozzle visible behind part"],zh:["元件库尺寸 L×W×T 设定不符","视觉光源脏污或亮度偏移","吸嘴尺寸过大超出元件轮廓"],ko:["부품 라이브러리 치수(L×W×T) 오류","비전 조명 오염 또는 광량 이상","부품보다 큰 노즐 사용"]},f:{vi:["Đo kích thước thực tế linh kiện và cập nhật thư viện","Lau mặt kính bảo vệ camera và chỉnh đèn chiếu","Đổi sang Nozzle nhỏ hơn thân linh kiện"],en:["Measure actual part & update library","Clean camera glass & adjust LED intensity","Select smaller nozzle diameter"],zh:["实测元件尺寸并更新元件库","擦拭相机保护玻璃并调整光源","更换更小直径的吸嘴"],ko:["실제 부품 치수 측정 및 수정","카메라 보호 유리 세척 및 조명 조정","더 작은 직경의 노즐로 교체"]},deep:{vi:"Hiệu chuẩn lại độ sáng đèn Vision và ngưỡng tương phản Threshold.",en:"Calibrate vision LED intensity and contrast threshold.",zh:"重新校准视觉光源亮度及对比度阈值。",ko:"비전 LED 광량 및 대비 임계값 재교정."}},
+    {code:"MNT-02",pro:false,cat:{vi:"Nhận diện Camera (Vision)",en:"Component Vision Recognition",zh:"元件视觉识别",ko:"부품 비전 인식"},t:{vi:"Lỗi nhận diện hình ảnh linh kiện (Parts / Component Recognition Error)",en:"Parts / Component vision recognition failure",zh:"元件视觉图像识别失败",ko:"부품 비전 이미지 인식 불량"},c:{vi:["Sai kích thước L×W×T trong thư viện linh kiện","Đèn chiếu camera bẩn hoặc sai cường độ sáng","Nozzle quá lớn lộ viền sau linh kiện"],en:["Wrong L×W×T body size in part library","Vision lighting dirty or misadjusted","Oversized nozzle visible behind part"],zh:["元件库尺寸 L×W×T 设定不符","视觉光源脏污或亮度偏移","吸嘴尺寸过大超出元件轮廓"],ko:["부품 라이브러리 치수(L×W×T) 오류","비전 조명 오염 또는 광량 이상","부품보다 큰 노즐 사용"]},f:{vi:["Đo kích thước thực tế linh kiện và cập nhật thư viện","Lau mặt kính bảo vệ camera và chỉnh đèn chiếu","Đổi sang Nozzle nhỏ hơn thân linh kiện"],en:["Measure actual part & update library","Clean camera glass & adjust LED intensity","Select smaller nozzle diameter"],zh:["实测元件尺寸并更新元件库","擦拭相机保护玻璃并调整光源","更换更小直径的吸嘴"],ko:["실제 부품 치수 측정 및 수정","카메라 보호 유리 세척 및 조명 조정","더 작은 직경의 노즐로 교체"]},deep:{vi:"Hiệu chuẩn lại độ sáng đèn Vision và ngưỡng tương phản Threshold.",en:"Calibrate vision LED intensity and contrast threshold.",zh:"重新校准视觉光源亮度及对比度阈值。",ko:"비전 LED 광량 및 대비 임계값 재교정."}},
     {code:"MNT-03",pro:false,cat:{vi:"Feeder & Cấp liệu",en:"Feeder & Tape Advance",zh:"飞达供料与进带",ko:"피더 및 테이프 이송"},t:{vi:"Lỗi bước tiến băng linh kiện hoặc kẹt băng phủ (Feeder Error)",en:"Feeder tape pitch advance error or cover tape jam",zh:"飞达进料步距异常或盖带卡滞",ko:"피더 테이프 피치 이송 불량 또는 커버 테이프 걸림"},c:{vi:["Bánh răng Feeder mòn hoặc kẹt vụn băng","Băng phủ (Cover Tape) đứt hoặc cuốn lỏng","Đặt sai bước tiến Pitch (2mm vs 4mm)"],en:["Feeder sprocket worn or jammed","Cover tape snapped or loose","Wrong feed pitch (2mm vs 4mm)"],zh:["飞达棘轮磨损或卡带","盖带断裂或张力松脱","进料步距 (2mm vs 4mm) 设置错误"],ko:["피더 스프로킷 마모 또는 끼임","커버 테이프 단선 또는 풀림","이송 피치 (2mm vs 4mm) 설정 오류"]},f:{vi:["Đổi sang Feeder dự phòng đã hiệu chuẩn","Lắp lại băng phủ và chốt khóa Feeder trên bàn máy","Kiểm tra đúng Pitch trong chương trình"],en:["Swap with calibrated spare feeder","Re-tension cover tape & lock feeder latch","Confirm correct pitch in recipe"],zh:["更换已校准的备用飞达","重新装好盖带并锁紧飞达卡扣","核对程序中的步距参数"],ko:["교정된 예비 피더로 교체","커버 테이프 재장착 및 피더 록킹 체결","프로그램 내 피치 설정 확인"]},deep:{vi:"Kiểm tra chân tiếp xúc nguồn/tín hiệu trên thanh Feeder Bank.",en:"Inspect power/signal pins on feeder bank.",zh:"检查飞达底座连接器针脚接触状态。",ko:"피더 뱅크 전원/통신 커넥터 핀 점검."}},
     {code:"MNT-04",pro:true,cat:{vi:"Gắn lệch & Gãy (Placement)",en:"Placement Shift & Tombstone",zh:"贴偏、立碑与翻转",ko:"실장 오프셋 및 툼스톤"},t:{vi:"Linh kiện gắn lệch pad, dựng đứng (Tombstone) hoặc lật mặt",en:"Component placement shift, tombstoning, or flipped chip",zh:"元件贴装偏移、立碑或翻面不良",ko:"부품 실장 위치 이탈, 툼스톤 또는 뒤집힘 불량"},c:{vi:["Lực đặt Z-Force quá mạnh làm bắn linh kiện","Chiều cao Z-Teach lệch hoặc thiếu pin đỡ PCB"],en:["Excessive Z-force knocking chips out of paste","Inaccurate Z-teach height or missing support pins"],zh:["贴装下压力过大将元件弹飞","贴装高度 Z-Teach 不准或缺少支撑针"],ko:["장착 압력 과다로 칩 튕김","Z축 실장 높이 티칭 오차 또는 서포트 핀 누락"]},f:{vi:["Giảm lực đặt xuống 1.0–1.5 N cho chip nhỏ","Bổ sung pin đỡ dưới gầm bo tại vị trí IC lớn"],en:["Reduce placement force to 1.0–1.5 N","Add underside support pins beneath large ICs"],zh:["将微小元件贴装压力降至 1.0–1.5 N","在大型 IC 下方增设支撑顶针"],ko:["소형 칩 장착 압력을 1.0–1.5 N으로 하향","대형 IC 하부 위치에 서포트 핀 추가"]},deep:{vi:"Chạy hiệu chuẩn tự động (Auto Calibration / MAC) bù lệch Camera–Head.",en:"Run machine auto-calibration (MAC) for head-camera offset.",zh:"执行自动校准程序 (MAC) 补偿贴装头与相机偏差。",ko:"헤드-카메라 오프셋 보정을 위해 자동 캘리브레이션(MAC) 실행."}}
   ],
@@ -1138,8 +1138,8 @@ function analyzeImageVisualFeatures(ctx, w, h) {
 }
 
 function buildEnhancedCenterCrop(img, srcW, srcH) {
-  const cw = Math.max(1, Math.round(srcW * 0.62));
-  const ch = Math.max(1, Math.round(srcH * 0.62));
+  const cw = Math.max(1, Math.round(srcW * 0.68));
+  const ch = Math.max(1, Math.round(srcH * 0.68));
   const cx = Math.max(0, Math.round((srcW - cw) / 2));
   const cy = Math.max(0, Math.round((srcH - ch) / 2));
   const outW = Math.min(1280, Math.max(720, cw));
@@ -1147,7 +1147,7 @@ function buildEnhancedCenterCrop(img, srcW, srcH) {
   const zCanvas = document.createElement("canvas");
   zCanvas.width = outW; zCanvas.height = outH;
   const zCtx = zCanvas.getContext("2d");
-  zCtx.filter = "contrast(1.28) brightness(0.96) saturate(1.1)";
+  zCtx.filter = "contrast(1.24) brightness(0.97) saturate(1.08)";
   zCtx.drawImage(img, cx, cy, cw, ch, 0, 0, outW, outH);
   return zCanvas.toDataURL("image/jpeg", 0.9);
 }
@@ -1188,15 +1188,35 @@ function clearAiImage() {
   if (wrap) wrap.style.display = "none";
 }
 
-function buildLocalStepFallback(txt, stage, brand, model) {
-  const err = currentErrors.find(e => txt && `${e.code} ${e.title}`.toLowerCase().includes(txt.toLowerCase().slice(0, 12))) || currentErrors[0];
-  const steps = [
-    `Chẩn đoán sơ bộ cho **${brand} ${model}** (${stage}): ${err ? err.title : txt}.`,
-    `1. Kiểm tra & vệ sinh trực tiếp bộ phận liên quan (Nozzle / O-ring / Stencil / Camera) đúng theo ảnh minh họa.`,
-    `2. Đối chiếu thông số vận hành (áp suất khí/chân không, lực gạt/đặt, ánh sáng hoặc nhiệt độ Zone).`,
+function buildLocalStepFallback(txt, stage, brand, model, errMsg = "") {
+  const q = String(txt || "").toLowerCase();
+  const isVisionQuery = /recognition|camera|vision|cmr|fiducial|nhận diện|thư viện|library/.test(q);
+  const isFeederQuery = /feeder|băng|tape|adr|tbl|cấp liệu/.test(q);
+  const isStencilQuery = /stencil|squeegee|dao gạt|kem|bridge|cầu/.test(q);
+
+  let matched = null;
+  if (isVisionQuery) matched = currentErrors.find(e => /vision|camera|nhận diện/i.test(`${e.cat} ${e.title}`));
+  else if (isFeederQuery) matched = currentErrors.find(e => /feeder|cấp liệu|băng/i.test(`${e.cat} ${e.title}`));
+  else if (isStencilQuery) matched = currentErrors.find(e => /squeegee|dao gạt|bridge|cầu|volume/i.test(`${e.cat} ${e.title}`));
+  if (!matched && q) matched = currentErrors.find(e => `${e.code} ${e.title}`.toLowerCase().includes(q.slice(0, 10)));
+  if (!matched) matched = currentErrors.find(e => /vision|camera|nhận diện/i.test(`${e.cat} ${e.title}`)) || currentErrors[0];
+
+  const note = errMsg ? ` (Dự phòng do kết nối AI: ${errMsg})` : " (Chế độ dự phòng)";
+  if (isVisionQuery) {
+    return [
+      `Chẩn đoán sơ bộ cho **${brand} ${model}** (${stage})${note}: ${matched ? matched.title : txt}.`,
+      `1. Kiểm tra linh kiện & Feeder tại vị trí báo lỗi xem có gắp lệch tâm, nghiêng, kẹt băng hoặc lật mặt không.`,
+      `2. Vệ sinh mặt kính camera nhận diện / đèn chiếu sáng và kiểm tra đầu hút Nozzle có bám bụi hoặc mòn mép không.`,
+      `3. Đối chiếu thông số kích thước linh kiện (L×W×T) và ánh sáng trong thư viện rồi chạy thử lại một chu kỳ.`
+    ].join("\n");
+  }
+
+  return [
+    `Chẩn đoán sơ bộ cho **${brand} ${model}** (${stage})${note}: ${matched ? matched.title : (txt || "Kiểm tra cảnh báo trên màn hình")}.`,
+    `1. ${matched && matched.fixes[0] ? matched.fixes[0] : "Kiểm tra & vệ sinh trực tiếp bộ phận liên quan (Camera / Feeder / Nozzle / Stencil)."}`,
+    `2. ${matched && matched.fixes[1] ? matched.fixes[1] : "Đối chiếu thông số vận hành (áp suất khí/chân không, lực gạt/đặt, ánh sáng hoặc nhiệt độ Zone)."}`,
     `3. Chạy thử 1 chu kỳ kiểm tra lại kết quả trước khi cho chạy liên tục.`
-  ];
-  return steps.join("\n");
+  ].join("\n");
 }
 
 async function sendChatMsg() {
@@ -1207,7 +1227,7 @@ async function sendChatMsg() {
   const now = new Date();
   const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   const attachedFull = aiImageDataUrl;
-  const attachedPrimary = (aiImageAnalysis && aiImageAnalysis.visualType === "machine_screen" && aiZoomDataUrl) ? aiZoomDataUrl : aiImageDataUrl;
+  const attachedPrimary = aiImageDataUrl;
   const userText = txt || "[Gửi ảnh lỗi cần chẩn đoán]";
 
   state.chatHistory.push({
@@ -1234,10 +1254,10 @@ Language to reply in: ${state.lang}.
 Recent conversation history:
 ${recentContext}
 
-Diagnose the issue from the technician's photo/message and break down the fix into numbered lines (1., 2., 3., ...), each on its own clear line with specific part/parameter action so each step can display a matching visual aid.`;
+Read the attached HMI screen or defect photo carefully (extract exact alarm name, station/TBL/ADR/head if visible). Then break down the fix into numbered lines (1., 2., 3., ...), each on its own clear line with specific part/parameter action so each step displays a matching visual aid.`;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30000);
+  const timer = setTimeout(() => controller.abort(), 35000);
 
   try {
     const resp = await fetch(AI_WORKER_URL, {
@@ -1248,7 +1268,7 @@ Diagnose the issue from the technician's photo/message and break down the fix in
         imageDataUrl: attachedPrimary,
         image: attachedPrimary,
         fullImageDataUrl: attachedFull,
-        zoomImageDataUrl: attachedPrimary,
+        zoomImageDataUrl: aiZoomDataUrl || attachedPrimary,
         prompt,
         stage: state.stage,
         brand: state.brand,
@@ -1257,19 +1277,21 @@ Diagnose the issue from the technician's photo/message and break down the fix in
       })
     });
     const rawText = await resp.text();
-    const data = rawText ? JSON.parse(rawText) : {};
-    if (!resp.ok || !data.reply) throw new Error(data.error || `HTTP ${resp.status}`);
+    let data = {};
+    try { data = rawText ? JSON.parse(rawText) : {}; } catch (e) { data = { reply: rawText }; }
+    const replyText = data.reply || data.text || data.answer || data.message || "";
+    if (!resp.ok || !replyText) throw new Error(data.error || `HTTP ${resp.status}`);
 
     state.chatHistory.push({
       role: "ai",
-      text: String(data.reply),
+      text: String(replyText),
       machine: `${state.brand} ${state.model}`,
       time: timeStr
     });
   } catch (err) {
     state.chatHistory.push({
       role: "ai",
-      text: buildLocalStepFallback(txt, state.stage, state.brand, state.model),
+      text: buildLocalStepFallback(txt, state.stage, state.brand, state.model, err?.message || ""),
       machine: `${state.brand} ${state.model}`,
       time: timeStr
     });
