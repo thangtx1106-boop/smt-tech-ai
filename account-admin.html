@@ -1,1 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0f17">
+<title>SMT TECH AI Pro — Account & Admin</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#0b0f17;color:#e2e8f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit;outline:none}
+button{cursor:pointer;border:none;background:none}
+.app{max-width:760px;margin:0 auto;padding:0 12px 48px}
+.hdr{position:sticky;top:0;z-index:20;background:#0b0f17;border-bottom:1px solid #1e293b;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:34px;height:34px;border-radius:8px;background:#0284c7;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btitle{font-weight:700;font-size:15px;color:#f8fafc;white-space:nowrap}
+.bsub{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hacts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.pill{padding:6px 9px;border-radius:8px;font-size:12px;font-weight:600;border:1px solid #1e293b;background:#131a26;color:#e2e8f0;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.pill.langsel{background:#0f172a;border-color:#334155;color:#38bdf8;padding:5px 7px;cursor:pointer}
+.pill.vip{background:#064e3b;border-color:#059669;color:#6ee7b7}
+.pill.adm{background:#3b0764;border-color:#7e22ce;color:#e9d5ff}
 
+.card{background:#131a26;border:1px solid #1e293b;border-radius:10px;padding:12px;margin-top:10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+
+.lbl{display:block;font-size:11px;font-weight:600;color:#94a3b8;margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+.inp,.sel{width:100%;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:9px 10px;color:#f8fafc;font-size:13px}
+.inp:focus,.sel:focus{border-color:#38bdf8}
+
+.btn{padding:9px 12px;border-radius:8px;font-weight:600;font-size:13px;background:#1e293b;color:#f8fafc;border:1px solid #334155;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.pri{background:#0284c7;border-color:#0369a1;color:#fff}
+.btn.grn{background:#059669;border-color:#047857;color:#fff}
+.btn.amb{background:#b45309;border-color:#92400e;color:#fff}
+.btn.red{background:#991b1b;border-color:#7f1d1d;color:#fecaca}
+.btn.sm{padding:6px 9px;font-size:12px}
+.btn.full{width:100%}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:6px 10px;border-radius:7px;background:#0b0f17;border:1px solid #1e293b;color:#94a3b8;font-size:12px;font-weight:600}
+.chip.on{background:#172554;border-color:#2563eb;color:#93c5fd}
+
+.kv{background:#0b0f17;border:1px solid #1e293b;border-radius:8px;padding:10px;margin-top:8px}
+.kvt{font-size:11px;font-weight:700;color:#38bdf8;text-transform:uppercase;margin-bottom:6px}
+.list{padding-left:16px;font-size:13px;color:#cbd5e1}
+.list li{margin:4px 0}
+.stat{background:#0b0f17;border:1px solid #1e293b;border-radius:8px;padding:10px;text-align:center}
+.stat b{display:block;font-size:16px;color:#38bdf8}
+.stat span{font-size:11px;color:#94a3b8}
+.muted{color:#94a3b8;font-size:12px}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:12px;color:#38bdf8;background:#0c192c;padding:2px 6px;border-radius:5px;border:1px solid #1e3a5f}
+.bankrow{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #1e293b;font-size:13px;gap:8px}
+.bankrow:last-child{border-bottom:none}
+.qrbox{margin-top:10px;padding:10px;border-radius:8px;border:1px solid #1e3a5f;background:#09111e;text-align:center}
+.qrbox img{width:180px;height:180px;max-width:100%;border-radius:8px;background:#ffffff;padding:6px;margin:8px auto;display:block}
+.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;display:none}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand">
+      <div class="logo">SMT</div>
+      <div style="min-width:0">
+        <div class="btitle">ACCOUNT &amp; ADMIN</div>
+        <div class="bsub" id="hdrSub">SMT TECH AI Pro · Membership</div>
+      </div>
+    </div>
+    <div class="hacts">
+      <select class="pill langsel" id="selLang" onchange="changeLang(this.value)" aria-label="Language">
+        <option value="vi">🇻🇳 VI</option>
+        <option value="en">🇺🇸 EN</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ko">🇰🇷 한국어</option>
+      </select>
+      <a class="pill" href="./index.html" id="btnBackApp">← Tra cứu / AI</a>
+    </div>
+  </header>
+
+  <div class="card" id="authCard"></div>
+  <div class="card" id="subCard"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY = "smt_tech_ai_v7";
+const DEFAULT_ADMIN = { email: "admin@smttech.ai", user: "admin", pass: "admin123" };
+const GMAIL_NOTIFY_URL = "https://script.google.com/macros/s/AKfycbyhnMjoZ13DdwqNHq519IDf29NiyXUnjgxtz9NO4u5WKJtVhbGP-5CDW0aQFTYM3eqWJw/exec";
+
+const I18N = {
+  vi: {
+    backApp: "← Tra cứu / AI",
+    subTitle: "Gói Tháng SMT TECH AI Pro",
+    stPro: "ĐÃ MỞ PRO",
+    stFree: "GÓI MIỄN PHÍ",
+    stSub: "Trạng thái tài khoản",
+    durSub: "Thời hạn sử dụng",
+    benTitle: (p) => `Quyền lợi Gói Tháng (${p}đ / 30 ngày)`,
+    b1: "Mở khóa toàn bộ <b>2.700+ mã lỗi SMT</b> của 5 công đoạn & 100+ dòng máy",
+    b2: "Mở khóa phân tích <b>AI Chẩn đoán Chuyên sâu</b> & thông số hiệu chuẩn",
+    b3: "Mở khóa công cụ tính <b>Tact Time, CPH & Line Balance</b>",
+    bankTitle: "Thông tin chuyển khoản Vietcombank",
+    bank: "Ngân hàng",
+    acc: "Số tài khoản",
+    owner: "Chủ tài khoản",
+    amt: "Số tiền",
+    ref: "Nội dung CK",
+    qrHeading: "Quét mã VietQR chuyển khoản 50.000 VNĐ",
+    btnConfirmVcb: "Tôi đã chuyển khoản 50.000đ",
+    vcbSending: "Đang gửi thông báo xác nhận chuyển khoản về Gmail Admin...",
+    vcbConfirmed: (c) => `Đã gửi thông báo về Gmail Admin với nội dung: <b>${c}</b>. Gói Pro sẽ được kích hoạt sau khi đối soát giao dịch.`,
+    zaloBtn: "Nhắn Zalo hỗ trợ",
+    copied: (l) => `Đã sao chép ${l}`
+  },
+  en: {
+    backApp: "← Lookup / AI",
+    subTitle: "SMT TECH AI Pro Monthly Plan",
+    stPro: "PRO ACTIVE",
+    stFree: "FREE PLAN",
+    stSub: "Account Status",
+    durSub: "Validity",
+    benTitle: (p) => `Monthly Plan Benefits (${p} VND / 30 days)`,
+    b1: "Unlock all <b>2,700+ SMT error codes</b> across 5 stages & 100+ models",
+    b2: "Unlock <b>Deep AI Vision Diagnostics</b> & calibration tolerances",
+    b3: "Unlock <b>Tact Time, CPH & Line Balance</b> calculators",
+    bankTitle: "Vietcombank Transfer Details",
+    bank: "Bank",
+    acc: "Account No.",
+    owner: "Account Holder",
+    amt: "Amount",
+    ref: "Transfer Reference",
+    qrHeading: "Scan VietQR to transfer 50,000 VND",
+    btnConfirmVcb: "I have transferred 50,000 VND",
+    vcbSending: "Sending transfer confirmation to Admin Gmail...",
+    vcbConfirmed: (c) => `Confirmation sent to Admin Gmail with reference: <b>${c}</b>. Pro plan activates once verified.`,
+    zaloBtn: "Zalo Support",
+    copied: (l) => `Copied ${l}`
+  },
+  zh: {
+    backApp: "← 故障查询 / AI",
+    subTitle: "SMT TECH AI Pro 月度会员",
+    stPro: "已开通 PRO",
+    stFree: "免费版",
+    stSub: "账户状态",
+    durSub: "有效期",
+    benTitle: (p) => `月度会员权益 (${p} VND / 30天)`,
+    b1: "解锁 5 大工序及 100+ 机型全部 <b>2,700+ 条 SMT 故障代码</b>",
+    b2: "解锁 <b>AI 视觉深度诊断</b> 与标准调机校准参数",
+    b3: "解锁 <b>节拍时间 Tact Time、CPH 与线平衡</b> 计算工具",
+    bankTitle: "Vietcombank 银行转账信息",
+    bank: "开户银行",
+    acc: "银行账号",
+    owner: "收款户名",
+    amt: "转账金额",
+    ref: "转账附言",
+    qrHeading: "扫描 VietQR 转账 50,000 VND",
+    btnConfirmVcb: "我已完成转账 50,000đ",
+    vcbSending: "正在向管理员 Gmail 发送转账确认通知...",
+    vcbConfirmed: (c) => `已发送转账确认至管理员 Gmail，附言: <b>${c}</b>。核对到账后将立即开通 Pro 权限。`,
+    zaloBtn: "Zalo 客服",
+    copied: (l) => `已复制 ${l}`
+  },
+  ko: {
+    backApp: "← 알람 조회 / AI",
+    subTitle: "SMT TECH AI Pro 월간 플랜",
+    stPro: "PRO 활성화됨",
+    stFree: "무료 플랜",
+    stSub: "계정 상태",
+    durSub: "사용 기한",
+    benTitle: (p) => `월간 플랜 혜택 (${p} VND / 30일)`,
+    b1: "5대 공정 및 100+ 설비의 <b>2,700+ SMT 알람 코드</b> 전체 잠금 해제",
+    b2: "<b>AI 비전 심층 진단</b> 및 교정 허용치 가이드 잠금 해제",
+    b3: "<b>택타임(Tact Time), CPH 및 라인 밸런스</b> 계산 도구 잠금 해제",
+    bankTitle: "Vietcombank 계좌 이체 정보",
+    bank: "은행명",
+    acc: "계좌번호",
+    owner: "예금주",
+    amt: "이체 금액",
+    ref: "이체 내용(적요)",
+    qrHeading: "VietQR 스캔하여 50,000 VND 이체",
+    btnConfirmVcb: "50,000 VND 이체 완료",
+    vcbSending: "관리자 Gmail로 입금 확인 알림을 전송하는 중...",
+    vcbConfirmed: (c) => `관리자 Gmail로 입금 확인 알림이 전송되었습니다. 이체 내용: <b>${c}</b>. 입금 확인 후 Pro가 활성화됩니다.`,
+    zaloBtn: "Zalo 고객지원",
+    copied: (l) => `${l} 복사됨`
+  }
+};
+
+let state = loadState();
+let authTab = "login";
+let lastNotifiedNote = "";
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    const validLang = ["vi", "en", "zh", "ko"].includes(raw.lang) ? raw.lang : "vi";
+    return {
+      lang: validLang,
+      stage: raw.stage || "Mounter",
+      brand: raw.brand || "Yamaha",
+      model: raw.model || "YRM20",
+      bookmarks: raw.bookmarks || {},
+      notes: raw.notes || {},
+      customErrors: raw.customErrors || {},
+      logs: raw.logs || [],
+      users: raw.users || [],
+      currentUser: raw.currentUser || null,
+      adminPass: raw.adminPass || DEFAULT_ADMIN.pass,
+      subPlan: {
+        price: (raw.subPlan && raw.subPlan.price) || 50000,
+        zalo: (raw.subPlan && raw.subPlan.zalo) || "0988.888.888",
+        bankName: "Vietcombank",
+        bankAcc: "1022297739",
+        bankOwner: "NGUYEN VIET THANG"
+      }
+    };
+  } catch (e) {
+    return {
+      lang: "vi", stage: "Mounter", brand: "Yamaha", model: "YRM20",
+      bookmarks: {}, notes: {}, customErrors: {}, logs: [],
+      users: [], currentUser: null, adminPass: DEFAULT_ADMIN.pass,
+      subPlan: { price: 50000, zalo: "0988.888.888", bankName: "Vietcombank", bankAcc: "1022297739", bankOwner: "NGUYEN VIET THANG" }
+    };
+  }
+}
+
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function t() { return I18N[state.lang] || I18N.vi; }
+function isAdmin() { return state.currentUser && state.currentUser.role === "admin"; }
+function hasProAccess() {
+  if (isAdmin()) return true;
+  if (state.currentUser && state.currentUser.subUntil && state.currentUser.subUntil > Date.now()) return true;
+  return false;
+}
+function getActiveSubUntil() { return (state.currentUser && state.currentUser.subUntil) || 0; }
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("on");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("on"), 2400);
+}
+
+function copyText(txt, label) {
+  const msg = t().copied(label);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => toast(`${msg}: ${txt}`));
+  } else {
+    toast(`${msg}: ${txt}`);
+  }
+}
+
+function changeLang(newLang) {
+  if (!I18N[newLang]) return;
+  state.lang = newLang;
+  saveState();
+  renderAll();
+}
+
+function buildVietQRUrl(transferNote, priceNum) {
+  const params = new URLSearchParams({
+    amount: String(priceNum || 50000),
+    addInfo: transferNote,
+    accountName: state.subPlan.bankOwner || "NGUYEN VIET THANG"
+  });
+  return `https://img.vietqr.io/image/VCB-${state.subPlan.bankAcc || "1022297739"}-compact2.png?${params.toString()}`;
+}
+
+async function confirmVcbTransfer(note) {
+  const el = document.getElementById("vcbConfirmMsg");
+  const btn = document.getElementById("btnConfirmVcb");
+  const userEmail = state.currentUser ? state.currentUser.email : "Khách chưa đăng nhập";
+  const priceStr = `${Number(state.subPlan.price || 50000).toLocaleString("vi-VN")} VNĐ`;
+  const machineStr = `${state.stage} · ${state.brand} ${state.model}`;
+  const timeStr = new Date().toLocaleString("vi-VN");
+
+  if (el) el.innerHTML = t().vcbSending;
+  if (btn) btn.disabled = true;
+
+  try {
+    if (lastNotifiedNote !== note) {
+      await fetch(GMAIL_NOTIFY_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ email: userEmail, note, amount: priceStr, machine: machineStr, time: timeStr })
+      });
+      lastNotifiedNote = note;
+    }
+    if (el) {
+      el.style.color = "#6ee7b7";
+      el.innerHTML = t().vcbConfirmed(note);
+    }
+    toast("Gmail Admin OK");
+  } catch (_) {
+    if (el) {
+      el.style.color = "#fcd34d";
+      el.innerHTML = t().vcbConfirmed(note);
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function renderAuthCard() {
+  const box = document.getElementById("authCard");
+  if (!state.currentUser) {
+    box.innerHTML = `
+      <div class="row" style="margin-bottom:8px">
+        <strong style="color:#f8fafc">Tài khoản Khách hàng &amp; Admin</strong>
+        <span class="pill">Guest</span>
+      </div>
+      <div class="chips">
+        <button class="chip ${authTab==='login'?'on':''}" onclick="authTab='login';renderAuthCard()">Login</button>
+        <button class="chip ${authTab==='reg'?'on':''}" onclick="authTab='reg';renderAuthCard()">Register</button>
+        <button class="chip ${authTab==='forgot'?'on':''}" onclick="authTab='forgot';renderAuthCard()">Reset</button>
+      </div>
+      ${authTab === "login" ? `
+        <label class="lbl">Email / Username</label>
+        <input class="inp" id="auId" placeholder="vd: kythuat@nhamay.vn / admin">
+        <label class="lbl" style="margin-top:8px">Password</label>
+        <input class="inp" type="password" id="auPass">
+        <button class="btn pri full" style="margin-top:10px" onclick="doLogin()">Login</button>
+      ` : authTab === "reg" ? `
+        <label class="lbl">Name / ID</label>
+        <input class="inp" id="rgName" placeholder="Vd: Nguyễn Văn A - SMT">
+        <label class="lbl" style="margin-top:8px">Email</label>
+        <input class="inp" id="rgEmail" placeholder="vd: ktv01@gmail.com">
+        <label class="lbl" style="margin-top:8px">Password (≥ 4)</label>
+        <input class="inp" type="password" id="rgPass">
+        <button class="btn grn full" style="margin-top:10px" onclick="doRegister()">Create Account</button>
+      ` : `
+        <label class="lbl">Email</label>
+        <input class="inp" id="fgEmail">
+        <label class="lbl" style="margin-top:8px">New Password</label>
+        <input class="inp" type="password" id="fgPass">
+        <button class="btn amb full" style="margin-top:10px" onclick="doResetPass()">Reset Password</button>
+      `}
+    `;
+    return;
+  }
+
+  const u = state.currentUser;
+  const pro = hasProAccess();
+  const until = getActiveSubUntil();
+  const expText = isAdmin() ? "Admin Unlimited" : (pro ? `Active until ${new Date(until).toLocaleDateString("vi-VN")}` : "Free Plan");
+
+  let html = `
+    <div class="row">
+      <div>
+        <strong style="color:#f8fafc">${u.name}</strong> <span class="muted">(${u.email})</span>
+        <div class="muted" style="margin-top:2px"><b>${expText}</b></div>
+      </div>
+      <span class="pill ${isAdmin() ? "adm" : (pro ? "vip" : "")}">${isAdmin() ? "ADMIN" : (pro ? "PRO" : "FREE")}</span>
+    </div>
+    <div class="kv">
+      <div class="kvt">Change Password</div>
+      <div class="grid2">
+        <input class="inp" type="password" id="cpOld" placeholder="Current password">
+        <input class="inp" type="password" id="cpNew" placeholder="New password (≥ 4)">
+      </div>
+      <button class="btn sm pri" style="margin-top:8px" onclick="changeOwnPass()">Update</button>
+    </div>
+  `;
+
+  if (isAdmin()) {
+    html += `
+      <div class="kv">
+        <div class="kvt">Vietcombank &amp; Zalo Settings</div>
+        <div class="grid2">
+          <div><label class="lbl">Price (VND)</label><input class="inp" type="number" id="admPrice" value="${state.subPlan.price}"></div>
+          <div><label class="lbl">Zalo</label><input class="inp" id="admZalo" value="${state.subPlan.zalo}"></div>
+          <div><label class="lbl">Bank</label><input class="inp" id="admBankName" value="${state.subPlan.bankName}"></div>
+          <div><label class="lbl">Account No.</label><input class="inp" id="admBankAcc" value="${state.subPlan.bankAcc}"></div>
+        </div>
+        <div style="margin-top:8px"><label class="lbl">Account Holder</label><input class="inp" id="admBankOwner" value="${state.subPlan.bankOwner}"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn sm grn" onclick="saveAdminPlan()">Save Bank Info</button>
+          <button class="btn sm" onclick="resetAdminPassDefault()">Reset Admin Pass</button>
+        </div>
+      </div>
+      <div class="kv">
+        <div class="kvt">Activate Pro by Email</div>
+        <div class="grid2">
+          <input class="inp" id="admQuickEmail" placeholder="User email">
+          <div style="display:flex;gap:6px">
+            <button class="btn sm pri" style="flex:1" onclick="adminGrantByEmail(30)">+30d</button>
+            <button class="btn sm grn" style="flex:1" onclick="adminGrantByEmail(90)">+90d</button>
+          </div>
+        </div>
+      </div>
+      <div class="kv">
+        <div class="kvt">Users (${state.users.length})</div>
+        ${state.users.length ? state.users.map((usr, i) => `
+          <div class="row" style="padding:6px 0;border-bottom:1px solid #1e293b">
+            <div>
+              <div style="font-weight:600">${usr.name}</div>
+              <div class="muted">${usr.email} · ${usr.subUntil > Date.now() ? "<span style='color:#6ee7b7'>" + new Date(usr.subUntil).toLocaleDateString("vi-VN") + "</span>" : "Free"}</div>
+            </div>
+            <div style="display:flex;gap:4px">
+              <button class="btn sm pri" onclick="adminGrantSub(${i},30)">+30d</button>
+              <button class="btn sm red" onclick="adminGrantSub(${i},0)">Revoke</button>
+            </div>
+          </div>
+        `).join("") : `<p class="muted">-</p>`}
+      </div>
+    `;
+  }
+
+  html += `<button class="btn red full" style="margin-top:10px" onclick="doLogout()">Logout</button>`;
+  box.innerHTML = html;
+}
+
+function renderSubCard() {
+  const tr = t();
+  const pro = hasProAccess();
+  const until = getActiveSubUntil();
+  const days = pro && until ? Math.max(1, Math.ceil((until - Date.now()) / 86400000)) : 0;
+  const expStr = until ? new Date(until).toLocaleDateString("vi-VN") : "-";
+  const priceNum = Number(state.subPlan.price || 50000);
+  const price = priceNum.toLocaleString("vi-VN");
+  const transferNote = state.currentUser ? `SMT ${state.currentUser.email}` : "SMT + Email đăng ký của bạn";
+  const zaloNum = (state.subPlan.zalo || "0988888888").replace(/\D/g, "");
+  const qrUrl = buildVietQRUrl(transferNote, priceNum);
+  const safeNoteArg = transferNote.replace(/'/g, "\\'");
+
+  document.getElementById("subCard").innerHTML = `
+    <strong style="color:#f8fafc;font-size:15px">${tr.subTitle}</strong>
+    <div class="grid2" style="margin-top:8px">
+      <div class="stat"><b>${pro ? tr.stPro : tr.stFree}</b><span>${tr.stSub}</span></div>
+      <div class="stat"><b>${pro ? (isAdmin() ? "ADMIN" : `${days}d (${expStr})`) : "0d"}</b><span>${tr.durSub}</span></div>
+    </div>
+    <div class="kv">
+      <div class="kvt">${tr.benTitle(price)}</div>
+      <ul class="list"><li>${tr.b1}</li><li>${tr.b2}</li><li>${tr.b3}</li></ul>
+    </div>
+    <div class="kv" style="border-color:#0284c7">
+      <div class="kvt">${tr.bankTitle}</div>
+      <div class="bankrow"><span class="muted">${tr.bank}:</span><b>${state.subPlan.bankName}</b></div>
+      <div class="bankrow">
+        <span class="muted">${tr.acc}:</span>
+        <div>
+          <b style="color:#38bdf8">${state.subPlan.bankAcc}</b>
+          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${state.subPlan.bankAcc}','${tr.acc}')">Copy</button>
+        </div>
+      </div>
+      <div class="bankrow"><span class="muted">${tr.owner}:</span><b>${state.subPlan.bankOwner}</b></div>
+      <div class="bankrow"><span class="muted">${tr.amt}:</span><b style="color:#6ee7b7">${price} VNĐ / 30d</b></div>
+      <div class="bankrow">
+        <span class="muted">${tr.ref}:</span>
+        <div>
+          <code class="code">${transferNote}</code>
+          <button class="btn sm" style="margin-left:6px;padding:3px 7px" onclick="copyText('${safeNoteArg}','${tr.ref}')">Copy</button>
+        </div>
+      </div>
+      <div class="qrbox">
+        <div style="font-size:12px;font-weight:700;color:#93c5fd">${tr.qrHeading}</div>
+        <img src="${qrUrl}" alt="VietQR Vietcombank">
+        <button type="button" id="btnConfirmVcb" class="btn pri full" onclick="confirmVcbTransfer('${safeNoteArg}')">${tr.btnConfirmVcb}</button>
+        <div id="vcbConfirmMsg" class="muted" style="margin-top:6px"></div>
+      </div>
+      <a class="btn grn full" style="margin-top:8px" href="https://zalo.me/${zaloNum}" target="_blank" rel="noopener">${tr.zaloBtn}</a>
+    </div>
+  `;
+}
+
+function doLogin() {
+  const id = document.getElementById("auId").value.trim().toLowerCase();
+  const pass = document.getElementById("auPass").value;
+  if (!id || !pass) return;
+  if ((id === DEFAULT_ADMIN.email || id === DEFAULT_ADMIN.user) && pass === state.adminPass) {
+    state.currentUser = { name: "Admin", email: DEFAULT_ADMIN.email, role: "admin" };
+    saveState(); renderAll(); toast("Admin OK"); return;
+  }
+  const u = state.users.find(x => x.email.toLowerCase() === id && x.pass === pass);
+  if (!u) { toast("Invalid email/password"); return; }
+  state.currentUser = { name: u.name, email: u.email, role: "user", subUntil: u.subUntil || 0 };
+  saveState(); renderAll(); toast(`Welcome ${u.name}`);
+}
+
+function doRegister() {
+  const name = document.getElementById("rgName").value.trim();
+  const email = document.getElementById("rgEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("rgPass").value;
+  if (!name || !email || pass.length < 4) return;
+  if (email === DEFAULT_ADMIN.email || state.users.some(x => x.email.toLowerCase() === email)) { toast("Email exists"); return; }
+  state.users.push({ name, email, pass, subUntil: 0 });
+  state.currentUser = { name, email, role: "user", subUntil: 0 };
+  saveState(); renderAll(); toast("Registered");
+}
+
+function doResetPass() {
+  const email = document.getElementById("fgEmail").value.trim().toLowerCase();
+  const pass = document.getElementById("fgPass").value;
+  if (!email || pass.length < 4) return;
+  const u = state.users.find(x => x.email.toLowerCase() === email);
+  if (!u) { toast("Email not found"); return; }
+  u.pass = pass;
+  saveState(); authTab = "login"; renderAll(); toast("Password updated");
+}
+
+function changeOwnPass() {
+  const oldP = document.getElementById("cpOld").value;
+  const newP = document.getElementById("cpNew").value;
+  if (newP.length < 4) return;
+  if (isAdmin()) {
+    if (oldP !== state.adminPass) return;
+    state.adminPass = newP; saveState(); toast("Updated"); return;
+  }
+  const u = state.users.find(x => x.email === state.currentUser.email);
+  if (!u || u.pass !== oldP) return;
+  u.pass = newP; saveState(); toast("Updated");
+}
+
+function saveAdminPlan() {
+  state.subPlan.price = parseInt(document.getElementById("admPrice").value, 10) || 50000;
+  state.subPlan.zalo = document.getElementById("admZalo").value.trim() || "0988.888.888";
+  state.subPlan.bankName = document.getElementById("admBankName").value.trim() || "Vietcombank";
+  state.subPlan.bankAcc = document.getElementById("admBankAcc").value.trim() || "1022297739";
+  state.subPlan.bankOwner = document.getElementById("admBankOwner").value.trim() || "NGUYEN VIET THANG";
+  saveState(); renderAll(); toast("Saved");
+}
+
+function resetAdminPassDefault() {
+  state.adminPass = DEFAULT_ADMIN.pass;
+  saveState(); toast("admin123");
+}
+
+function adminGrantByEmail(days) {
+  const email = document.getElementById("admQuickEmail").value.trim().toLowerCase();
+  if (!email) return;
+  let idx = state.users.findIndex(x => x.email.toLowerCase() === email);
+  if (idx === -1) {
+    state.users.push({ name: email.split("@")[0], email, pass: "123456", subUntil: 0 });
+    idx = state.users.length - 1;
+  }
+  adminGrantSub(idx, days);
+}
+
+function adminGrantSub(idx, days) {
+  const u = state.users[idx];
+  if (!u) return;
+  u.subUntil = days > 0 ? Math.max(Date.now(), u.subUntil || 0) + days * 86400000 : 0;
+  saveState(); renderAuthCard(); toast("Updated");
+}
+
+function doLogout() {
+  state.currentUser = null;
+  saveState(); renderAll();
+}
+
+function renderAll() {
+  document.documentElement.lang = state.lang;
+  document.getElementById("selLang").value = state.lang;
+  document.getElementById("btnBackApp").textContent = t().backApp;
+  renderAuthCard();
+  renderSubCard();
+}
+
+renderAll();
+</script>
+</body>
+</html>
