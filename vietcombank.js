@@ -1,255 +1,189 @@
 /**
- * Vietcombank Payment Module
- * -------------------------------------------------
- * This lightweight module automatically creates a "Thanh toán Vietcombank"
- * button and a modal dialog that displays:
- *   - Bank name & branch
- *   - Account number (copyable)
- *   - Transfer content (copyable)
- *   - VietQR QR code (generated via URLSearchParams)
- *   - Quick‑copy buttons
- *   - Confirmation button
+ * Vietcombank Payment Integration
+ * --------------------------------
+ * This script dynamically creates a "Thanh toán Vietcombank" button and a modal
+ * that displays the bank details, account number, transfer content, a VietQR
+ * image, a copy‑to‑clipboard button, and a confirmation button.
  *
- * The module does **not** modify any existing CSS/layout of the page.
- * It only injects the necessary HTML elements and minimal inline styles.
- *
- * Usage:
- *   Just include <script src="vietcombank.js"></script> before </body>.
- *   The script runs automatically.
+ * The QR code URL is built using `URLSearchParams` (no double encoding).
  */
 
 (() => {
     // ==== Configuration ======================================================
     const config = {
-        bankName: "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank)",
-        branch: "Chi nhánh Hà Nội",
-        accountNumber: "1234567890123456",
-        accountHolder: "Công ty SMT TECH AI Pro",
-        transferContent: "Thanh toán đơn hàng #SMT2024",
-        // VietQR base URL – you can replace it with the real endpoint if needed
-        qrBaseUrl: "https://vietqr.vn/qr",
-        // Optional: additional QR parameters (e.g., amount)
-        qrParams: {
-            // amount: "100000", // VND – uncomment if you want to pre‑fill amount
-        }
+        bankName: "Ngân hàng Vietcombank",
+        bankCode: "VCB",                     // Vietcombank bank code for VietQR
+        accountNumber: "1234567890123456",   // Replace with real account number
+        transferContent: "Thanh toán đơn hàng #12345",
+        amount: "",                          // Optional: leave empty for user to fill
+        // Base URL for VietQR generation (official endpoint)
+        qrBaseUrl: "https://qr.vietqr.io/v2/",
     };
 
     // ==== Helper Functions ===================================================
-    const createElement = (tag, attrs = {}, children = []) => {
+    const createElement = (tag, attrs = {}, ...children) => {
         const el = document.createElement(tag);
         Object.entries(attrs).forEach(([k, v]) => {
-            if (k === "style") {
-                Object.assign(el.style, v);
-            } else if (k.startsWith("data-")) {
-                el.setAttribute(k, v);
-            } else if (k === "className") {
-                el.className = v;
-            } else {
-                el[k] = v;
-            }
+            if (k === "class") el.className = v;
+            else if (k === "style") el.style.cssText = v;
+            else el.setAttribute(k, v);
         });
         children.forEach(child => {
             if (typeof child === "string") {
                 el.appendChild(document.createTextNode(child));
-            } else {
+            } else if (child instanceof Node) {
                 el.appendChild(child);
             }
         });
         return el;
     };
 
-    const copyToClipboard = async (text, btn) => {
+    const copyToClipboard = async (text) => {
         try {
             await navigator.clipboard.writeText(text);
-            const original = btn.textContent;
-            btn.textContent = "Đã sao chép!";
-            setTimeout(() => (btn.textContent = original), 1500);
+            alert("Đã sao chép vào clipboard!");
         } catch (e) {
-            console.error("Copy failed", e);
+            console.error(e);
+            alert("Sao chép thất bại!");
         }
     };
 
+    // ==== Build QR URL =======================================================
     const buildQrUrl = () => {
         const params = new URLSearchParams({
-            bank: "Vietcombank",
-            branch: config.branch,
-            account: config.accountNumber,
-            amount: config.qrParams.amount || "",
-            content: config.transferContent,
-            // any other param you need
+            bankCode: config.bankCode,
+            accountNo: config.accountNumber,
+            amount: config.amount,
+            addInfo: config.transferContent,
         });
-        // Remove empty params (e.g., amount if not set)
-        for (const [k, v] of params.entries()) {
-            if (!v) params.delete(k);
-        }
+        // VietQR expects the query string after the base URL, no extra encoding
         return `${config.qrBaseUrl}?${params.toString()}`;
     };
 
-    // ==== Create Button ======================================================
-    const paymentBtn = createElement(
-        "button",
-        {
-            type: "button",
-            className: "vietcombank-pay-btn",
-            style: {
-                padding: "10px 20px",
-                backgroundColor: "#0066CC",
-                color: "#fff",
-                border: "none",
-                borderRadius: "4px",
-                cursor: "pointer",
-                fontSize: "1rem",
-                margin: "10px 0"
-            },
-            onclick: () => (modal.style.display = "flex")
-        },
-        ["Thanh toán Vietcombank"]
-    );
-
     // ==== Create Modal =======================================================
-    const modalOverlayStyle = {
-        position: "fixed",
-        top: "0",
-        left: "0",
-        width: "100vw",
-        height: "100vh",
-        backgroundColor: "rgba(0,0,0,0.5)",
-        display: "none",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: "10000"
-    };
-
-    const modalContentStyle = {
-        backgroundColor: "#fff",
-        padding: "20px",
-        borderRadius: "8px",
-        maxWidth: "400px",
-        width: "90%",
-        boxSizing: "border-box",
-        textAlign: "center",
-        position: "relative"
-    };
-
-    const closeBtn = createElement(
-        "span",
-        {
-            style: {
-                position: "absolute",
-                top: "10px",
-                right: "15px",
-                fontSize: "1.5rem",
-                cursor: "pointer"
-            },
-            onclick: () => (modal.style.display = "none")
-        },
-        ["×"]
-    );
-
-    const qrImg = createElement("img", {
-        src: buildQrUrl(),
-        alt: "VietQR",
-        style: {
-            width: "100%",
-            maxWidth: "250px",
-            margin: "15px 0"
-        }
+    const modalOverlay = createElement("div", {
+        id: "vcb-modal-overlay",
+        style: `
+            position:fixed;top:0;left:0;width:100%;height:100%;
+            background:rgba(0,0,0,0.5);display:none;align-items:center;
+            justify-content:center;z-index:10000;
+        `,
     });
 
-    const copyAccountBtn = createElement(
-        "button",
-        {
-            type: "button",
-            style: {
-                marginLeft: "8px",
-                padding: "4px 8px",
-                cursor: "pointer"
-            },
-            onclick: (e) => copyToClipboard(config.accountNumber, e.target)
-        },
-        ["Sao chép"]
-    );
-
-    const copyContentBtn = createElement(
-        "button",
-        {
-            type: "button",
-            style: {
-                marginLeft: "8px",
-                padding: "4px 8px",
-                cursor: "pointer"
-            },
-            onclick: (e) => copyToClipboard(config.transferContent, e.target)
-        },
-        ["Sao chép"]
-    );
-
-    const confirmBtn = createElement(
-        "button",
-        {
-            type: "button",
-            style: {
-                marginTop: "20px",
-                padding: "10px 20px",
-                backgroundColor: "#28a745",
-                color: "#fff",
-                border: "none",
-                borderRadius: "4px",
-                cursor: "pointer"
-            },
-            onclick: () => {
-                alert("Cảm ơn bạn đã xác nhận đã chuyển khoản!");
-                modal.style.display = "none";
-            }
-        },
-        ["Tôi đã chuyển khoản"]
-    );
-
-    const modal = createElement(
+    const modalContent = createElement(
         "div",
-        { style: modalOverlayStyle, id: "vietcombank-modal" },
-        [
-            createElement(
-                "div",
-                { style: modalContentStyle },
-                [
-                    closeBtn,
-                    createElement("h2", {}, ["Thanh toán Vietcombank"]),
-                    createElement("p", {}, [
-                        `${config.bankName} - ${config.branch}`
-                    ]),
-                    createElement("p", {}, [
-                        "Số tài khoản: ",
-                        createElement(
-                            "strong",
-                            {},
-                            [config.accountNumber]
-                        ),
-                        copyAccountBtn
-                    ]),
-                    createElement("p", {}, [
-                        "Chủ tài khoản: ",
-                        createElement("strong", {}, [config.accountHolder])
-                    ]),
-                    createElement("p", {}, [
-                        "Nội dung chuyển khoản: ",
-                        createElement(
-                            "strong",
-                            {},
-                            [config.transferContent]
-                        ),
-                        copyContentBtn
-                    ]),
-                    qrImg,
-                    confirmBtn
-                ]
-            )
-        ]
+        {
+            id: "vcb-modal",
+            style: `
+                background:#fff;padding:20px;border-radius:8px;
+                max-width:400px;width:90%;box-shadow:0 2px 10px rgba(0,0,0,0.2);
+                font-family:Arial,sans-serif;
+            `,
+        },
+        createElement("h2", {}, "Thanh toán Vietcombank"),
+        createElement("p", {}, `Ngân hàng: ${config.bankName}`),
+        createElement("p", {}, `Số tài khoản: ${config.accountNumber}`),
+        createElement(
+            "button",
+            {
+                id: "vcb-copy-account",
+                style: "margin-right:8px;",
+            },
+            "Sao chép số tài khoản"
+        ),
+        createElement(
+            "p",
+            {},
+            `Nội dung chuyển khoản: ${config.transferContent}`
+        ),
+        createElement(
+            "button",
+            {
+                id: "vcb-copy-content",
+                style: "margin-right:8px;",
+            },
+            "Sao chép nội dung"
+        ),
+        createElement(
+            "div",
+            { style: "margin:15px 0;text-align:center;" },
+            createElement("img", {
+                id: "vcb-qr-img",
+                src: buildQrUrl(),
+                alt: "VietQR",
+                style: "max-width:100%;height:auto;",
+            })
+        ),
+        createElement(
+            "button",
+            {
+                id: "vcb-confirm",
+                style: `
+                    background:#0066cc;color:#fff;padding:8px 16px;
+                    border:none;border-radius:4px;cursor:pointer;
+                `,
+            },
+            "Tôi đã chuyển khoản"
+        ),
+        createElement(
+            "button",
+            {
+                id: "vcb-close",
+                style: `
+                    background:#ccc;color:#000;padding:8px 16px;
+                    border:none;border-radius:4px;cursor:pointer;margin-left:8px;
+                `,
+            },
+            "Đóng"
+        )
     );
 
-    // ==== Insert Elements into DOM ===========================================
-    // Append button – try to place it after the last existing button or at the end of body
-    const container = document.body;
-    container.appendChild(paymentBtn);
-    container.appendChild(modal);
+    modalOverlay.appendChild(modalContent);
+    document.body.appendChild(modalOverlay);
+
+    // ==== Create Trigger Button ==============================================
+    const triggerBtn = createElement(
+        "button",
+        {
+            id: "vcb-pay-btn",
+            style: `
+                background:#0066cc;color:#fff;padding:10px 20px;
+                border:none;border-radius:4px;cursor:pointer;
+                font-size:16px;margin:20px 0;
+            `,
+        },
+        "Thanh toán Vietcombank"
+    );
+
+    // Insert the button at the end of the body (before the script tag that loads this file)
+    document.body.appendChild(triggerBtn);
+
+    // ==== Event Listeners ====================================================
+    triggerBtn.addEventListener("click", () => {
+        modalOverlay.style.display = "flex";
+    });
+
+    document.getElementById("vcb-close").addEventListener("click", () => {
+        modalOverlay.style.display = "none";
+    });
+
+    document.getElementById("vcb-copy-account").addEventListener("click", () => {
+        copyToClipboard(config.accountNumber);
+    });
+
+    document.getElementById("vcb-copy-content").addEventListener("click", () => {
+        copyToClipboard(config.transferContent);
+    });
+
+    document.getElementById("vcb-confirm").addEventListener("click", () => {
+        alert("Cảm ơn bạn đã xác nhận! Đơn hàng sẽ được xử lý sớm nhất.");
+        modalOverlay.style.display = "none";
+    });
+
+    // ==== Optional: Refresh QR if amount changes (example placeholder) =======
+    // If you later add an input for amount, you can call `refreshQr()` to update.
+    const refreshQr = () => {
+        const img = document.getElementById("vcb-qr-img");
+        img.src = buildQrUrl();
+    };
 })();
