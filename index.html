@@ -79,12 +79,12 @@ button{cursor:pointer;border:none;background:none}
 .tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
 .tbl th,.tbl td{border:1px solid #1e293b;padding:6px 8px;text-align:left}
 .tbl th{background:#0b0f17;color:#94a3b8}
-.toast{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;display:none}
+.toast{max-width:92vw;width:max-content;text-align:center;position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;background:#0284c7;color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;display:none}
 .toast.on{display:block}
 .muted{color:#94a3b8;font-size:12px}
 /* CHAT & STEP VISUALS */
-.chatbox{background:#0b0f17;border:1px solid #1e293b;border-radius:10px;padding:10px;height:390px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.msg{max-width:90%;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.5;word-break:break-word}
+.chatbox{background:#0b0f17;border:1px solid #1e293b;border-radius:10px;padding:10px;height:62vh;min-height:360px;max-height:640px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.msg{flex-shrink:0;max-width:90%;padding:9px 11px;border-radius:10px;font-size:13px;line-height:1.5;word-break:break-word}
 .msg.user{align-self:flex-end;background:#0284c7;color:#fff;border-bottom-right-radius:3px}
 .msg.ai{align-self:flex-start;background:#131a26;color:#e2e8f0;border:1px solid #263349;border-bottom-left-radius:3px;width:92%}
 .msg-meta{font-size:10px;opacity:.75;margin-bottom:4px;font-weight:700}
@@ -98,6 +98,55 @@ button{cursor:pointer;border:none;background:none}
 .chatbar{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
 .chattxt{flex:1;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:9px 10px;color:#f8fafc;font-size:13px;min-height:40px;max-height:110px;resize:none}
 .chattxt:focus{border-color:#38bdf8}
+/* ẢNH & KẾT QUẢ CHẨN ĐOÁN */
+.prevbox{display:flex;align-items:flex-start;gap:8px}
+.prevbox img{width:72px;height:60px;object-fit:cover;border-radius:6px;border:1px solid #38bdf8;flex-shrink:0}
+.warnline{font-size:12px;color:#fcd34d;margin-top:3px}
+.warnline:empty{display:none}
+.prevacts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.aistatus{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:8px;background:#0c192c;border:1px solid #1e3a5f;color:#93c5fd;font-size:12.5px;font-weight:600}
+.aistatus span:nth-child(2){flex:1;min-width:0}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #1e3a5f;border-top-color:#38bdf8;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg.ai.diag{width:100%;max-width:100%}
+.dg-head{display:flex;gap:5px;flex-wrap:wrap}
+.dg-chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:#1e293b;color:#cbd5e1}
+.dg-chip.v-defect_found{background:#7f1d1d;color:#fecaca}
+.dg-chip.v-no_visible_defect{background:#064e3b;color:#6ee7b7}
+.dg-chip.v-inconclusive,.dg-chip.v-retake_required{background:#451a03;color:#fcd34d}
+.dg-chip.v-answer{background:#172554;color:#93c5fd}
+.dg-quality{margin-top:8px;padding:8px;border-radius:8px;background:#2a1a05;border:1px solid #b45309;color:#fde68a;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.dg-quality.q-unusable{background:#2b0b0b;border-color:#b91c1c;color:#fecaca}
+.dg-summary{margin-top:8px}
+.dg-block{margin-top:8px;color:#cbd5e1;font-size:12.5px}
+.dg-screen{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#09111e;border:1px solid #263349;border-radius:6px;padding:6px 8px}
+.anno{position:relative;width:100%;max-width:380px;margin:8px auto 0;cursor:zoom-in}
+.anno img{display:block;width:100%;height:auto;border-radius:6px}
+.abox{position:absolute;border:2px solid #f59e0b;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.7);pointer-events:none}
+.abox b{position:absolute;top:0;left:0;min-width:17px;height:17px;line-height:17px;font-size:11px;text-align:center;color:#fff;background:#b45309;border-radius:0 0 4px 0}
+.abox.sev-critical{border-color:#ef4444}.abox.sev-critical b{background:#dc2626}
+.abox.sev-minor{border-color:#38bdf8}.abox.sev-minor b{background:#0284c7}
+.dg-defect{margin-top:8px;background:#0b0f17;border:1px solid #263349;border-left:4px solid #f59e0b;border-radius:8px;padding:8px}
+.dg-defect.sev-critical{border-left-color:#ef4444}
+.dg-defect.sev-minor{border-left-color:#38bdf8}
+.dg-defect summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none}
+.dg-defect summary::-webkit-details-marker{display:none}
+.dg-defect summary::after{content:"▾";color:#94a3b8;flex-shrink:0}
+.dg-defect[open] summary::after{content:"▴"}
+.dg-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#334155;color:#fff;font-size:11px;font-weight:800;flex-shrink:0}
+.dg-name{flex:1;min-width:0;font-weight:700;color:#f8fafc}
+.dg-name small{display:block;font-weight:500;font-size:11px;color:#94a3b8}
+.dg-sev{font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:#451a03;color:#fcd34d;flex-shrink:0}
+.sev-critical .dg-sev{background:#7f1d1d;color:#fecaca}
+.sev-minor .dg-sev{background:#172554;color:#93c5fd}
+.dg-meta{margin-top:6px;font-size:11.5px;color:#94a3b8}
+.dg-cause{margin-top:6px}
+.dg-foot{margin-top:10px;font-size:10.5px;color:#94a3b8}
+.dg-error{display:flex;flex-direction:column;gap:6px;align-items:flex-start;color:#fecaca}
+.zoomwrap{overflow:auto;max-height:62vh;-webkit-overflow-scrolling:touch}
+.zoomwrap .anno{max-width:100%;margin:0 auto}
+.zoomwrap .anno.zoomed{width:260%;max-width:none;margin:0;cursor:zoom-out}
+.dg-legend{margin-top:6px;font-size:12.5px;display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body>
@@ -182,23 +231,35 @@ button{cursor:pointer;border:none;background:none}
       <div class="chatbox" id="chatBox"></div>
 
       <div id="aiImgPreviewWrap" style="display:none;margin-top:8px;background:#0b0f17;border:1px solid #263349;border-radius:8px;padding:8px">
-        <div class="row">
-          <div style="display:flex;align-items:center;gap:8px">
-            <img id="aiImgPreview" alt="Preview" style="width:52px;height:42px;object-fit:cover;border-radius:6px;border:1px solid #38bdf8">
-            <div class="muted" id="aiImgMeta">Ảnh đã sẵn sàng</div>
+        <div class="prevbox">
+          <img id="aiImgPreview" alt="Preview">
+          <div style="flex:1;min-width:0">
+            <div class="muted" id="aiImgMeta"></div>
+            <div class="warnline" id="aiImgWarn"></div>
           </div>
+        </div>
+        <div class="prevacts">
+          <button class="btn sm" type="button" id="btnRetakeAiImg" onclick="triggerAiPhoto(true)">📷 Chụp lại</button>
           <button class="btn sm red" type="button" id="btnClearAiImg" onclick="clearAiImage()">Xóa ảnh</button>
         </div>
       </div>
 
-      <input type="file" id="aiImage" accept="image/*" capture="environment" style="display:none">
+      <div class="aistatus" id="aiStatus" style="display:none" role="status" aria-live="polite">
+        <span class="spin"></span>
+        <span id="aiStatusText"></span>
+        <button class="btn sm" type="button" id="btnCancelAi" onclick="cancelAiRequest()">Hủy</button>
+      </div>
+
+      <input type="file" id="aiImageCam" accept="image/*" capture="environment" style="display:none">
+      <input type="file" id="aiImage" accept="image/*" style="display:none">
 
       <div class="chatbar">
-        <button class="btn sm" type="button" onclick="triggerAiPhoto(true)" title="Chụp ảnh">📷</button>
-        <button class="btn sm" type="button" onclick="triggerAiPhoto(false)" title="Chọn ảnh">🖼️</button>
+        <button class="btn sm" type="button" id="btnAiCam" onclick="triggerAiPhoto(true)" title="Chụp ảnh">📷</button>
+        <button class="btn sm" type="button" id="btnAiPick" onclick="triggerAiPhoto(false)" title="Chọn ảnh">🖼️</button>
         <textarea class="chattxt" id="aiInput" rows="1" placeholder="Gửi ảnh lỗi hoặc nhắn hỏi AI để nhận hướng dẫn từng bước..."></textarea>
         <button class="btn pri" type="button" id="btnRunAi" onclick="sendChatMsg()">Gửi</button>
       </div>
+      <p class="muted" style="margin-top:6px" id="aiPhotoTip"></p>
     </div>
   </section>
 
@@ -384,13 +445,23 @@ button{cursor:pointer;border:none;background:none}
   </div>
 </div>
 
+<!-- MODAL ẢNH CHẨN ĐOÁN -->
+<div class="modal" id="modPhoto">
+  <div class="mbox">
+    <div class="mhdr">
+      <div class="mtitle" id="photoTitle">Ảnh &amp; vùng nghi ngờ lỗi</div>
+      <button class="btn sm btn-close-modal" onclick="closeModal('modPhoto')">Đóng</button>
+    </div>
+    <div id="photoBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const AI_WORKER_URL = "https://smttechaipro.thangtx303.workers.dev";
-let aiImageDataUrl = "";
-let aiZoomDataUrl = "";
-let aiImageAnalysis = null;
+// ⚠️ SỬA DÒNG NÀY: dán địa chỉ API Vercel của bạn (giữ phần /api/diagnose ở cuối)
+const AI_API_URL = "https://TEN-DU-AN-CUA-BAN.vercel.app/api/diagnose";
+const AI_TIMEOUT_MS = 100000;
 
 // Kho ảnh thao tác theo từng bước: đặt ảnh thật vào ./fix-steps/ hoặc nạp qua state.stepFixPhotos
 const STEP_PHOTO_BANK = {
@@ -419,12 +490,28 @@ const STEP_PHOTO_BANK = {
     caption: "Bước thao tác: Kiểm tra băng linh kiện, băng phủ Cover Tape & khóa Feeder",
     svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><circle cx="54" cy="52" r="22" fill="none" stroke="#38bdf8" stroke-width="2.5"/><circle cx="54" cy="52" r="8" fill="#1e293b" stroke="#94a3b8"/><rect x="86" y="42" width="68" height="16" rx="3" fill="#131a26" stroke="#eab308"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">FEEDER &amp; TAPE</text></svg>`
   },
+  reflow_profile: {
+    img: "./fix-steps/step-reflow-profile.jpg",
+    caption: "Bước thao tác: Đo profile nhiệt, chỉnh các zone & tốc độ băng tải lò",
+    svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><line x1="20" y1="76" x2="164" y2="76" stroke="#475569"/><line x1="20" y1="24" x2="20" y2="76" stroke="#475569"/><polyline points="22,72 52,52 92,48 118,28 134,36 162,68" fill="none" stroke="#f97316" stroke-width="2.5"/><line x1="20" y1="42" x2="164" y2="42" stroke="#38bdf8" stroke-dasharray="3 3"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">REFLOW PROFILE</text></svg>`
+  },
   verify_test: {
     img: "./fix-steps/step-verify-test.jpg",
     caption: "Bước thao tác: Chạy thử kiểm tra lại thông số / chất lượng mối hàn",
     svg: `<svg viewBox="0 0 180 90"><rect width="180" height="90" fill="#09111e"/><rect x="24" y="26" width="132" height="48" rx="6" fill="#131a26" stroke="#22c55e"/><polyline points="36,58 64,42 92,48 124,34 144,38" fill="none" stroke="#22c55e" stroke-width="2"/><text x="10" y="16" fill="#93c5fd" font-size="9" font-weight="bold">VERIFY &amp; TEST</text></svg>`
   }
 };
+
+// Lọc mọi dữ liệu động (AI, người dùng, localStorage) trước khi chèn vào HTML
+function escapeHtml(value) {
+  const map = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value == null ? "" : value).replace(/[&<>"']/g, ch => map[ch]);
+}
+
+function stepCaption(key) {
+  const byLang = STEP_CAPTIONS[state.lang];
+  return (byLang && byLang[key]) || STEP_PHOTO_BANK[key].caption;
+}
 
 function pickStepMedia(stepText) {
   const s = String(stepText || "").toLowerCase();
@@ -437,21 +524,23 @@ function pickStepMedia(stepText) {
 
   const customMap = (typeof state !== "undefined" && state.stepFixPhotos) ? state.stepFixPhotos : {};
   const media = STEP_PHOTO_BANK[key];
-  return { key, src: customMap[key] || media.img, caption: media.caption, svg: media.svg };
+  return { key, src: customMap[key] || media.img, caption: stepCaption(key), svg: media.svg };
 }
 
-function openStepImageModal(stepIndex, key, lineEsc) {
-  const m = STEP_PHOTO_BANK[key] || STEP_PHOTO_BANK.verify_test;
+function openStepImageModal(stepIndex, key, line) {
+  const safeKey = Object.prototype.hasOwnProperty.call(STEP_PHOTO_BANK, key) ? key : "verify_test";
+  const m = STEP_PHOTO_BANK[safeKey];
+  const caption = stepCaption(safeKey);
   const customMap = (state && state.stepFixPhotos) ? state.stepFixPhotos : {};
   const src = customMap[key] || m.img;
-  document.getElementById("stepImgTitle").textContent = `Bước #${stepIndex + 1} · Minh họa thao tác`;
+  document.getElementById("stepImgTitle").textContent = aiT().stepTitle(stepIndex + 1);
   document.getElementById("stepImgBody").innerHTML = `
-    <div style="font-size:13px;color:#f8fafc;font-weight:600">${decodeURIComponent(lineEsc || "")}</div>
+    <div style="font-size:13px;color:#f8fafc;font-weight:600">${escapeHtml(line)}</div>
     <div style="margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid #263349;background:#09111e;position:relative">
-      <img src="${src}" alt="${m.caption}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" style="width:100%;max-height:240px;object-fit:contain;display:block">
+      <img src="${escapeHtml(src)}" alt="${caption}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'" style="width:100%;max-height:240px;object-fit:contain;display:block">
       <div style="width:100%;height:150px">${m.svg}</div>
     </div>
-    <div class="muted" style="margin-top:8px">${m.caption}</div>
+    <div class="muted" style="margin-top:8px">${caption}</div>
   `;
   document.getElementById("modStepImg").classList.add("on");
 }
@@ -465,13 +554,12 @@ function renderStepByStepAiReply(rawText) {
   if (lines.length >= 2) {
     return lines.map((line, idx) => {
       const m = pickStepMedia(line);
-      const safeLine = encodeURIComponent(line);
       return `
         <div class="step-card">
           <div class="step-head"><b>#${idx + 1}</b> ${formatChatHtml(line)}</div>
           <div class="step-media">
-            <div class="step-thumb" onclick="openStepImageModal(${idx}, '${m.key}', '${safeLine}')" title="Bấm để phóng to">
-              <img src="${m.src}" alt="${m.caption}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+            <div class="step-thumb" data-step="${idx}" data-key="${m.key}" data-line="${escapeHtml(line)}" title="Bấm để phóng to">
+              <img src="${escapeHtml(m.src)}" alt="${m.caption}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
               <div>${m.svg}</div>
             </div>
             <div class="step-cap">${m.caption}</div>
@@ -652,7 +740,7 @@ function getDefectIllustrationSVG(code) {
     "RFL-01":`<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><polyline points="24,96 64,74 104,70 136,42 162,78 214,96" fill="none" stroke="#22c55e" stroke-width="2"/><polyline points="24,96 64,78 104,76 136,64 162,86 214,98" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">REFLOW ZONE TEMP DROP</text></svg>`,
     "AOI-01":`<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="74" y="46" width="92" height="44" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/><rect x="82" y="54" width="76" height="28" rx="3" fill="#334155" stroke="#22c55e"/><text x="12" y="18" fill="#93c5fd" font-size="10" font-weight="bold">AOI FALSE CALL WINDOW</text></svg>`
   };
-  return map[code] || `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="24" y="34" width="192" height="68" rx="6" fill="#131a26" stroke="#38bdf8"/><text x="120" y="66" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">${code}</text><text x="120" y="84" text-anchor="middle" fill="#94a3b8" font-size="10">SMT DIAGNOSTIC DIAGRAM</text></svg>`;
+  return map[code] || `<svg viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="130" fill="#09111e"/><rect x="24" y="34" width="192" height="68" rx="6" fill="#131a26" stroke="#38bdf8"/><text x="120" y="66" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">${escapeHtml(code)}</text><text x="120" y="84" text-anchor="middle" fill="#94a3b8" font-size="10">SMT DIAGNOSTIC DIAGRAM</text></svg>`;
 }
 
 const CATALOG = {
@@ -731,7 +819,14 @@ function loadState() {
 }
 
 function saveState() {
-  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  const write = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); return true; } catch (e) { return false; } };
+  if (write()) return;
+  // Hết dung lượng: bỏ dần ảnh cũ trong chat để ghi chú, nhật ký, tài khoản vẫn lưu được
+  for (const m of state.chatHistory) {
+    if (!m.img) continue;
+    m.img = "";
+    if (write()) return;
+  }
 }
 
 function t() { return I18N[state.lang] || I18N.vi; }
@@ -818,6 +913,7 @@ function applyLanguageUI() {
   calcReel();
   renderProTools();
   renderLogs();
+  applyAiLanguageUI();
 }
 
 function getTemplatesForStage(stage) {
@@ -901,7 +997,7 @@ function saveDefaultMachine() {
 function renderCatChips() {
   const cats = ["ALL", ...new Set(currentErrors.map(e => e.cat))];
   document.getElementById("catChips").innerHTML = cats.map(c =>
-    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${c}">${c === "ALL" ? t().allGroups : c}</button>`
+    `<button class="chip ${activeCat === c ? "on" : ""}" data-cat="${escapeHtml(c)}">${c === "ALL" ? t().allGroups : escapeHtml(c)}</button>`
   ).join("");
 }
 
@@ -942,22 +1038,22 @@ function renderErrorList(proOk) {
     const locked = e.pro && !proOk;
     const isBm = !!state.bookmarks[e.id];
     return `
-      <div class="item" data-eid="${e.id}">
+      <div class="item" data-eid="${escapeHtml(e.id)}">
         <div class="item-flex">
           <div class="item-thumb" title="${tr.illusCaption}">${getDefectIllustrationSVG(e.tplCode || e.code)}</div>
           <div style="flex:1;min-width:0">
             <div class="row">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                <span class="code">${e.code}</span>
-                <span class="muted">${e.cat}</span>
+                <span class="code">${escapeHtml(e.code)}</span>
+                <span class="muted">${escapeHtml(e.cat)}</span>
               </div>
               <div style="display:flex;align-items:center;gap:5px">
                 ${isBm ? `<span class="tag bm">${tr.savedTag}</span>` : ""}
                 ${locked ? `<span class="tag lock">${tr.lockTag}</span>` : `<span class="tag free">${tr.openTag}</span>`}
               </div>
             </div>
-            <div class="ititle">${e.title}</div>
-            <div class="isub">${locked ? tr.lockSub : `${tr.causePrefix}: ${e.causes[0]}`}</div>
+            <div class="ititle">${escapeHtml(e.title)}</div>
+            <div class="isub">${locked ? tr.lockSub : `${tr.causePrefix}: ${escapeHtml(e.causes[0])}`}</div>
           </div>
         </div>
       </div>
@@ -985,23 +1081,27 @@ function openDetail(id) {
   const note = state.notes[e.id] || "";
   document.getElementById("mdTitle").textContent = `${e.code} · ${e.brand} ${e.model}`;
   document.getElementById("mdBody").innerHTML = `
-    <div style="font-weight:700;color:#f8fafc;font-size:14px">${e.title}</div>
+    <div style="font-weight:700;color:#f8fafc;font-size:14px">${escapeHtml(e.title)}</div>
     <div class="detail-illus">${getDefectIllustrationSVG(e.tplCode || e.code)}</div>
-    <div class="kv"><div class="kvt">${t().causePrefix}</div><ul class="list">${e.causes.map(c => `<li>${c}</li>`).join("")}</ul></div>
-    <div class="kv"><div class="kvt">Fix</div><ol class="list">${e.fixes.map(f => `<li>${f}</li>`).join("")}</ol></div>
-    <div class="kv"><div class="kvt">Deep Note</div><div style="font-size:13px;color:#cbd5e1">${e.deep}</div></div>
+    <div class="kv"><div class="kvt">${t().causePrefix}</div><ul class="list">${e.causes.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul></div>
+    <div class="kv"><div class="kvt">Fix</div><ol class="list">${e.fixes.map(f => `<li>${escapeHtml(f)}</li>`).join("")}</ol></div>
+    <div class="kv"><div class="kvt">Deep Note</div><div style="font-size:13px;color:#cbd5e1">${escapeHtml(e.deep)}</div></div>
     <div class="kv">
-      <textarea class="txt" id="mdNoteInp">${note}</textarea>
+      <textarea class="txt" id="mdNoteInp">${escapeHtml(note)}</textarea>
       <div class="row" style="margin-top:8px">
-        <button class="btn sm ${isBm ? "amb" : ""}" onclick="toggleBm('${e.id}')">${isBm ? "★" : "☆"}</button>
+        <button class="btn sm ${isBm ? "amb" : ""}" data-act="bm">${isBm ? "★" : "☆"}</button>
         <div style="display:flex;gap:6px">
-          <button class="btn sm pri" onclick="askAiFromError('${e.id}')">💬 ${t().navAi}</button>
-          <button class="btn sm" onclick="sendErrToLog('${e.id}')">+ ${t().navLog}</button>
-          <button class="btn sm grn" onclick="saveErrNote('${e.id}')">OK</button>
+          <button class="btn sm pri" data-act="ai">💬 ${t().navAi}</button>
+          <button class="btn sm" data-act="log">+ ${t().navLog}</button>
+          <button class="btn sm grn" data-act="note">OK</button>
         </div>
       </div>
     </div>
   `;
+  const actions = { bm: toggleBm, ai: askAiFromError, log: sendErrToLog, note: saveErrNote };
+  document.querySelectorAll("#mdBody [data-act]").forEach(btn => {
+    btn.addEventListener("click", () => actions[btn.dataset.act](e.id));
+  });
   document.getElementById("modDetail").classList.add("on");
 }
 
@@ -1081,227 +1181,777 @@ function formatChatHtml(raw) {
     .replace(/\n/g, "<br>");
 }
 
-function renderChat(typing = false) {
-  const box = document.getElementById("chatBox");
-  if (!box) return;
-  const welcome = { role: "ai", text: t().chatWelcome(state.brand, state.model), time: "" };
-  const msgs = state.chatHistory.length ? state.chatHistory : [welcome];
-  box.innerHTML = msgs.map(m => {
-    const isUser = m.role === "user";
-    const meta = isUser ? `Bạn ${m.time ? "· " + m.time : ""}` : `SMT AI (${m.machine || state.brand + " " + state.model}) ${m.time ? "· " + m.time : ""}`;
-    const bodyHtml = isUser ? `<div>${formatChatHtml(m.text)}</div>` : renderStepByStepAiReply(m.text);
-    return `
-      <div class="msg ${isUser ? "user" : "ai"}">
-        <div class="msg-meta">${meta}</div>
-        ${bodyHtml}
-        ${m.img ? `<img class="msg-img" src="${m.img}" alt="Attachment">` : ""}
-      </div>
-    `;
-  }).join("") + (typing ? `<div class="msg ai"><div class="msg-meta">SMT AI</div><div class="muted">Đang phân tích ảnh &amp; lập các bước xử lý...</div></div>` : "");
-  box.scrollTop = box.scrollHeight;
-}
-
-function resetChat() {
-  state.chatHistory = [];
-  saveState();
-  clearAiImage();
-  renderChat();
-}
-
-function triggerAiPhoto(useCamera) {
-  const inp = document.getElementById("aiImage");
-  if (!inp) return;
-  if (useCamera) inp.setAttribute("capture", "environment"); else inp.removeAttribute("capture");
-  inp.value = ""; inp.click();
-}
-
-function analyzeImageVisualFeatures(ctx, w, h) {
-  const imgData = ctx.getImageData(0, 0, w, h).data;
-  let darkPx = 0, uiBlueGreyPx = 0, beigeFramePx = 0, greenMaskPx = 0, total = w * h;
-  for (let i = 0; i < imgData.length; i += 4) {
-    const r = imgData[i], g = imgData[i + 1], b = imgData[i + 2];
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    if (lum < 55) darkPx++;
-    if (b > r + 10 && b >= g - 5 && lum > 95 && lum < 235) uiBlueGreyPx++;
-    if (r > 155 && g > 145 && b > 125 && Math.abs(r - g) < 22) beigeFramePx++;
-    if (g > r * 1.25 && g > b * 1.25 && g > 40 && r < 140) greenMaskPx++;
+/* ===================== CHỤP ẢNH & CHẨN ĐOÁN AI ===================== */
+const AI_I18N = {
+  vi: {
+    you:"Bạn",photoOnly:"[Gửi ảnh lỗi cần chẩn đoán]",
+    camTitle:"Chụp ảnh",pickTitle:"Chọn ảnh từ máy",
+    tip:"Mẹo: chụp cách mối hàn 5–15 cm, chạm màn hình để lấy nét, đủ sáng, tránh lóa.",
+    retake:"📷 Chụp lại",retry:"↻ Thử lại",cancel:"Hủy",
+    compressing:"Đang nén và xoay ảnh…",uploading:"Đang gửi ảnh tới AI…",sending:"Đang gửi câu hỏi tới AI…",analyzing:"AI đang phân tích…",
+    busy:"Đang xử lý, vui lòng đợi lượt hiện tại xong.",
+    warn:{dark:"Ảnh thiếu sáng",bright:"Ảnh bị cháy sáng",blur:"Ảnh có thể bị mờ",small:"Ảnh độ phân giải thấp"},
+    warnAdvice:"Nên chụp lại để AI kết luận chính xác hơn.",
+    heicRaw:"Ảnh HEIC: sẽ gửi nguyên bản, trình duyệt này không xem trước được.",
+    verdict:{defect_found:"Phát hiện lỗi",no_visible_defect:"Chưa thấy lỗi trên ảnh",inconclusive:"Chưa đủ cơ sở kết luận",retake_required:"Cần chụp lại",answer:"Tư vấn kỹ thuật"},
+    stage:{post_print:"Sau in kem hàn",post_placement:"Sau gắn linh kiện",post_reflow:"Sau lò reflow"},
+    quality:{limited:"Ảnh còn hạn chế",unusable:"Ảnh chưa đủ rõ để kết luận"},
+    issues:{blurry:"Mờ",too_dark:"Thiếu sáng",overexposed:"Cháy sáng",glare:"Lóa",too_far:"Quá xa",obstructed:"Bị che",not_smt:"Không phải ảnh SMT"},
+    severity:{critical:"Nghiêm trọng",major:"Lỗi lớn",minor:"Lỗi nhẹ"},
+    confidence:"Độ tin cậy",conf:{high:"Cao",medium:"Trung bình",low:"Thấp"},
+    location:"Vùng nghi ngờ",evidence:"Dấu hiệu trên ảnh",causes:"Nguyên nhân gốc rễ",check:"Cách kiểm tra",
+    actions:"Hướng xử lý từng bước",steps:"Các bước nên làm",followUp:"Cần bổ sung",screenText:"Nội dung đọc từ màn hình",
+    process:{printer:"Máy in kem hàn",mounter:"Máy gắp chip",reflow:"Lò hàn reflow",material:"Vật liệu",design:"Thiết kế PCB",handling:"Thao tác",machine:"Thiết bị"},
+    disclaimer:"AI chỉ đưa ra gợi ý. Kỹ sư cần xác nhận theo IPC-A-610 và tiêu chuẩn nhà máy trước khi xử lý.",
+    photoTitle:"Ảnh & vùng nghi ngờ lỗi",photoHint:"Chạm vào ảnh để phóng to / thu nhỏ.",
+    stepTitle:n=>`Bước #${n} · Minh họa thao tác`,
+    errTitle:"Chưa chẩn đoán được",errCode:"Mã lỗi",
+    errors:{
+      OFFLINE:"Thiết bị đang mất mạng. Kiểm tra Wi-Fi/4G rồi bấm Thử lại.",
+      NETWORK:"Không kết nối được máy chủ AI. Có thể mạng yếu hoặc địa chỉ máy chủ chưa đúng.",
+      TIMEOUT:"Quá thời gian chờ. Mạng đang yếu hoặc AI phản hồi chậm, hãy thử lại.",
+      CANCELLED:"Bạn đã hủy lượt chẩn đoán này.",
+      IMAGE_TOO_LARGE:"Ảnh vượt quá dung lượng máy chủ cho phép. Hãy chụp lại hoặc chọn ảnh khác.",
+      BAD_IMAGE:"AI không đọc được ảnh này. Hãy chụp lại hoặc chọn ảnh JPG/PNG.",
+      DECODE_FAILED:"Trình duyệt không mở được ảnh này. Hãy chụp lại hoặc chọn ảnh JPG/PNG.",
+      NOT_IMAGE:"Tệp đã chọn không phải là ảnh.",
+      HEIC_TOO_LARGE:"Ảnh HEIC quá lớn và trình duyệt không chuyển đổi được. Trên iPhone chọn Cài đặt → Camera → Định dạng → Tương thích nhất, hoặc gửi ảnh chụp màn hình.",
+      FILE_TOO_LARGE:"Tệp ảnh quá lớn. Hãy chọn ảnh dưới 60 MB.",
+      BAD_REQUEST:"Dữ liệu gửi đi không hợp lệ. Hãy tải lại trang và thử lại.",
+      RATE_LIMITED:"Bạn gửi quá nhanh. Đợi khoảng 1 phút rồi thử lại.",
+      AI_QUOTA:"AI đã hết hạn mức tạm thời. Thử lại sau ít phút hoặc báo quản trị viên.",
+      AI_BUSY:"Dịch vụ AI đang quá tải. Thử lại sau ít phút.",
+      AI_TIMEOUT:"AI phân tích quá lâu. Hãy thử lại.",
+      AI_BAD_OUTPUT:"AI trả về dữ liệu sai định dạng. Hãy thử lại.",
+      AI_BLOCKED:"AI từ chối xử lý nội dung này. Hãy chụp đúng khu vực lỗi SMT.",
+      AI_ERROR:"AI báo lỗi khi xử lý yêu cầu. Thử lại hoặc báo quản trị viên.",
+      CONFIG:"Máy chủ AI chưa cấu hình đúng (khóa API, model hoặc tên miền). Báo quản trị viên.",
+      ORIGIN_DENIED:"Máy chủ AI chưa cho phép tên miền của trang web này. Báo quản trị viên.",
+      NOT_CONFIGURED:"Trang web chưa được khai báo địa chỉ máy chủ AI (AI_API_URL). Báo quản trị viên.",
+      NOT_FOUND:"Không tìm thấy API chẩn đoán trên máy chủ. Kiểm tra lại AI_API_URL.",
+      SERVER:"Máy chủ AI gặp sự cố. Hãy thử lại."
+    }
+  },
+  en: {
+    you:"You",photoOnly:"[Defect photo sent for diagnosis]",
+    camTitle:"Take photo",pickTitle:"Choose photo",
+    tip:"Tip: shoot 5–15 cm from the joint, tap to focus, use good light and avoid glare.",
+    retake:"📷 Retake",retry:"↻ Retry",cancel:"Cancel",
+    compressing:"Compressing and rotating photo…",uploading:"Uploading photo to AI…",sending:"Sending question to AI…",analyzing:"AI is analysing…",
+    busy:"Still processing, please wait for the current request.",
+    warn:{dark:"Photo is too dark",bright:"Photo is overexposed",blur:"Photo may be blurry",small:"Low-resolution photo"},
+    warnAdvice:"Retake it for a more accurate diagnosis.",
+    heicRaw:"HEIC photo: it will be sent as is; this browser cannot preview it.",
+    verdict:{defect_found:"Defect found",no_visible_defect:"No visible defect",inconclusive:"Inconclusive",retake_required:"Retake required",answer:"Engineering advice"},
+    stage:{post_print:"After printing",post_placement:"After placement",post_reflow:"After reflow"},
+    quality:{limited:"Photo has limitations",unusable:"Photo is not clear enough to judge"},
+    issues:{blurry:"Blurry",too_dark:"Too dark",overexposed:"Overexposed",glare:"Glare",too_far:"Too far",obstructed:"Obstructed",not_smt:"Not an SMT photo"},
+    severity:{critical:"Critical",major:"Major",minor:"Minor"},
+    confidence:"Confidence",conf:{high:"High",medium:"Medium",low:"Low"},
+    location:"Suspect area",evidence:"Visual evidence",causes:"Root causes",check:"How to check",
+    actions:"Step-by-step fix",steps:"Recommended steps",followUp:"Still needed",screenText:"Text read from screen",
+    process:{printer:"Paste printer",mounter:"Pick & place",reflow:"Reflow oven",material:"Material",design:"PCB design",handling:"Handling",machine:"Equipment"},
+    disclaimer:"AI output is advisory. Confirm against IPC-A-610 and factory standards before acting.",
+    photoTitle:"Photo & suspect areas",photoHint:"Tap the photo to zoom in or out.",
+    stepTitle:n=>`Step #${n} · Action illustration`,
+    errTitle:"Diagnosis failed",errCode:"Error code",
+    errors:{
+      OFFLINE:"You are offline. Check Wi-Fi or mobile data, then tap Retry.",
+      NETWORK:"Cannot reach the AI server. The network may be weak or the server address wrong.",
+      TIMEOUT:"Request timed out. The network is weak or the AI is slow; please retry.",
+      CANCELLED:"You cancelled this diagnosis.",
+      IMAGE_TOO_LARGE:"The photo exceeds the server size limit. Retake it or choose another.",
+      BAD_IMAGE:"The AI could not read this photo. Retake it or use a JPG/PNG file.",
+      DECODE_FAILED:"The browser cannot open this photo. Retake it or use a JPG/PNG file.",
+      NOT_IMAGE:"The selected file is not an image.",
+      HEIC_TOO_LARGE:"This HEIC photo is too large and the browser cannot convert it. On iPhone choose Settings → Camera → Formats → Most Compatible, or send a screenshot.",
+      FILE_TOO_LARGE:"Image file is too large. Choose one under 60 MB.",
+      BAD_REQUEST:"The request was invalid. Reload the page and try again.",
+      RATE_LIMITED:"Too many requests. Wait about a minute and retry.",
+      AI_QUOTA:"AI quota is temporarily exhausted. Retry later or tell the administrator.",
+      AI_BUSY:"The AI service is overloaded. Retry in a few minutes.",
+      AI_TIMEOUT:"The AI took too long. Please retry.",
+      AI_BAD_OUTPUT:"The AI returned badly formatted data. Please retry.",
+      AI_BLOCKED:"The AI refused this content. Photograph the SMT defect area.",
+      AI_ERROR:"The AI reported an error. Retry or tell the administrator.",
+      CONFIG:"The AI server is misconfigured (API key, model or domain). Tell the administrator.",
+      ORIGIN_DENIED:"The AI server does not allow this website domain. Tell the administrator.",
+      NOT_CONFIGURED:"The AI server address (AI_API_URL) is not set on this website. Tell the administrator.",
+      NOT_FOUND:"Diagnosis API not found on the server. Check AI_API_URL.",
+      SERVER:"The AI server had a problem. Please retry."
+    }
+  },
+  zh: {
+    you:"我",photoOnly:"[发送故障照片请求诊断]",
+    camTitle:"拍照",pickTitle:"从相册选择",
+    tip:"提示：距焊点 5–15 厘米拍摄，点击屏幕对焦，光线充足并避免反光。",
+    retake:"📷 重新拍摄",retry:"↻ 重试",cancel:"取消",
+    compressing:"正在压缩并校正照片方向…",uploading:"正在上传照片给 AI…",sending:"正在把问题发送给 AI…",analyzing:"AI 正在分析…",
+    busy:"正在处理中，请等待当前请求完成。",
+    warn:{dark:"照片光线不足",bright:"照片曝光过度",blur:"照片可能模糊",small:"照片分辨率偏低"},
+    warnAdvice:"建议重新拍摄，以便 AI 判断更准确。",
+    heicRaw:"HEIC 照片：将按原文件发送，当前浏览器无法预览。",
+    verdict:{defect_found:"发现缺陷",no_visible_defect:"照片中未见缺陷",inconclusive:"依据不足，无法定论",retake_required:"需要重拍",answer:"技术建议"},
+    stage:{post_print:"印刷后",post_placement:"贴片后",post_reflow:"回流焊后"},
+    quality:{limited:"照片质量有限",unusable:"照片不够清晰，无法判断"},
+    issues:{blurry:"模糊",too_dark:"光线不足",overexposed:"过曝",glare:"反光",too_far:"距离过远",obstructed:"被遮挡",not_smt:"非 SMT 照片"},
+    severity:{critical:"致命缺陷",major:"主要缺陷",minor:"次要缺陷"},
+    confidence:"可信度",conf:{high:"高",medium:"中",low:"低"},
+    location:"可疑区域",evidence:"图像依据",causes:"根本原因",check:"确认方法",
+    actions:"分步处理对策",steps:"建议步骤",followUp:"需要补充",screenText:"屏幕读取内容",
+    process:{printer:"锡膏印刷机",mounter:"贴片机",reflow:"回流焊炉",material:"物料",design:"PCB 设计",handling:"作业操作",machine:"设备"},
+    disclaimer:"AI 结果仅供参考。处理前请按 IPC-A-610 及工厂标准确认。",
+    photoTitle:"照片与可疑区域",photoHint:"点击照片可放大或缩小。",
+    stepTitle:n=>`步骤 #${n} · 操作示意`,
+    errTitle:"诊断未完成",errCode:"错误代码",
+    errors:{
+      OFFLINE:"设备当前没有网络。请检查 Wi-Fi 或移动数据后点击重试。",
+      NETWORK:"无法连接 AI 服务器。可能是网络较弱或服务器地址不正确。",
+      TIMEOUT:"请求超时。网络较弱或 AI 响应缓慢，请重试。",
+      CANCELLED:"您已取消本次诊断。",
+      IMAGE_TOO_LARGE:"照片超过服务器大小限制。请重拍或选择其他照片。",
+      BAD_IMAGE:"AI 无法读取这张照片。请重拍或使用 JPG/PNG 图片。",
+      DECODE_FAILED:"浏览器无法打开这张照片。请重拍或使用 JPG/PNG 图片。",
+      NOT_IMAGE:"所选文件不是图片。",
+      HEIC_TOO_LARGE:"HEIC 照片过大且浏览器无法转换。iPhone 请选择 设置 → 相机 → 格式 → 兼容性最佳，或发送截图。",
+      FILE_TOO_LARGE:"图片文件过大，请选择 60 MB 以下的图片。",
+      BAD_REQUEST:"发送的数据无效。请刷新页面后重试。",
+      RATE_LIMITED:"请求过于频繁。请等待约 1 分钟后重试。",
+      AI_QUOTA:"AI 配额暂时用尽。请稍后重试或联系管理员。",
+      AI_BUSY:"AI 服务繁忙。请几分钟后重试。",
+      AI_TIMEOUT:"AI 分析时间过长，请重试。",
+      AI_BAD_OUTPUT:"AI 返回的数据格式错误，请重试。",
+      AI_BLOCKED:"AI 拒绝处理该内容。请拍摄 SMT 缺陷部位。",
+      AI_ERROR:"AI 处理请求时出错。请重试或联系管理员。",
+      CONFIG:"AI 服务器配置不正确（API 密钥、模型或域名）。请联系管理员。",
+      ORIGIN_DENIED:"AI 服务器未允许本网站域名。请联系管理员。",
+      NOT_CONFIGURED:"网站尚未设置 AI 服务器地址 (AI_API_URL)。请联系管理员。",
+      NOT_FOUND:"服务器上找不到诊断接口。请检查 AI_API_URL。",
+      SERVER:"AI 服务器出现故障，请重试。"
+    }
+  },
+  ko: {
+    you:"나",photoOnly:"[진단할 불량 사진 전송]",
+    camTitle:"사진 촬영",pickTitle:"사진 선택",
+    tip:"팁: 솔더 접합부에서 5–15cm 거리, 화면을 눌러 초점을 맞추고 밝게, 반사 없이 촬영하세요.",
+    retake:"📷 다시 촬영",retry:"↻ 다시 시도",cancel:"취소",
+    compressing:"사진 압축 및 방향 보정 중…",uploading:"AI로 사진 전송 중…",sending:"AI로 질문 전송 중…",analyzing:"AI 분석 중…",
+    busy:"처리 중입니다. 현재 요청이 끝날 때까지 기다려 주세요.",
+    warn:{dark:"사진이 너무 어둡습니다",bright:"사진이 과다 노출되었습니다",blur:"사진이 흐릴 수 있습니다",small:"사진 해상도가 낮습니다"},
+    warnAdvice:"더 정확한 진단을 위해 다시 촬영하는 것이 좋습니다.",
+    heicRaw:"HEIC 사진: 원본 그대로 전송되며 이 브라우저에서는 미리 볼 수 없습니다.",
+    verdict:{defect_found:"불량 발견",no_visible_defect:"사진상 불량 없음",inconclusive:"판정 근거 부족",retake_required:"재촬영 필요",answer:"기술 조언"},
+    stage:{post_print:"인쇄 후",post_placement:"실장 후",post_reflow:"리플로우 후"},
+    quality:{limited:"사진 품질에 제한이 있습니다",unusable:"사진이 선명하지 않아 판정할 수 없습니다"},
+    issues:{blurry:"흐림",too_dark:"어두움",overexposed:"과다 노출",glare:"반사광",too_far:"너무 멂",obstructed:"가려짐",not_smt:"SMT 사진 아님"},
+    severity:{critical:"치명 불량",major:"중대 불량",minor:"경미 불량"},
+    confidence:"신뢰도",conf:{high:"높음",medium:"보통",low:"낮음"},
+    location:"의심 부위",evidence:"사진상 근거",causes:"근본 원인",check:"확인 방법",
+    actions:"단계별 조치",steps:"권장 단계",followUp:"추가 필요 자료",screenText:"화면에서 읽은 내용",
+    process:{printer:"솔더 프린터",mounter:"칩 마운터",reflow:"리플로우 오븐",material:"자재",design:"PCB 설계",handling:"작업 취급",machine:"설비"},
+    disclaimer:"AI 결과는 참고용입니다. 조치 전에 IPC-A-610 및 공장 기준으로 확인하세요.",
+    photoTitle:"사진 및 의심 부위",photoHint:"사진을 누르면 확대/축소됩니다.",
+    stepTitle:n=>`단계 #${n} · 작업 그림`,
+    errTitle:"진단하지 못했습니다",errCode:"오류 코드",
+    errors:{
+      OFFLINE:"오프라인 상태입니다. Wi-Fi 또는 모바일 데이터를 확인한 뒤 다시 시도하세요.",
+      NETWORK:"AI 서버에 연결할 수 없습니다. 네트워크가 약하거나 서버 주소가 잘못되었을 수 있습니다.",
+      TIMEOUT:"요청 시간이 초과되었습니다. 네트워크가 약하거나 AI 응답이 느립니다. 다시 시도하세요.",
+      CANCELLED:"이번 진단을 취소했습니다.",
+      IMAGE_TOO_LARGE:"사진이 서버 용량 제한을 초과했습니다. 다시 촬영하거나 다른 사진을 선택하세요.",
+      BAD_IMAGE:"AI가 이 사진을 읽을 수 없습니다. 다시 촬영하거나 JPG/PNG 파일을 사용하세요.",
+      DECODE_FAILED:"브라우저에서 이 사진을 열 수 없습니다. 다시 촬영하거나 JPG/PNG 파일을 사용하세요.",
+      NOT_IMAGE:"선택한 파일은 이미지가 아닙니다.",
+      HEIC_TOO_LARGE:"HEIC 사진이 너무 크고 브라우저에서 변환할 수 없습니다. iPhone에서 설정 → 카메라 → 포맷 → 높은 호환성을 선택하거나 스크린샷을 보내세요.",
+      FILE_TOO_LARGE:"이미지 파일이 너무 큽니다. 60MB 이하를 선택하세요.",
+      BAD_REQUEST:"전송 데이터가 올바르지 않습니다. 페이지를 새로고침한 뒤 다시 시도하세요.",
+      RATE_LIMITED:"요청이 너무 잦습니다. 약 1분 후 다시 시도하세요.",
+      AI_QUOTA:"AI 사용 한도가 일시적으로 소진되었습니다. 잠시 후 다시 시도하거나 관리자에게 알리세요.",
+      AI_BUSY:"AI 서비스가 혼잡합니다. 몇 분 후 다시 시도하세요.",
+      AI_TIMEOUT:"AI 분석이 너무 오래 걸립니다. 다시 시도하세요.",
+      AI_BAD_OUTPUT:"AI가 잘못된 형식의 데이터를 반환했습니다. 다시 시도하세요.",
+      AI_BLOCKED:"AI가 이 내용의 처리를 거부했습니다. SMT 불량 부위를 촬영하세요.",
+      AI_ERROR:"AI 처리 중 오류가 발생했습니다. 다시 시도하거나 관리자에게 알리세요.",
+      CONFIG:"AI 서버 설정이 올바르지 않습니다(API 키, 모델 또는 도메인). 관리자에게 알리세요.",
+      ORIGIN_DENIED:"AI 서버가 이 웹사이트 도메인을 허용하지 않습니다. 관리자에게 알리세요.",
+      NOT_CONFIGURED:"웹사이트에 AI 서버 주소(AI_API_URL)가 설정되지 않았습니다. 관리자에게 알리세요.",
+      NOT_FOUND:"서버에서 진단 API를 찾을 수 없습니다. AI_API_URL을 확인하세요.",
+      SERVER:"AI 서버에 문제가 발생했습니다. 다시 시도하세요."
+    }
   }
-  const isScreen = (uiBlueGreyPx / total) > 0.12 || ((beigeFramePx / total) > 0.18 && (greenMaskPx / total) < 0.08) || (darkPx / total > 0.45);
-  const visualType = isScreen ? "machine_screen" : ((greenMaskPx / total) > 0.12 ? "pcb_solder" : "defect_photo");
-  const hints = {
-    vi: visualType === "machine_screen" ? "Màn hình cảnh báo máy (HMI)" : "Ảnh chi tiết lỗi SMT",
-    en: visualType === "machine_screen" ? "Machine HMI alarm screen" : "SMT defect photo",
-    zh: visualType === "machine_screen" ? "设备报警屏幕 (HMI)" : "SMT 缺陷照片",
-    ko: visualType === "machine_screen" ? "설비 알람 화면 (HMI)" : "SMT 불량 사진"
-  };
-  return { visualType, hintText: hints[state.lang] || hints.vi };
+};
+
+const STEP_CAPTIONS = {
+  en:{nozzle_clean:"Action: remove and clean the nozzle, clear the bore",oring_filter:"Action: check O-ring, vacuum filter and air lines",stencil_wipe:"Action: check squeegee and support pins, wipe stencil underside",vision_camera:"Action: clean camera glass, adjust lighting and library",feeder_check:"Action: check carrier tape, cover tape and feeder latch",reflow_profile:"Action: measure the thermal profile, adjust zones and conveyor",verify_test:"Action: run a test and verify parameters and joint quality"},
+  zh:{nozzle_clean:"操作：拆下并清洁吸嘴，疏通吸嘴孔",oring_filter:"操作：检查 O 型圈、真空滤芯和气路",stencil_wipe:"操作：检查刮刀与支撑针，擦拭钢网底面",vision_camera:"操作：清洁相机镜片，调整光源与元件库",feeder_check:"操作：检查载带、盖带和飞达卡扣",reflow_profile:"操作：实测炉温曲线，调整温区与链速",verify_test:"操作：试运行并复核参数与焊点质量"},
+  ko:{nozzle_clean:"작업: 노즐 분리·세척 및 구멍 관통",oring_filter:"작업: O-ring, 진공 필터, 공압 라인 점검",stencil_wipe:"작업: 스퀴지·서포트 핀 점검, 스텐실 하면 클리닝",vision_camera:"작업: 카메라 유리 세척, 조명·라이브러리 조정",feeder_check:"작업: 캐리어 테이프, 커버 테이프, 피더 록 점검",reflow_profile:"작업: 온도 프로파일 측정, 존·컨베이어 조정",verify_test:"작업: 시험 가동 후 파라미터·솔더 품질 재확인"}
+};
+
+const AI_IMG = {
+  plan: [[1600, 0.82], [1600, 0.8], [1440, 0.8], [1280, 0.8], [1024, 0.8]],
+  maxBytes: 1500000,
+  hardMaxBytes: 3000000,
+  thumbSide: 640,
+  thumbQuality: 0.68,
+  fileMaxBytes: 60 * 1024 * 1024
+};
+
+let aiPhoto = null;
+let aiPhotoError = "";
+let aiPhotoJob = 0;
+let aiPreparing = false;
+let aiRequest = null;
+let aiStatusTimer = null;
+const aiPhotoCache = new Map();
+const aiRetryCache = new Map();
+
+function aiT() { return AI_I18N[state.lang] || AI_I18N.vi; }
+function hasKey(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+function aiFail(code) { const err = new Error(code); err.code = code; return err; }
+function newMsgId() { return `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`; }
+function nowTime() { const n = new Date(); return `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`; }
+function dataUrlBytes(url) { return Math.floor((url.length - url.indexOf(",") - 1) * 3 / 4); }
+
+/* ---------- Xử lý ảnh: xoay theo EXIF, thu nhỏ, nén ---------- */
+function loadImageSource(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(aiFail("DECODE_FAILED"));
+    img.src = src;
+  });
 }
 
-function buildEnhancedCenterCrop(img, srcW, srcH) {
-  const cw = Math.max(1, Math.round(srcW * 0.68));
-  const ch = Math.max(1, Math.round(srcH * 0.68));
-  const cx = Math.max(0, Math.round((srcW - cw) / 2));
-  const cy = Math.max(0, Math.round((srcH - ch) / 2));
-  const outW = Math.min(1280, Math.max(720, cw));
-  const outH = Math.max(1, Math.round((outW / cw) * ch));
-  const zCanvas = document.createElement("canvas");
-  zCanvas.width = outW; zCanvas.height = outH;
-  const zCtx = zCanvas.getContext("2d");
-  zCtx.filter = "contrast(1.24) brightness(0.97) saturate(1.08)";
-  zCtx.drawImage(img, cx, cy, cw, ch, 0, 0, outW, outH);
-  return zCanvas.toDataURL("image/jpeg", 0.9);
+function renderCanvas(source, sw, sh, w, h) {
+  const canvas = document.createElement("canvas");
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw aiFail("DECODE_FAILED");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(source, 0, 0, sw, sh, 0, 0, w, h);
+  return canvas;
 }
 
-function compressAiImage(file, maxSide = 1280, quality = 0.85) {
+function releaseCanvas(canvas) {
+  if (canvas instanceof HTMLCanvasElement) { canvas.width = 0; canvas.height = 0; }
+}
+
+// Trình duyệt hiện đại tự xoay <img> theo EXIF khi vẽ lên canvas, nên không xoay thủ công (tránh xoay 2 lần)
+function drawScaled(source, sw, sh, maxSide) {
+  const scale = Math.min(1, maxSide / Math.max(sw, sh));
+  const tw = Math.max(1, Math.round(sw * scale));
+  const th = Math.max(1, Math.round(sh * scale));
+  let current = source, cw = sw, ch = sh;
+  // Thu nhỏ nhiều bước để giữ chi tiết mối hàn; giới hạn canvas trung gian cho iPhone
+  while (cw > tw * 2) {
+    const nw = Math.max(tw, Math.min(Math.floor(cw / 2), 4096));
+    const nh = Math.max(1, Math.round(ch * nw / cw));
+    const step = renderCanvas(current, cw, ch, nw, nh);
+    if (current !== source) releaseCanvas(current);
+    current = step; cw = nw; ch = nh;
+  }
+  const out = renderCanvas(current, cw, ch, tw, th);
+  if (current !== source) releaseCanvas(current);
+  return out;
+}
+
+// Cảnh báo sớm ảnh tối / cháy sáng / mờ (chỉ cảnh báo, AI mới là bước quyết định)
+function inspectPhotoQuality(canvas, originalW, originalH) {
+  const scale = Math.min(1, 1024 / Math.max(canvas.width, canvas.height));
+  const w = Math.max(16, Math.round(canvas.width * scale));
+  const h = Math.max(16, Math.round(canvas.height * scale));
+  const small = renderCanvas(canvas, canvas.width, canvas.height, w, h);
+  const rgba = small.getContext("2d").getImageData(0, 0, w, h).data;
+  releaseCanvas(small);
+  const gray = new Float32Array(w * h);
+  const histogram = new Uint32Array(256);
+  let sum = 0;
+  for (let p = 0, i = 0; p < gray.length; p++, i += 4) {
+    const v = 0.299 * rgba[i] + 0.587 * rgba[i + 1] + 0.114 * rgba[i + 2];
+    gray[p] = v; sum += v; histogram[Math.min(255, Math.round(v))]++;
+  }
+  const mean = sum / gray.length;
+  let p95 = 255, acc = 0;
+  for (let v = 0; v < 256; v++) { acc += histogram[v]; if (acc >= gray.length * 0.95) { p95 = v; break; } }
+
+  // Độ nét: phương sai Laplacian theo từng ô, lấy trung bình các ô nét nhất
+  const scores = [];
+  for (let by = 0; by < 8; by++) {
+    for (let bx = 0; bx < 8; bx++) {
+      let s = 0, s2 = 0, n = 0;
+      for (let y = Math.max(1, Math.floor(by * h / 8)); y < Math.min(h - 1, Math.floor((by + 1) * h / 8)); y++) {
+        for (let x = Math.max(1, Math.floor(bx * w / 8)); x < Math.min(w - 1, Math.floor((bx + 1) * w / 8)); x++) {
+          const c = y * w + x;
+          const lap = 4 * gray[c] - gray[c - 1] - gray[c + 1] - gray[c - w] - gray[c + w];
+          s += lap; s2 += lap * lap; n++;
+        }
+      }
+      if (n) scores.push(s2 / n - (s / n) * (s / n));
+    }
+  }
+  scores.sort((a, b) => b - a);
+  const top = scores.slice(0, 6);
+  const sharpness = top.reduce((a, b) => a + b, 0) / (top.length || 1);
+
+  const warnings = [];
+  if (mean < 55 && p95 < 130) warnings.push("dark");
+  else if (mean > 225) warnings.push("bright");
+  if (sharpness < 45) warnings.push("blur");
+  if (Math.max(originalW, originalH) < 640) warnings.push("small");
+  return warnings;
+}
+
+async function sniffHeic(file) {
+  try {
+    const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    const tag = String.fromCharCode(...head.slice(4, 12));
+    const match = /^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/.exec(tag);
+    if (!match) return "";
+    return match[1] === "mif1" || match[1] === "msf1" ? "image/heif" : "image/heic";
+  } catch (e) { return ""; }
+}
+
+function readFileBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error("File read error"));
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = () => reject(new Error("Invalid image"));
-      img.onload = () => {
-        const ratio = Math.min(1, maxSide / Math.max(img.width || 1, img.height || 1));
-        const outW = Math.max(1, Math.round(img.width * ratio));
-        const outH = Math.max(1, Math.round(img.height * ratio));
-        const canvas = document.createElement("canvas");
-        canvas.width = outW; canvas.height = outH;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, outW, outH);
-        resolve({
-          dataUrl: canvas.toDataURL("image/jpeg", quality),
-          zoomDataUrl: buildEnhancedCenterCrop(img, img.width, img.height),
-          width: outW, height: outH,
-          visual: analyzeImageVisualFeatures(ctx, outW, outH)
-        });
-      };
-      img.src = String(reader.result || "");
-    };
+    reader.onerror = () => reject(aiFail("DECODE_FAILED"));
+    reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
     reader.readAsDataURL(file);
   });
 }
 
-function clearAiImage() {
-  aiImageDataUrl = ""; aiZoomDataUrl = ""; aiImageAnalysis = null;
-  const inp = document.getElementById("aiImage");
-  if (inp) inp.value = "";
-  const wrap = document.getElementById("aiImgPreviewWrap");
-  if (wrap) wrap.style.display = "none";
-}
+async function prepareAiImage(file) {
+  if (file.size > AI_IMG.fileMaxBytes) throw aiFail("FILE_TOO_LARGE");
+  const url = URL.createObjectURL(file);
+  try {
+    let img;
+    try {
+      img = await loadImageSource(url);
+    } catch (err) {
+      // Trình duyệt không giải mã được HEIC: gửi nguyên bản (Gemini đọc được HEIC/HEIF)
+      const heicType = await sniffHeic(file);
+      if (!heicType) throw (file.type && !/^image\//i.test(file.type) ? aiFail("NOT_IMAGE") : err);
+      if (file.size > AI_IMG.hardMaxBytes) throw aiFail("HEIC_TOO_LARGE");
+      return { dataUrl: `data:${heicType};base64,${await readFileBase64(file)}`, thumb: "", width: 0, height: 0, bytes: file.size, warnings: [], heic: true };
+    }
+    const sw = img.naturalWidth, sh = img.naturalHeight;
+    if (!sw || !sh) throw aiFail("DECODE_FAILED");
 
-function buildLocalStepFallback(txt, stage, brand, model, errMsg = "") {
-  const q = String(txt || "").toLowerCase();
-  const isVisionQuery = /recognition|camera|vision|cmr|fiducial|nhận diện|thư viện|library/.test(q);
-  const isFeederQuery = /feeder|băng|tape|adr|tbl|cấp liệu/.test(q);
-  const isStencilQuery = /stencil|squeegee|dao gạt|kem|bridge|cầu/.test(q);
+    let canvas = null, side = 0, dataUrl = "";
+    for (const [maxSide, quality] of AI_IMG.plan) {
+      if (!canvas || side !== maxSide) { releaseCanvas(canvas); canvas = drawScaled(img, sw, sh, maxSide); side = maxSide; }
+      dataUrl = canvas.toDataURL("image/jpeg", quality);
+      if (dataUrl.startsWith("data:image/jpeg") && dataUrlBytes(dataUrl) <= AI_IMG.maxBytes) break;
+    }
+    if (!dataUrl.startsWith("data:image/jpeg")) throw aiFail("DECODE_FAILED");
+    if (dataUrlBytes(dataUrl) > AI_IMG.hardMaxBytes) throw aiFail("IMAGE_TOO_LARGE");
 
-  let matched = null;
-  if (isVisionQuery) matched = currentErrors.find(e => /vision|camera|nhận diện/i.test(`${e.cat} ${e.title}`));
-  else if (isFeederQuery) matched = currentErrors.find(e => /feeder|cấp liệu|băng/i.test(`${e.cat} ${e.title}`));
-  else if (isStencilQuery) matched = currentErrors.find(e => /squeegee|dao gạt|bridge|cầu|volume/i.test(`${e.cat} ${e.title}`));
-  if (!matched && q) matched = currentErrors.find(e => `${e.code} ${e.title}`.toLowerCase().includes(q.slice(0, 10)));
-  if (!matched) matched = currentErrors.find(e => /vision|camera|nhận diện/i.test(`${e.cat} ${e.title}`)) || currentErrors[0];
-
-  const note = errMsg ? ` (Dự phòng do kết nối AI: ${errMsg})` : " (Chế độ dự phòng)";
-  if (isVisionQuery) {
-    return [
-      `Chẩn đoán sơ bộ cho **${brand} ${model}** (${stage})${note}: ${matched ? matched.title : txt}.`,
-      `1. Kiểm tra linh kiện & Feeder tại vị trí báo lỗi xem có gắp lệch tâm, nghiêng, kẹt băng hoặc lật mặt không.`,
-      `2. Vệ sinh mặt kính camera nhận diện / đèn chiếu sáng và kiểm tra đầu hút Nozzle có bám bụi hoặc mòn mép không.`,
-      `3. Đối chiếu thông số kích thước linh kiện (L×W×T) và ánh sáng trong thư viện rồi chạy thử lại một chu kỳ.`
-    ].join("\n");
+    const warnings = inspectPhotoQuality(canvas, sw, sh);
+    const thumbCanvas = drawScaled(canvas, canvas.width, canvas.height, AI_IMG.thumbSide);
+    const result = {
+      dataUrl, thumb: thumbCanvas.toDataURL("image/jpeg", AI_IMG.thumbQuality),
+      width: canvas.width, height: canvas.height, bytes: dataUrlBytes(dataUrl), warnings, heic: false
+    };
+    releaseCanvas(thumbCanvas); releaseCanvas(canvas);
+    return result;
+  } finally {
+    URL.revokeObjectURL(url);
   }
-
-  return [
-    `Chẩn đoán sơ bộ cho **${brand} ${model}** (${stage})${note}: ${matched ? matched.title : (txt || "Kiểm tra cảnh báo trên màn hình")}.`,
-    `1. ${matched && matched.fixes[0] ? matched.fixes[0] : "Kiểm tra & vệ sinh trực tiếp bộ phận liên quan (Camera / Feeder / Nozzle / Stencil)."}`,
-    `2. ${matched && matched.fixes[1] ? matched.fixes[1] : "Đối chiếu thông số vận hành (áp suất khí/chân không, lực gạt/đặt, ánh sáng hoặc nhiệt độ Zone)."}`,
-    `3. Chạy thử 1 chu kỳ kiểm tra lại kết quả trước khi cho chạy liên tục.`
-  ].join("\n");
 }
 
-async function sendChatMsg() {
-  const inp = document.getElementById("aiInput");
-  const txt = inp.value.trim();
-  if (!txt && !aiImageDataUrl) return;
+// Ảnh cũ cỡ lớn trong lịch sử chat làm đầy localStorage: thu nhỏ lại một lần
+async function shrinkStoredChatImages() {
+  let changed = false;
+  for (const m of state.chatHistory) {
+    if (typeof m.img !== "string" || m.img.length <= 160000) continue;
+    try {
+      if (!m.img.startsWith("data:image/")) throw aiFail("DECODE_FAILED");
+      const img = await loadImageSource(m.img);
+      const canvas = drawScaled(img, img.naturalWidth, img.naturalHeight, AI_IMG.thumbSide);
+      m.img = canvas.toDataURL("image/jpeg", AI_IMG.thumbQuality);
+      releaseCanvas(canvas);
+    } catch (e) { m.img = ""; }
+    changed = true;
+  }
+  if (changed) { saveState(); renderChat(); }
+}
 
-  const now = new Date();
-  const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-  const attachedFull = aiImageDataUrl;
-  const attachedPrimary = aiImageDataUrl;
-  const userText = txt || "[Gửi ảnh lỗi cần chẩn đoán]";
+/* ---------- Chọn ảnh & xem trước ---------- */
+function triggerAiPhoto(useCamera) {
+  const inp = document.getElementById(useCamera ? "aiImageCam" : "aiImage");
+  if (!inp) return;
+  inp.value = ""; inp.click();
+}
 
-  state.chatHistory.push({
-    role: "user",
-    text: userText,
-    img: attachedFull || "",
-    machine: `${state.brand} ${state.model}`,
-    time: timeStr
-  });
+function paintAiPreview() {
+  const wrap = document.getElementById("aiImgPreviewWrap");
+  const img = document.getElementById("aiImgPreview");
+  const meta = document.getElementById("aiImgMeta");
+  const warn = document.getElementById("aiImgWarn");
+  const tr = aiT();
+  if (!aiPhoto && !aiPhotoError) { wrap.style.display = "none"; img.removeAttribute("src"); return; }
+  wrap.style.display = "block";
+  if (aiPhotoError) {
+    img.style.display = "none"; img.removeAttribute("src");
+    meta.textContent = "";
+    warn.textContent = `⚠ ${tr.errors[aiPhotoError]}`;
+    return;
+  }
+  if (aiPhoto.heic) {
+    img.style.display = "none"; img.removeAttribute("src");
+    meta.textContent = `HEIC · ${Math.round(aiPhoto.bytes / 1024)} KB`;
+    warn.textContent = tr.heicRaw;
+    return;
+  }
+  img.style.display = "block";
+  img.src = aiPhoto.dataUrl;
+  meta.textContent = t().photoReady(aiPhoto.width, aiPhoto.height, `${Math.round(aiPhoto.bytes / 1024)} KB`);
+  warn.textContent = aiPhoto.warnings.length ? `⚠ ${aiPhoto.warnings.map(w => tr.warn[w]).join(" · ")}. ${tr.warnAdvice}` : "";
+}
+
+async function handleAiFile(file) {
+  const job = ++aiPhotoJob;
+  aiPhoto = null; aiPhotoError = ""; aiPreparing = true;
+  paintAiPreview(); paintAiStatus();
+  try {
+    await new Promise(resolve => setTimeout(resolve, 60)); // để trạng thái kịp hiển thị trước khi xử lý ảnh nặng
+    const photo = await prepareAiImage(file);
+    if (job !== aiPhotoJob) return;
+    aiPhoto = photo;
+  } catch (err) {
+    if (job !== aiPhotoJob) return;
+    aiPhotoError = err && hasKey(AI_I18N.vi.errors, err.code) ? err.code : "DECODE_FAILED";
+  } finally {
+    if (job === aiPhotoJob) { aiPreparing = false; paintAiPreview(); paintAiStatus(); }
+  }
+}
+
+function clearAiImage() {
+  aiPhotoJob++;
+  aiPhoto = null; aiPhotoError = ""; aiPreparing = false;
+  ["aiImage", "aiImageCam"].forEach(id => { const inp = document.getElementById(id); if (inp) inp.value = ""; });
+  paintAiPreview(); paintAiStatus();
+}
+
+/* ---------- Trạng thái & gửi yêu cầu ---------- */
+function paintAiStatus() {
+  const box = document.getElementById("aiStatus");
+  const tr = aiT();
+  let text = "";
+  if (aiPreparing) text = tr.compressing;
+  else if (aiRequest) {
+    if (aiRequest.stage === "upload") {
+      text = `${aiRequest.hasImage ? tr.uploading : tr.sending}${aiRequest.progress == null ? "" : ` ${aiRequest.progress}%`}`;
+    } else {
+      text = `${tr.analyzing} ${Math.floor((Date.now() - aiRequest.sentAt) / 1000)}s`;
+    }
+  }
+  box.style.display = text ? "flex" : "none";
+  document.getElementById("aiStatusText").textContent = text;
+  document.getElementById("btnCancelAi").style.display = aiRequest ? "" : "none";
+  document.getElementById("btnRunAi").disabled = !!(aiPreparing || aiRequest);
+}
+
+function pushChat(message) {
+  state.chatHistory.push(message);
   if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
+  pruneAiCaches();
   saveState();
+  renderChat();
+}
 
+// Bỏ ảnh / yêu cầu thử lại không còn tin nhắn nào dùng tới
+function pruneAiCaches() {
+  const used = new Set();
+  state.chatHistory.forEach(m => { used.add(m.id); used.add(m.photoId); });
+  [aiPhotoCache, aiRetryCache].forEach(cache => cache.forEach((value, key) => { if (!used.has(key)) cache.delete(key); }));
+}
+
+function buildAiHistory() {
+  return state.chatHistory.filter(m => m.kind !== "error").slice(-6).map(m => ({
+    role: m.role === "user" ? "user" : "ai",
+    text: String(m.text || (m.role === "user" ? "(photo)" : "")).slice(0, 700)
+  }));
+}
+
+function sendChatMsg() {
+  const inp = document.getElementById("aiInput");
+  if (aiPreparing || aiRequest) { toast(aiT().busy); return; }
+  const txt = inp.value.trim().slice(0, 2000);
+  const photo = aiPhoto;
+  if (!txt && !photo) return;
+
+  const history = buildAiHistory();
+  const msgId = newMsgId();
+  const machine = `${state.brand} ${state.model}`;
+  if (photo && !photo.heic) aiPhotoCache.set(msgId, photo.dataUrl);
+  const job = {
+    machine,
+    photoId: photo && !photo.heic ? msgId : "",
+    payload: {
+      lang: state.lang, stage: state.stage, brand: state.brand, model: state.model,
+      text: txt, history, image: photo ? photo.dataUrl : ""
+    }
+  };
   inp.value = "";
   clearAiImage();
-  renderChat(true);
+  pushChat({ id: msgId, role: "user", text: txt, img: photo ? photo.thumb : "", photoOnly: !txt, heic: !!(photo && photo.heic), machine, time: nowTime() });
+  runAiRequest(job);
+}
 
-  const btn = document.getElementById("btnRunAi");
-  if (btn) btn.disabled = true;
+function pushAiError(job, code, status) {
+  const id = newMsgId();
+  aiRetryCache.set(id, job);
+  pushChat({ id, role: "ai", kind: "error", code, status: status || 0, text: "", machine: job.machine, time: nowTime() });
+}
 
-  const recentContext = state.chatHistory.slice(-6).map(m => `${m.role === "user" ? "Technician" : "SMT AI"}: ${m.text}`).join("\n");
-  const prompt = `You are a Senior SMT Process & Equipment Engineer.
-Current Machine: Stage=${state.stage}, Brand=${state.brand}, Model=${state.model}.
-Language to reply in: ${state.lang}.
-Recent conversation history:
-${recentContext}
+function runAiRequest(job) {
+  if (AI_API_URL.includes("TEN-DU-AN-CUA-BAN")) { pushAiError(job, "NOT_CONFIGURED"); return; }
+  if (navigator.onLine === false) { pushAiError(job, "OFFLINE"); return; }
 
-Read the attached HMI screen or defect photo carefully (extract exact alarm name, station/TBL/ADR/head if visible). Then break down the fix into numbered lines (1., 2., 3., ...), each on its own clear line with specific part/parameter action so each step displays a matching visual aid.`;
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 35000);
-
-  try {
-    const resp = await fetch(AI_WORKER_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
-      body: JSON.stringify({
-        imageDataUrl: attachedPrimary,
-        image: attachedPrimary,
-        fullImageDataUrl: attachedFull,
-        zoomImageDataUrl: aiZoomDataUrl || attachedPrimary,
-        prompt,
-        stage: state.stage,
-        brand: state.brand,
-        model: state.model,
-        lang: state.lang
-      })
+  const xhr = new XMLHttpRequest();
+  const request = { xhr, stage: "upload", progress: null, sentAt: Date.now(), hasImage: !!job.payload.image };
+  const finish = (code, status, data) => {
+    if (aiRequest !== request) return; // đã bị xóa chat
+    aiRequest = null;
+    clearInterval(aiStatusTimer);
+    paintAiStatus();
+    if (code) { pushAiError(job, code, status); return; }
+    pushChat({
+      id: newMsgId(), role: "ai", kind: "diag", data: data.result, text: String(data.reply || data.result.summary || ""),
+      photoId: job.photoId, model: String(data.model || ""), machine: job.machine, time: nowTime()
     });
-    const rawText = await resp.text();
-    let data = {};
-    try { data = rawText ? JSON.parse(rawText) : {}; } catch (e) { data = { reply: rawText }; }
-    const replyText = data.reply || data.text || data.answer || data.message || "";
-    if (!resp.ok || !replyText) throw new Error(data.error || `HTTP ${resp.status}`);
+  };
 
-    state.chatHistory.push({
-      role: "ai",
-      text: String(replyText),
-      machine: `${state.brand} ${state.model}`,
-      time: timeStr
-    });
-  } catch (err) {
-    state.chatHistory.push({
-      role: "ai",
-      text: buildLocalStepFallback(txt, state.stage, state.brand, state.model, err?.message || ""),
-      machine: `${state.brand} ${state.model}`,
-      time: timeStr
-    });
-  } finally {
-    clearTimeout(timer);
-    if (state.chatHistory.length > 20) state.chatHistory = state.chatHistory.slice(-20);
-    saveState();
-    renderChat(false);
-    if (btn) btn.disabled = false;
+  xhr.open("POST", AI_API_URL);
+  xhr.timeout = AI_TIMEOUT_MS;
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.upload.onprogress = e => { if (e.lengthComputable && aiRequest === request) { request.progress = Math.round(e.loaded / e.total * 100); paintAiStatus(); } };
+  xhr.upload.onload = () => { if (aiRequest === request) { request.stage = "analyze"; request.sentAt = Date.now(); paintAiStatus(); } };
+  xhr.onload = () => {
+    let data = null;
+    try { data = JSON.parse(xhr.responseText); } catch (e) {}
+    if (xhr.status === 200 && data && data.ok && data.result && typeof data.result === "object") { finish("", 200, data); return; }
+    let code = data && typeof data.code === "string" && hasKey(AI_I18N.vi.errors, data.code) ? data.code : "";
+    if (!code) {
+      if (xhr.status === 413) code = "IMAGE_TOO_LARGE";
+      else if (xhr.status === 404) code = "NOT_FOUND";
+      else if (xhr.status === 429) code = "RATE_LIMITED";
+      else if (xhr.status === 408 || xhr.status === 504) code = "AI_TIMEOUT";
+      else if (xhr.status === 200) code = "AI_BAD_OUTPUT";
+      else code = "SERVER";
+    }
+    finish(code, xhr.status);
+  };
+  xhr.onerror = () => finish(navigator.onLine === false ? "OFFLINE" : "NETWORK");
+  xhr.ontimeout = () => finish("TIMEOUT");
+  xhr.onabort = () => finish("CANCELLED");
+
+  aiRequest = request;
+  clearInterval(aiStatusTimer);
+  aiStatusTimer = setInterval(paintAiStatus, 500);
+  paintAiStatus();
+  xhr.send(JSON.stringify(job.payload));
+}
+
+function cancelAiRequest() {
+  if (aiRequest) aiRequest.xhr.abort();
+}
+
+function retryAi(id) {
+  if (aiPreparing || aiRequest) { toast(aiT().busy); return; }
+  const job = aiRetryCache.get(id);
+  if (!job) return;
+  aiRetryCache.delete(id);
+  state.chatHistory = state.chatHistory.filter(m => m.id !== id);
+  saveState(); renderChat();
+  job.payload.lang = state.lang;
+  runAiRequest(job);
+}
+
+/* ---------- Hiển thị kết quả ---------- */
+// Dữ liệu từ AI / localStorage luôn được chuẩn hóa và lọc HTML trước khi hiển thị
+function normalizeDiag(raw) {
+  const d = raw && typeof raw === "object" ? raw : {};
+  const str = v => typeof v === "string" ? v : "";
+  const list = v => Array.isArray(v) ? v.filter(x => x !== null && x !== undefined) : [];
+  const pick = (map, v, fallback) => typeof v === "string" && hasKey(map, v) ? v : fallback;
+  const base = AI_I18N.vi;
+  const steps = v => list(v).map(s => ({ text: str(s.text), visual: pick(STEP_PHOTO_BANK, s.visual, "verify_test") })).filter(s => s.text);
+  const box = v => Array.isArray(v) && v.length === 4 && v.every(n => Number.isFinite(n) && n >= 0 && n <= 1000) && v[2] > v[0] && v[3] > v[1] ? v : null;
+  const quality = d.image_quality || {};
+  return {
+    verdict: pick(base.verdict, d.verdict, "inconclusive"),
+    stage: pick(base.stage, d.process_stage, ""),
+    quality: {
+      status: pick(base.quality, quality.status, ""),
+      issues: list(quality.issues).filter(i => typeof i === "string" && hasKey(base.issues, i)),
+      advice: str(quality.advice)
+    },
+    summary: str(d.summary),
+    screenText: str(d.screen_text),
+    defects: list(d.defects).map(x => ({
+      name: str(x.name), term: str(x.standard_term),
+      severity: pick(base.severity, x.severity, "major"),
+      confidence: pick(base.conf, x.confidence, "low"),
+      location: str(x.location), evidence: str(x.evidence), box: box(x.box_2d),
+      causes: list(x.root_causes).map(c => ({ process: pick(base.process, c.process, "machine"), cause: str(c.cause), check: str(c.check) })).filter(c => c.cause),
+      actions: steps(x.actions)
+    })),
+    steps: steps(d.steps),
+    followUp: list(d.follow_up).map(str).filter(Boolean)
+  };
+}
+
+function findAiPhoto(photoId) {
+  if (!photoId) return "";
+  const cached = aiPhotoCache.get(photoId);
+  if (cached) return cached;
+  const msg = state.chatHistory.find(m => m.id === photoId);
+  return msg && typeof msg.img === "string" && msg.img.startsWith("data:image/") ? msg.img : "";
+}
+
+function annotatedPhotoHtml(src, defects, zoomId) {
+  const boxes = defects.map((d, i) => d.box
+    ? `<span class="abox sev-${d.severity}" style="top:${d.box[0] / 10}%;left:${d.box[1] / 10}%;height:${(d.box[2] - d.box[0]) / 10}%;width:${(d.box[3] - d.box[1]) / 10}%"><b>${i + 1}</b></span>`
+    : "").join("");
+  return `<div class="anno" ${zoomId ? `data-zoom="${escapeHtml(zoomId)}"` : ""}><img src="${escapeHtml(src)}" alt="">${boxes}</div>`;
+}
+
+function stepPhotoSrc(key) {
+  const custom = (state && state.stepFixPhotos) ? state.stepFixPhotos : {};
+  return custom[key] || STEP_PHOTO_BANK[key].img;
+}
+
+function aiStepCardHtml(index, text, key) {
+  return `
+    <div class="step-card">
+      <div class="step-head"><b>#${index + 1}</b> ${formatChatHtml(text)}</div>
+      <div class="step-media">
+        <div class="step-thumb" data-step="${index}" data-key="${key}" data-line="${escapeHtml(text)}">
+          <img src="${escapeHtml(stepPhotoSrc(key))}" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+          <div>${STEP_PHOTO_BANK[key].svg}</div>
+        </div>
+        <div class="step-cap">${escapeHtml(stepCaption(key))}</div>
+      </div>
+    </div>`;
+}
+
+function renderDiagHtml(m) {
+  const tr = aiT();
+  const d = normalizeDiag(m.data);
+  const photo = findAiPhoto(m.photoId);
+  const html = [];
+  html.push(`<div class="dg-head"><span class="dg-chip v-${d.verdict}">${tr.verdict[d.verdict]}</span>${d.stage ? `<span class="dg-chip">${tr.stage[d.stage]}</span>` : ""}</div>`);
+  if (d.quality.status) {
+    html.push(`<div class="dg-quality q-${d.quality.status}"><b>⚠ ${tr.quality[d.quality.status]}</b>${d.quality.issues.length ? `<div>${d.quality.issues.map(i => `<span class="dg-chip">${tr.issues[i]}</span>`).join(" ")}</div>` : ""}${d.quality.advice ? `<div>${formatChatHtml(d.quality.advice)}</div>` : ""}<button type="button" class="btn sm amb" data-retake="1">${tr.retake}</button></div>`);
   }
+  if (d.summary) html.push(`<div class="dg-summary">${formatChatHtml(d.summary)}</div>`);
+  if (d.screenText) html.push(`<div class="dg-block"><div class="kvt">${tr.screenText}</div><div class="dg-screen">${formatChatHtml(d.screenText)}</div></div>`);
+  if (photo && d.defects.some(x => x.box)) html.push(annotatedPhotoHtml(photo, d.defects, m.id));
+  d.defects.forEach((x, i) => {
+    html.push(`
+      <details class="dg-defect sev-${x.severity}" ${i === 0 ? "open" : ""}>
+        <summary><span class="dg-num">${i + 1}</span><span class="dg-name">${escapeHtml(x.name)}${x.term ? `<small>${escapeHtml(x.term)}</small>` : ""}</span><span class="dg-sev">${tr.severity[x.severity]}</span></summary>
+        <div class="dg-meta">${tr.confidence}: <b>${tr.conf[x.confidence]}</b></div>
+        ${x.location ? `<div class="dg-block"><div class="kvt">${tr.location}</div>${formatChatHtml(x.location)}</div>` : ""}
+        ${x.evidence ? `<div class="dg-block"><div class="kvt">${tr.evidence}</div>${formatChatHtml(x.evidence)}</div>` : ""}
+        ${x.causes.length ? `<div class="dg-block"><div class="kvt">${tr.causes}</div>${x.causes.map(c => `<div class="dg-cause"><span class="dg-chip">${tr.process[c.process]}</span> ${formatChatHtml(c.cause)}${c.check ? `<div class="muted">${tr.check}: ${formatChatHtml(c.check)}</div>` : ""}</div>`).join("")}</div>` : ""}
+        ${x.actions.length ? `<div class="dg-block"><div class="kvt">${tr.actions}</div>${x.actions.map((s, n) => aiStepCardHtml(n, s.text, s.visual)).join("")}</div>` : ""}
+      </details>`);
+  });
+  if (d.steps.length) html.push(`<div class="dg-block"><div class="kvt">${tr.steps}</div>${d.steps.map((s, n) => aiStepCardHtml(n, s.text, s.visual)).join("")}</div>`);
+  if (d.followUp.length) html.push(`<div class="dg-block"><div class="kvt">${tr.followUp}</div><ul class="list">${d.followUp.map(f => `<li>${formatChatHtml(f)}</li>`).join("")}</ul></div>`);
+  html.push(`<div class="dg-foot">${tr.disclaimer}${m.model ? ` · ${escapeHtml(m.model)}` : ""}</div>`);
+  return html.join("");
+}
+
+function renderAiErrorHtml(m) {
+  const tr = aiT();
+  const code = typeof m.code === "string" && hasKey(tr.errors, m.code) ? m.code : "SERVER";
+  const status = Number(m.status) || 0;
+  return `<div class="dg-error"><b>⚠ ${tr.errTitle}</b><div>${tr.errors[code]}</div><div class="muted">${tr.errCode}: ${code}${status ? ` · HTTP ${status}` : ""}</div>${aiRetryCache.has(m.id) ? `<button type="button" class="btn sm pri" data-retry="${escapeHtml(m.id)}">${tr.retry}</button>` : ""}</div>`;
+}
+
+function renderChat() {
+  const box = document.getElementById("chatBox");
+  if (!box) return;
+  const tr = aiT();
+  const welcome = { role: "ai", text: t().chatWelcome(state.brand, state.model), time: "" };
+  const msgs = state.chatHistory.length ? state.chatHistory : [welcome];
+  box.innerHTML = msgs.map(m => {
+    const isUser = m.role === "user";
+    const meta = isUser ? `${tr.you} ${m.time ? "· " + m.time : ""}` : `SMT AI (${m.machine || state.brand + " " + state.model}) ${m.time ? "· " + m.time : ""}`;
+    let cls = isUser ? "user" : "ai";
+    let bodyHtml;
+    if (isUser) bodyHtml = `<div>${formatChatHtml(m.text || (m.photoOnly ? tr.photoOnly : ""))}${m.heic ? " 📎 HEIC" : ""}</div>`;
+    else if (m.kind === "diag") { bodyHtml = renderDiagHtml(m); cls += " diag"; }
+    else if (m.kind === "error") bodyHtml = renderAiErrorHtml(m);
+    else bodyHtml = renderStepByStepAiReply(m.text);
+    return `
+      <div class="msg ${cls}">
+        <div class="msg-meta">${escapeHtml(meta)}</div>
+        ${bodyHtml}
+        ${m.img ? `<img class="msg-img" src="${escapeHtml(m.img)}" alt="Attachment">` : ""}
+      </div>
+    `;
+  }).join("");
+  scrollChat();
+  setTimeout(scrollChat, 200);
+}
+
+// Kết quả chẩn đoán dài: cuộn tới đầu kết quả thay vì cuối khung chat
+function scrollChat() {
+  const box = document.getElementById("chatBox");
+  const last = box && box.lastElementChild;
+  if (!last) return;
+  if (last.classList.contains("diag")) box.scrollTop += last.getBoundingClientRect().top - box.getBoundingClientRect().top - 6;
+  else box.scrollTop = box.scrollHeight;
+}
+
+function openPhotoModal(msgId) {
+  const m = state.chatHistory.find(x => x.id === msgId);
+  if (!m) return;
+  const src = findAiPhoto(m.photoId);
+  if (!src) return;
+  const tr = aiT();
+  const d = normalizeDiag(m.data);
+  document.getElementById("photoTitle").textContent = tr.photoTitle;
+  document.getElementById("photoBody").innerHTML = `
+    <div class="zoomwrap">${annotatedPhotoHtml(src, d.defects, "")}</div>
+    <div class="muted" style="margin-top:6px">${tr.photoHint}</div>
+    ${d.defects.map((x, i) => `<div class="dg-legend sev-${x.severity}"><span class="dg-num">${i + 1}</span> ${escapeHtml(x.name)} · ${tr.severity[x.severity]}</div>`).join("")}`;
+  document.getElementById("modPhoto").classList.add("on");
+}
+
+function applyAiLanguageUI() {
+  const tr = aiT();
+  [["btnAiCam", tr.camTitle], ["btnAiPick", tr.pickTitle]].forEach(([id, label]) => {
+    const btn = document.getElementById(id);
+    btn.title = label; btn.setAttribute("aria-label", label);
+  });
+  document.getElementById("aiPhotoTip").textContent = tr.tip;
+  document.getElementById("btnRetakeAiImg").textContent = tr.retake;
+  document.getElementById("btnCancelAi").textContent = tr.cancel;
+  paintAiPreview();
+  paintAiStatus();
+}
+
+function resetChat() {
+  if (aiRequest) {
+    const request = aiRequest;
+    aiRequest = null;
+    clearInterval(aiStatusTimer);
+    request.xhr.abort();
+  }
+  aiPhotoCache.clear(); aiRetryCache.clear();
+  state.chatHistory = [];
+  saveState();
+  clearAiImage();
+  renderChat();
 }
 
 function calcVac() {
@@ -1354,7 +2004,7 @@ function renderLogs() {
   const f = document.getElementById("logFilterStage").value;
   const list = state.logs.filter(l => f === "ALL" || l.stage === f);
   document.getElementById("logCount").textContent = list.length;
-  document.getElementById("logList").innerHTML = list.length ? list.map(l => `<div class="kv"><div class="row"><div><span class="code">${l.stage}</span> <b>${l.machine}</b> · <span class="muted">${l.line}</span></div><span class="muted">${l.time} (${l.down}m)</span></div><div style="font-weight:700;margin-top:4px">${l.code}</div><div style="font-size:13px;color:#cbd5e1;margin-top:2px">${l.fix}</div></div>`).join("") : `<p class="muted" style="margin-top:8px">-</p>`;
+  document.getElementById("logList").innerHTML = list.length ? list.map(l => `<div class="kv"><div class="row"><div><span class="code">${escapeHtml(l.stage)}</span> <b>${escapeHtml(l.machine)}</b> · <span class="muted">${escapeHtml(l.line)}</span></div><span class="muted">${escapeHtml(l.time)} (${escapeHtml(l.down)}m)</span></div><div style="font-weight:700;margin-top:4px">${escapeHtml(l.code)}</div><div style="font-size:13px;color:#cbd5e1;margin-top:2px">${escapeHtml(l.fix)}</div></div>`).join("") : `<p class="muted" style="margin-top:8px">-</p>`;
 }
 
 function refreshHeader() {
@@ -1394,24 +2044,27 @@ document.getElementById("inpSearch").addEventListener("input", () => { clearTime
 document.getElementById("catChips").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; activeCat = b.dataset.cat; pageLimit = 20; renderCatChips(); applyFilters(); });
 document.getElementById("accChips").addEventListener("click", e => { const b = e.target.closest("[data-acc]"); if (!b) return; activeAcc = b.dataset.acc; pageLimit = 20; document.querySelectorAll("#accChips .chip").forEach(c => c.classList.toggle("on", c.dataset.acc === activeAcc)); applyFilters(); });
 document.getElementById("errList").addEventListener("click", e => { const card = e.target.closest("[data-eid]"); if (card) openDetail(card.dataset.eid); });
-document.getElementById("aiInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChatMsg(); } });
-document.getElementById("aiImage").addEventListener("change", async e => {
-  const file = e.target.files?.[0];
-  if (!file) { clearAiImage(); return; }
-  try {
-    const res = await compressAiImage(file, 1280, 0.85);
-    aiImageDataUrl = res.dataUrl; aiZoomDataUrl = res.zoomDataUrl; aiImageAnalysis = res.visual;
-    document.getElementById("aiImgPreview").src = aiImageDataUrl;
-    document.getElementById("aiImgPreviewWrap").style.display = "block";
-    document.getElementById("aiImgMeta").textContent = t().photoReady(res.width, res.height, res.visual.hintText);
-    toast(res.visual.hintText);
-  } catch (err) { clearAiImage(); toast(err.message || "Error"); }
+document.getElementById("chatBox").addEventListener("click", e => {
+  const th = e.target.closest(".step-thumb");
+  if (th) { openStepImageModal(Number(th.dataset.step), th.dataset.key, th.dataset.line); return; }
+  const zoom = e.target.closest("[data-zoom]");
+  if (zoom) { openPhotoModal(zoom.dataset.zoom); return; }
+  const retry = e.target.closest("[data-retry]");
+  if (retry) { retryAi(retry.dataset.retry); return; }
+  if (e.target.closest("[data-retake]")) triggerAiPhoto(true);
 });
+document.getElementById("photoBody").addEventListener("click", e => { const anno = e.target.closest(".anno"); if (anno) anno.classList.toggle("zoomed"); });
+document.getElementById("aiInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendChatMsg(); } });
+["aiImageCam", "aiImage"].forEach(id => document.getElementById(id).addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (file) handleAiFile(file);
+}));
 document.querySelector(".navin").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) switchTab(b.dataset.tab); });
 document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("on"); }));
 
 populateBrands();
 applyLanguageUI();
+shrinkStoredChatImages();
 </script>
 </body>
 </html>
