@@ -19,8 +19,8 @@ const MAX_HISTORY_TURNS = 12;           // số lượt hội thoại trước �
 const MAX_HISTORY_TEXT = 1500;          // độ dài tối đa mỗi lượt cũ
 const MAX_HISTORY_IMAGES = 2;           // số ảnh cũ tối đa được gửi lại trong cùng phiên
 const MAX_HISTORY_IMAGE_BYTES = 900000; // dung lượng tối đa mỗi ảnh cũ (frontend gửi bản thu nhỏ)
-const TOTAL_BUDGET_MS = 85000;
-const ATTEMPT_TIMEOUT_MS = 55000;
+const TOTAL_BUDGET_MS = 110000; // vercel.json đặt maxDuration 120s cho hàm này
+const ATTEMPT_TIMEOUT_MS = 50000;
 
 const LANG_NAMES = { vi: "Vietnamese", en: "English", zh: "Simplified Chinese", ko: "Korean" };
 const STAGES = ["Printer", "SPI", "Mounter", "Reflow", "AOI"];
@@ -61,11 +61,11 @@ const RESPONSE_SCHEMA = {
     process_stage: { type: "string", enum: ["post_print", "post_placement", "post_reflow", "unknown", "not_applicable"] },
     summary: { type: "string", description: "Conversational reply to the technician, 1-4 short sentences: what you see or think and the conclusion so far." },
     clarifying_question: { type: "string", description: "Only for verdict need_more_info: 1-2 short, technical questions that narrow down the cause. Otherwise empty." },
-    quick_replies: { type: "array", maxItems: 4, items: { type: "string" }, description: "3-4 short tap-to-send answers (max ~6 words each) the technician can choose. Required for need_more_info; optional follow-up suggestions otherwise." },
+    quick_replies: { type: "array", items: { type: "string" }, description: "3-4 short tap-to-send answers (max ~6 words each) the technician can choose. Required for need_more_info; optional follow-up suggestions otherwise." },
     screen_text: { type: "string", description: "Alarm text copied exactly from a machine screen, otherwise empty." },
     defects: {
       type: "array",
-      maxItems: 6,
+     
       items: {
         type: "object",
         properties: {
@@ -75,11 +75,11 @@ const RESPONSE_SCHEMA = {
           severity: { type: "string", enum: ["critical", "major", "minor"] },
           confidence: { type: "string", enum: ["high", "medium", "low"] },
           location: { type: "string", description: "Where in the image / on the board the suspect area is." },
-          box_2d: { type: ["array", "null"], items: { type: "integer" }, minItems: 4, maxItems: 4, description: "[ymin, xmin, ymax, xmax] normalized to 0-1000, tight around the suspect area; null if it cannot be localized." },
+          box_2d: { type: "array", items: { type: "integer" }, description: "[ymin, xmin, ymax, xmax] 0-1000 around the suspect area; [] if it cannot be localized." },
           evidence: { type: "string", description: "Visual evidence actually visible in the image." },
           root_causes: {
             type: "array",
-            maxItems: 4,
+           
             items: {
               type: "object",
               properties: {
@@ -90,13 +90,13 @@ const RESPONSE_SCHEMA = {
               required: ["process", "cause", "check"]
             }
           },
-          actions: { type: "array", maxItems: 6, items: stepSchema }
+          actions: { type: "array", items: stepSchema }
         },
         required: ["code", "name", "standard_term", "severity", "confidence", "location", "box_2d", "evidence", "root_causes", "actions"]
       }
     },
-    steps: { type: "array", maxItems: 8, items: stepSchema, description: "For questions or inconclusive results: ordered next steps. Empty when every defect has its own actions." },
-    follow_up: { type: "array", maxItems: 4, items: { type: "string" }, description: "Extra photos or data that would raise certainty." }
+    steps: { type: "array", items: stepSchema, description: "For questions or inconclusive results: ordered next steps. Empty when every defect has its own actions." },
+    follow_up: { type: "array", items: { type: "string" }, description: "Extra photos or data that would raise certainty." }
   },
   required: ["image_quality", "verdict", "process_stage", "summary", "clarifying_question", "quick_replies", "screen_text", "defects", "steps", "follow_up"]
 };
@@ -147,7 +147,7 @@ STEP 1 - IMAGE QUALITY GATE (only for a photo attached to the CURRENT message)
 
 MULTIPLE PHOTOS IN ONE SESSION
 - Photos are numbered in order in the conversation ("Photo #1", "Photo #2", ...). Combine evidence from all of them, e.g. an overview photo plus a close-up of the joint, or a defect photo plus a screenshot of the machine parameters.
-- box_2d always refers to the MOST RECENT photo in the conversation (the one in the current message if there is one). If a defect is only visible on an older photo, set box_2d to null and mention which photo in "location".
+- box_2d always refers to the MOST RECENT photo in the conversation (the one in the current message if there is one). If a defect is only visible on an older photo, set box_2d to [] and mention which photo in "location".
 
 STEP 2 - IDENTIFY THE SITUATION
 - Decide whether the board is post_print (grey unmelted paste), post_placement (components sitting on paste), or post_reflow (shiny/solidified fillets). Defect names and causes depend on this.
@@ -370,7 +370,8 @@ function buildGeminiRequest(input, profile) {
   const generationConfig = { responseMimeType: "application/json" };
   if (profile === "full") {
     generationConfig.responseJsonSchema = RESPONSE_SCHEMA;
-    generationConfig.thinkingConfig = { thinkingLevel: "MEDIUM" };
+    // LOW cho tốc độ chat; đặt GEMINI_THINKING_LEVEL=MEDIUM/HIGH nếu cần phân tích sâu hơn
+    generationConfig.thinkingConfig = { thinkingLevel: process.env.GEMINI_THINKING_LEVEL || "LOW" };
   } else {
     // Cấu hình tối giản: dùng khi API từ chối tham số nâng cao; lược đồ được đưa vào prompt
     system += `\n\nRESPONSE SCHEMA (JSON Schema):\n${JSON.stringify(RESPONSE_SCHEMA)}`;

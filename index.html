@@ -485,7 +485,7 @@ button{cursor:pointer;border:none;background:none}
 // Địa chỉ API chẩn đoán (Vercel project "smt-tech-ai"). Khi trang chạy ngay trên Vercel thì gọi cùng tên miền.
 const AI_API_BASE = "https://smt-tech-ai.vercel.app";
 const AI_API_URL = /\.vercel\.app$/i.test(location.hostname) ? "/api/diagnose" : `${AI_API_BASE}/api/diagnose`;
-const AI_TIMEOUT_MS = 100000;
+const AI_TIMEOUT_MS = 125000;
 
 // Kho ảnh thao tác theo từng bước: đặt ảnh thật vào ./fix-steps/ hoặc nạp qua state.stepFixPhotos
 const STEP_PHOTO_BANK = {
