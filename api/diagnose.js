@@ -599,8 +599,11 @@ export async function POST(request) {
   const origin = request.headers.get("origin") || "";
   try {
     const allowed = allowedOrigins();
-    if (!allowed.length) throw new ApiError(500, "CONFIG", "ALLOWED_ORIGINS is not set");
-    if (!allowed.includes("*") && !allowed.includes(origin)) {
+    // Trang web chạy cùng tên miền với API (vd: index.html trên Vercel) luôn được phép
+    let sameOrigin = false;
+    try { sameOrigin = !!origin && new URL(origin).host === new URL(request.url).host; } catch (e) { sameOrigin = false; }
+    if (!allowed.length && !sameOrigin) throw new ApiError(500, "CONFIG", "ALLOWED_ORIGINS is not set");
+    if (!sameOrigin && !allowed.includes("*") && !allowed.includes(origin)) {
       throw new ApiError(403, "ORIGIN_DENIED", `Origin not allowed: ${cleanLine(origin, 120) || "(none)"}`);
     }
     const apiKey = process.env.GEMINI_API_KEY;
