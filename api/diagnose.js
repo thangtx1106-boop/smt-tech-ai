@@ -21,6 +21,7 @@ const MAX_HISTORY_IMAGES = 2;           // số ảnh cũ tối đa được g�
 const MAX_HISTORY_IMAGE_BYTES = 900000; // dung lượng tối đa mỗi ảnh cũ (frontend gửi bản thu nhỏ)
 const TOTAL_BUDGET_MS = 110000; // vercel.json đặt maxDuration 120s cho hàm này
 const ATTEMPT_TIMEOUT_MS = 50000;
+const CHAT_ATTEMPT_TIMEOUT_MS = 25000; // lượt chat chỉ có chữ
 
 const LANG_NAMES = { vi: "Vietnamese", en: "English", zh: "Simplified Chinese", ko: "Korean" };
 const STAGES = ["Printer", "SPI", "Mounter", "Reflow", "AOI"];
@@ -365,20 +366,22 @@ function buildContents(input, profile) {
   return contents;
 }
 
+// profile: "strict" = ép JSON Schema phía Gemini (chậm hơn) · "prompt" = lược đồ trong prompt + thinking · "basic" = tối giản
 function buildGeminiRequest(input, profile) {
   let system = buildSystemPrompt(input.lang);
   const generationConfig = { responseMimeType: "application/json" };
-  if (profile === "full") {
-    generationConfig.responseJsonSchema = RESPONSE_SCHEMA;
-    // LOW cho tốc độ chat; đặt GEMINI_THINKING_LEVEL=MEDIUM/HIGH nếu cần phân tích sâu hơn
-    generationConfig.thinkingConfig = { thinkingLevel: process.env.GEMINI_THINKING_LEVEL || "LOW" };
-  } else {
-    // Cấu hình tối giản: dùng khi API từ chối tham số nâng cao; lược đồ được đưa vào prompt
-    system += `\n\nRESPONSE SCHEMA (JSON Schema):\n${JSON.stringify(RESPONSE_SCHEMA)}`;
+  const hasAnyImage = !!input.image || input.historyHasImage;
+  if (profile === "strict") generationConfig.responseJsonSchema = RESPONSE_SCHEMA;
+  else system += `\n\nRESPONSE SCHEMA (JSON Schema):\n${JSON.stringify(RESPONSE_SCHEMA)}`;
+  if (profile !== "basic") {
+    // Chat văn bản: suy nghĩ tối thiểu để trả lời gần như tức thì; có ảnh: LOW (đổi bằng GEMINI_THINKING_LEVEL)
+    generationConfig.thinkingConfig = {
+      thinkingLevel: hasAnyImage ? (process.env.GEMINI_THINKING_LEVEL || "LOW") : (process.env.GEMINI_CHAT_THINKING_LEVEL || "MINIMAL")
+    };
   }
   return {
     systemInstruction: { parts: [{ text: system }] },
-    contents: buildContents(input, profile),
+    contents: buildContents(input, profile === "basic" ? "basic" : "full"),
     generationConfig
   };
 }
@@ -526,17 +529,27 @@ async function callGemini(model, apiKey, body, timeoutMs) {
 async function diagnose(input, apiKey) {
   const primary = process.env.GEMINI_MODEL || "gemini-3.8-flash";
   const fallback = process.env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite";
-  const models = [...new Set([primary, fallback])];
+  const chatModel = process.env.GEMINI_CHAT_MODEL || fallback;
+  const hasAnyImage = !!input.image || input.historyHasImage;
+  // Chat văn bản dùng model nhanh trước; có ảnh dùng model mạnh trước
+  const models = hasAnyImage ? [...new Set([primary, fallback])] : [...new Set([chatModel, primary])];
+  const profiles = process.env.GEMINI_STRICT_SCHEMA === "1" ? ["strict", "prompt", "basic"] : ["prompt", "basic"];
+  const attemptLimit = hasAnyImage ? ATTEMPT_TIMEOUT_MS : CHAT_ATTEMPT_TIMEOUT_MS;
   const startedAt = Date.now();
   let lastError = new ApiError(502, "AI_ERROR", "No attempt was made");
 
   for (const model of models) {
-    for (const profile of ["full", "basic"]) {
+    for (const profile of profiles) {
       const remaining = TOTAL_BUDGET_MS - (Date.now() - startedAt);
       if (remaining < 8000) throw lastError;
       try {
-        const res = await callGemini(model, apiKey, buildGeminiRequest(input, profile), Math.min(ATTEMPT_TIMEOUT_MS, remaining));
-        if (res.status === 200) return { result: normalizeResult(parseModelJson(res.payload), input), model };
+        const t0 = Date.now();
+        const res = await callGemini(model, apiKey, buildGeminiRequest(input, profile), Math.min(attemptLimit, remaining));
+        if (res.status === 200) {
+          const result = normalizeResult(parseModelJson(res.payload), input);
+          console.log(`[diagnose] ok ${model}/${profile} ${Date.now() - t0}ms (total ${Date.now() - startedAt}ms, image=${hasAnyImage})`);
+          return { result, model, ms: Date.now() - startedAt };
+        }
 
         const message = String((res.payload && res.payload.error && res.payload.error.message) || res.raw || "").slice(0, 300);
         console.error(`[diagnose] ${model}/${profile} HTTP ${res.status}: ${message}`);
@@ -587,8 +600,22 @@ export function OPTIONS(request) {
 }
 
 // Mở URL /api/diagnose trên trình duyệt để kiểm tra cấu hình (không lộ khóa)
-export function GET(request) {
+export async function GET(request) {
   const origin = request.headers.get("origin") || "";
+  // /api/diagnose?selftest=1 : gửi 1 câu "Chào" tới Gemini để đo thời gian phản hồi (có giới hạn tần suất)
+  if (new URL(request.url).searchParams.get("selftest") === "1") {
+    try {
+      if (!process.env.GEMINI_API_KEY) throw new ApiError(500, "CONFIG", "GEMINI_API_KEY is not set");
+      const forwarded = request.headers.get("x-forwarded-for") || "";
+      checkRateLimit(forwarded.split(",")[0].trim() || "unknown");
+      const input = parseInput({ lang: "vi", stage: "Mounter", brand: "Yamaha", model: "YRM20", text: "Chào", history: [] });
+      const { result, model, ms } = await diagnose(input, process.env.GEMINI_API_KEY);
+      return json({ ok: true, ms, model, verdict: result.verdict, summary: result.summary, quick_replies: result.quick_replies }, 200, origin);
+    } catch (err) {
+      if (err instanceof ApiError) return json({ ok: false, code: err.code, message: err.message }, err.status, origin);
+      return json({ ok: false, code: "SERVER", message: "Unexpected server error" }, 500, origin);
+    }
+  }
   return json({
     ok: true,
     service: "smt-tech-ai-diagnose",
