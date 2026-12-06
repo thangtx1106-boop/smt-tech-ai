@@ -147,6 +147,29 @@ button{cursor:pointer;border:none;background:none}
 .zoomwrap .anno{max-width:100%;margin:0 auto}
 .zoomwrap .anno.zoomed{width:260%;max-width:none;margin:0;cursor:zoom-out}
 .dg-legend{margin-top:6px;font-size:12.5px;display:flex;gap:6px;align-items:center}
+/* CHATBOT ĐA LƯỢT: bong bóng hội thoại, đang gõ, trả lời nhanh */
+.dg-chip.v-need_more_info{background:#3b0764;color:#e9d5ff}
+.msg.ai.ai-say{width:auto;max-width:88%;font-size:13.5px}
+.ai-say .say-text{color:#f1f5f9}
+.ai-ask{margin-top:8px;padding:8px 10px;border-radius:8px;background:#1e1036;border:1px solid #7c3aed;color:#ede9fe}
+.ai-ask .kvt{color:#c4b5fd;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+.msg.ai.dg-card{align-self:flex-start;width:100%;max-width:100%;margin-top:-6px;background:#0f1520;border-style:dashed}
+.dg-card-title{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.3px}
+.step-verify{margin-top:5px;font-size:11.5px;color:#86efac;background:#052e1a;border:1px solid #14532d;border-radius:6px;padding:4px 7px}
+.qr-wrap{flex-shrink:0;align-self:flex-start;max-width:96%;display:flex;flex-direction:column;gap:5px;margin-top:-4px;animation:fadeUp .25s ease}
+.qr-title{font-size:11px;color:#94a3b8;font-weight:700}
+.qr-list{display:flex;flex-wrap:wrap;gap:6px}
+.qr-chip{background:#0c2340;border:1px solid #38bdf8;color:#e0f2fe;border-radius:16px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.3;text-align:left}
+.qr-chip:hover,.qr-chip:focus-visible{background:#0369a1;color:#fff}
+.qr-chip.photo{border-color:#a78bfa;background:#1e1036;color:#ede9fe}
+.msg.ai.typing{width:auto;display:flex;align-items:center;gap:8px;color:#93c5fd;animation:fadeUp .25s ease}
+.typing-dots{display:inline-flex;gap:4px;align-items:center}
+.typing-dots i{width:7px;height:7px;border-radius:50%;background:#38bdf8;opacity:.35;animation:blink 1.2s infinite ease-in-out}
+.typing-dots i:nth-child(2){animation-delay:.2s}.typing-dots i:nth-child(3){animation-delay:.4s}
+.typing-text{font-size:12px;font-weight:600}
+@keyframes blink{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.typing-dots i,.qr-wrap,.msg.ai.typing{animation:none}}
 </style>
 </head>
 <body>
@@ -1190,10 +1213,16 @@ const AI_I18N = {
     retake:"📷 Chụp lại",retry:"↻ Thử lại",cancel:"Hủy",
     compressing:"Đang nén và xoay ảnh…",uploading:"Đang gửi ảnh tới AI…",sending:"Đang gửi câu hỏi tới AI…",analyzing:"AI đang phân tích…",
     busy:"Đang xử lý, vui lòng đợi lượt hiện tại xong.",
+    typing:"AI đang phân tích",typingShort:"Kỹ sư AI đang gõ…",
+    askTitle:"Câu hỏi khoanh vùng",quickTitle:"Chọn nhanh câu trả lời:",addPhoto:"📷 Gửi thêm ảnh",
+    verify:"Xác nhận",detailTitle:"Chi tiết kỹ thuật",
+    extraPhoto:n=>`Ảnh bổ sung #${n} — AI sẽ kết hợp với ảnh trước trong phiên.`,
+    replyPh:"Trả lời AI, chọn gợi ý bên trên hoặc gửi thêm ảnh…",
+    retakeSay:"Ảnh này chưa đủ rõ để kết luận. Bạn chụp lại giúp mình theo hướng dẫn bên dưới nhé.",
     warn:{dark:"Ảnh thiếu sáng",bright:"Ảnh bị cháy sáng",blur:"Ảnh có thể bị mờ",small:"Ảnh độ phân giải thấp"},
     warnAdvice:"Nên chụp lại để AI kết luận chính xác hơn.",
     heicRaw:"Ảnh HEIC: sẽ gửi nguyên bản, trình duyệt này không xem trước được.",
-    verdict:{defect_found:"Phát hiện lỗi",no_visible_defect:"Chưa thấy lỗi trên ảnh",inconclusive:"Chưa đủ cơ sở kết luận",retake_required:"Cần chụp lại",answer:"Tư vấn kỹ thuật"},
+    verdict:{defect_found:"Phát hiện lỗi",no_visible_defect:"Chưa thấy lỗi trên ảnh",inconclusive:"Chưa đủ cơ sở kết luận",retake_required:"Cần chụp lại",need_more_info:"Cần thêm thông tin",answer:"Tư vấn kỹ thuật"},
     stage:{post_print:"Sau in kem hàn",post_placement:"Sau gắn linh kiện",post_reflow:"Sau lò reflow"},
     quality:{limited:"Ảnh còn hạn chế",unusable:"Ảnh chưa đủ rõ để kết luận"},
     issues:{blurry:"Mờ",too_dark:"Thiếu sáng",overexposed:"Cháy sáng",glare:"Lóa",too_far:"Quá xa",obstructed:"Bị che",not_smt:"Không phải ảnh SMT"},
@@ -1239,10 +1268,16 @@ const AI_I18N = {
     retake:"📷 Retake",retry:"↻ Retry",cancel:"Cancel",
     compressing:"Compressing and rotating photo…",uploading:"Uploading photo to AI…",sending:"Sending question to AI…",analyzing:"AI is analysing…",
     busy:"Still processing, please wait for the current request.",
+    typing:"AI is analysing",typingShort:"AI engineer is typing…",
+    askTitle:"Clarifying question",quickTitle:"Quick replies:",addPhoto:"📷 Send another photo",
+    verify:"Verify",detailTitle:"Technical details",
+    extraPhoto:n=>`Extra photo #${n} — the AI will combine it with earlier photos in this session.`,
+    replyPh:"Reply to the AI, tap a suggestion above or send another photo…",
+    retakeSay:"This photo is not clear enough to judge. Please retake it using the tips below.",
     warn:{dark:"Photo is too dark",bright:"Photo is overexposed",blur:"Photo may be blurry",small:"Low-resolution photo"},
     warnAdvice:"Retake it for a more accurate diagnosis.",
     heicRaw:"HEIC photo: it will be sent as is; this browser cannot preview it.",
-    verdict:{defect_found:"Defect found",no_visible_defect:"No visible defect",inconclusive:"Inconclusive",retake_required:"Retake required",answer:"Engineering advice"},
+    verdict:{defect_found:"Defect found",no_visible_defect:"No visible defect",inconclusive:"Inconclusive",retake_required:"Retake required",need_more_info:"Need more info",answer:"Engineering advice"},
     stage:{post_print:"After printing",post_placement:"After placement",post_reflow:"After reflow"},
     quality:{limited:"Photo has limitations",unusable:"Photo is not clear enough to judge"},
     issues:{blurry:"Blurry",too_dark:"Too dark",overexposed:"Overexposed",glare:"Glare",too_far:"Too far",obstructed:"Obstructed",not_smt:"Not an SMT photo"},
@@ -1288,10 +1323,16 @@ const AI_I18N = {
     retake:"📷 重新拍摄",retry:"↻ 重试",cancel:"取消",
     compressing:"正在压缩并校正照片方向…",uploading:"正在上传照片给 AI…",sending:"正在把问题发送给 AI…",analyzing:"AI 正在分析…",
     busy:"正在处理中，请等待当前请求完成。",
+    typing:"AI 正在分析",typingShort:"AI 工程师正在输入…",
+    askTitle:"定位问题",quickTitle:"快速回复：",addPhoto:"📷 补充照片",
+    verify:"确认方法",detailTitle:"技术详情",
+    extraPhoto:n=>`补充照片 #${n} — AI 将结合本次会话中之前的照片一起分析。`,
+    replyPh:"回复 AI、点击上方建议或补充照片…",
+    retakeSay:"这张照片不够清晰，无法判断。请按下方提示重新拍摄。",
     warn:{dark:"照片光线不足",bright:"照片曝光过度",blur:"照片可能模糊",small:"照片分辨率偏低"},
     warnAdvice:"建议重新拍摄，以便 AI 判断更准确。",
     heicRaw:"HEIC 照片：将按原文件发送，当前浏览器无法预览。",
-    verdict:{defect_found:"发现缺陷",no_visible_defect:"照片中未见缺陷",inconclusive:"依据不足，无法定论",retake_required:"需要重拍",answer:"技术建议"},
+    verdict:{defect_found:"发现缺陷",no_visible_defect:"照片中未见缺陷",inconclusive:"依据不足，无法定论",retake_required:"需要重拍",need_more_info:"需要更多信息",answer:"技术建议"},
     stage:{post_print:"印刷后",post_placement:"贴片后",post_reflow:"回流焊后"},
     quality:{limited:"照片质量有限",unusable:"照片不够清晰，无法判断"},
     issues:{blurry:"模糊",too_dark:"光线不足",overexposed:"过曝",glare:"反光",too_far:"距离过远",obstructed:"被遮挡",not_smt:"非 SMT 照片"},
@@ -1337,10 +1378,16 @@ const AI_I18N = {
     retake:"📷 다시 촬영",retry:"↻ 다시 시도",cancel:"취소",
     compressing:"사진 압축 및 방향 보정 중…",uploading:"AI로 사진 전송 중…",sending:"AI로 질문 전송 중…",analyzing:"AI 분석 중…",
     busy:"처리 중입니다. 현재 요청이 끝날 때까지 기다려 주세요.",
+    typing:"AI 분석 중",typingShort:"AI 엔지니어가 입력 중…",
+    askTitle:"확인 질문",quickTitle:"빠른 답변:",addPhoto:"📷 사진 추가 전송",
+    verify:"확인 방법",detailTitle:"기술 상세",
+    extraPhoto:n=>`추가 사진 #${n} — AI가 이번 세션의 이전 사진과 함께 분석합니다.`,
+    replyPh:"AI에 답하거나 위 추천을 누르거나 사진을 추가로 보내세요…",
+    retakeSay:"이 사진은 판단하기에 선명하지 않습니다. 아래 안내대로 다시 촬영해 주세요.",
     warn:{dark:"사진이 너무 어둡습니다",bright:"사진이 과다 노출되었습니다",blur:"사진이 흐릴 수 있습니다",small:"사진 해상도가 낮습니다"},
     warnAdvice:"더 정확한 진단을 위해 다시 촬영하는 것이 좋습니다.",
     heicRaw:"HEIC 사진: 원본 그대로 전송되며 이 브라우저에서는 미리 볼 수 없습니다.",
-    verdict:{defect_found:"불량 발견",no_visible_defect:"사진상 불량 없음",inconclusive:"판정 근거 부족",retake_required:"재촬영 필요",answer:"기술 조언"},
+    verdict:{defect_found:"불량 발견",no_visible_defect:"사진상 불량 없음",inconclusive:"판정 근거 부족",retake_required:"재촬영 필요",need_more_info:"추가 정보 필요",answer:"기술 조언"},
     stage:{post_print:"인쇄 후",post_placement:"실장 후",post_reflow:"리플로우 후"},
     quality:{limited:"사진 품질에 제한이 있습니다",unusable:"사진이 선명하지 않아 판정할 수 없습니다"},
     issues:{blurry:"흐림",too_dark:"어두움",overexposed:"과다 노출",glare:"반사광",too_far:"너무 멂",obstructed:"가려짐",not_smt:"SMT 사진 아님"},
@@ -1393,6 +1440,11 @@ const AI_IMG = {
   hardMaxBytes: 3000000,
   thumbSide: 640,
   thumbQuality: 0.68,
+  ctxSide: 1024,        // bản thu nhỏ gửi lại làm ngữ cảnh ở các lượt chat sau
+  ctxQuality: 0.78,
+  ctxMaxBytes: 850000,
+  historyPhotos: 2,     // số ảnh cũ tối đa gửi kèm lịch sử
+  historyTurns: 12,
   fileMaxBytes: 60 * 1024 * 1024
 };
 
@@ -1404,6 +1456,7 @@ let aiRequest = null;
 let aiStatusTimer = null;
 const aiPhotoCache = new Map();
 const aiRetryCache = new Map();
+const aiCtxCache = new Map(); // msgId -> ảnh ngữ cảnh (chỉ trong bộ nhớ, không lưu localStorage)
 
 function aiT() { return AI_I18N[state.lang] || AI_I18N.vi; }
 function hasKey(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
@@ -1535,7 +1588,8 @@ async function prepareAiImage(file) {
       const heicType = await sniffHeic(file);
       if (!heicType) throw (file.type && !/^image\//i.test(file.type) ? aiFail("NOT_IMAGE") : err);
       if (file.size > AI_IMG.hardMaxBytes) throw aiFail("HEIC_TOO_LARGE");
-      return { dataUrl: `data:${heicType};base64,${await readFileBase64(file)}`, thumb: "", width: 0, height: 0, bytes: file.size, warnings: [], heic: true };
+      const heicUrl = `data:${heicType};base64,${await readFileBase64(file)}`;
+      return { dataUrl: heicUrl, thumb: "", ctx: file.size <= AI_IMG.ctxMaxBytes ? heicUrl : "", width: 0, height: 0, bytes: file.size, warnings: [], heic: true };
     }
     const sw = img.naturalWidth, sh = img.naturalHeight;
     if (!sw || !sh) throw aiFail("DECODE_FAILED");
@@ -1551,8 +1605,12 @@ async function prepareAiImage(file) {
 
     const warnings = inspectPhotoQuality(canvas, sw, sh);
     const thumbCanvas = drawScaled(canvas, canvas.width, canvas.height, AI_IMG.thumbSide);
+    const ctxCanvas = drawScaled(canvas, canvas.width, canvas.height, AI_IMG.ctxSide);
+    let ctx = ctxCanvas.toDataURL("image/jpeg", AI_IMG.ctxQuality);
+    if (!ctx.startsWith("data:image/jpeg") || dataUrlBytes(ctx) > AI_IMG.ctxMaxBytes) ctx = "";
+    releaseCanvas(ctxCanvas);
     const result = {
-      dataUrl, thumb: thumbCanvas.toDataURL("image/jpeg", AI_IMG.thumbQuality),
+      dataUrl, ctx, thumb: thumbCanvas.toDataURL("image/jpeg", AI_IMG.thumbQuality),
       width: canvas.width, height: canvas.height, bytes: dataUrlBytes(dataUrl), warnings, heic: false
     };
     releaseCanvas(thumbCanvas); releaseCanvas(canvas);
@@ -1608,7 +1666,8 @@ function paintAiPreview() {
   }
   img.style.display = "block";
   img.src = aiPhoto.dataUrl;
-  meta.textContent = t().photoReady(aiPhoto.width, aiPhoto.height, `${Math.round(aiPhoto.bytes / 1024)} KB`);
+  const prevPhotos = sessionPhotoCount();
+  meta.textContent = t().photoReady(aiPhoto.width, aiPhoto.height, `${Math.round(aiPhoto.bytes / 1024)} KB`) + (prevPhotos ? ` · ${tr.extraPhoto(prevPhotos + 1)}` : "");
   warn.textContent = aiPhoto.warnings.length ? `⚠ ${aiPhoto.warnings.map(w => tr.warn[w]).join(" · ")}. ${tr.warnAdvice}` : "";
 }
 
@@ -1637,22 +1696,44 @@ function clearAiImage() {
 }
 
 /* ---------- Trạng thái & gửi yêu cầu ---------- */
+function aiRequestStatusText() {
+  const tr = aiT();
+  if (!aiRequest) return "";
+  if (aiRequest.stage === "upload") {
+    return `${aiRequest.hasImage ? tr.uploading : tr.sending}${aiRequest.progress == null ? "" : ` ${aiRequest.progress}%`}`;
+  }
+  const sec = Math.floor((Date.now() - aiRequest.sentAt) / 1000);
+  return sec < 3 ? tr.typingShort : `${tr.typing}… ${sec}s`;
+}
+
+function typingBubbleHtml() {
+  const tr = aiT();
+  return `<div class="msg ai typing" id="aiTyping" role="status" aria-live="polite"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="typing-text" id="aiTypingText">${escapeHtml(aiRequestStatusText())}</span><button type="button" class="btn sm" data-cancel="1">${tr.cancel}</button></div>`;
+}
+
+// Thanh trạng thái dưới khung chat chỉ dùng khi nén ảnh; trạng thái "AI đang gõ" nằm ngay trong khung chat
 function paintAiStatus() {
   const box = document.getElementById("aiStatus");
   const tr = aiT();
-  let text = "";
-  if (aiPreparing) text = tr.compressing;
-  else if (aiRequest) {
-    if (aiRequest.stage === "upload") {
-      text = `${aiRequest.hasImage ? tr.uploading : tr.sending}${aiRequest.progress == null ? "" : ` ${aiRequest.progress}%`}`;
-    } else {
-      text = `${tr.analyzing} ${Math.floor((Date.now() - aiRequest.sentAt) / 1000)}s`;
-    }
-  }
+  const text = aiPreparing ? tr.compressing : "";
   box.style.display = text ? "flex" : "none";
   document.getElementById("aiStatusText").textContent = text;
-  document.getElementById("btnCancelAi").style.display = aiRequest ? "" : "none";
+  document.getElementById("btnCancelAi").style.display = "none";
   document.getElementById("btnRunAi").disabled = !!(aiPreparing || aiRequest);
+
+  const chat = document.getElementById("chatBox");
+  const typing = document.getElementById("aiTyping");
+  if (aiRequest) {
+    if (!typing && chat) {
+      chat.querySelectorAll(".qr-wrap").forEach(el => el.remove());
+      chat.insertAdjacentHTML("beforeend", typingBubbleHtml());
+      chat.scrollTop = chat.scrollHeight;
+    } else if (typing) {
+      document.getElementById("aiTypingText").textContent = aiRequestStatusText();
+    }
+  } else if (typing) {
+    typing.remove();
+  }
 }
 
 function pushChat(message) {
@@ -1667,14 +1748,56 @@ function pushChat(message) {
 function pruneAiCaches() {
   const used = new Set();
   state.chatHistory.forEach(m => { used.add(m.id); used.add(m.photoId); });
-  [aiPhotoCache, aiRetryCache].forEach(cache => cache.forEach((value, key) => { if (!used.has(key)) cache.delete(key); }));
+  [aiPhotoCache, aiRetryCache, aiCtxCache].forEach(cache => cache.forEach((value, key) => { if (!used.has(key)) cache.delete(key); }));
 }
 
+function msgHasPhoto(m) {
+  return m && m.role === "user" && (aiCtxCache.has(m.id) || aiPhotoCache.has(m.id) || !!m.img || !!m.heic);
+}
+
+function sessionPhotoCount() {
+  return state.chatHistory.filter(msgHasPhoto).length;
+}
+
+// Ảnh mới nhất trong phiên (để vẽ khung lỗi khi AI kết luận mà lượt này không gửi ảnh mới)
+function latestSessionPhotoId() {
+  for (let i = state.chatHistory.length - 1; i >= 0; i--) {
+    const m = state.chatHistory[i];
+    if (m.role === "user" && (aiPhotoCache.has(m.id) || (typeof m.img === "string" && m.img.startsWith("data:image/")))) return m.id;
+  }
+  return "";
+}
+
+// Lịch sử hội thoại đa lượt cho Gemini: user/model, kèm ảnh ngữ cảnh của tối đa AI_IMG.historyPhotos ảnh gần nhất
 function buildAiHistory() {
-  return state.chatHistory.filter(m => m.kind !== "error").slice(-6).map(m => ({
-    role: m.role === "user" ? "user" : "ai",
-    text: String(m.text || (m.role === "user" ? "(photo)" : "")).slice(0, 700)
-  }));
+  const msgs = state.chatHistory.filter(m => m.kind !== "error").slice(-AI_IMG.historyTurns);
+  let photosLeft = AI_IMG.historyPhotos;
+  const items = [];
+  for (let i = msgs.length - 1; i >= 0; i--) {
+    const m = msgs[i];
+    if (m.role === "user") {
+      const item = { role: "user", text: String(m.text || "").slice(0, 1500) };
+      if (msgHasPhoto(m)) {
+        item.photo = true;
+        if (!item.text) item.text = "(photo)";
+        const ctx = aiCtxCache.get(m.id) || (typeof m.img === "string" && m.img.startsWith("data:image/jpeg") ? m.img : "");
+        if (ctx && photosLeft > 0) { item.image = ctx; photosLeft--; }
+      }
+      if (item.text || item.photo) items.unshift(item);
+    } else {
+      const text = String(m.text || (m.data && m.data.summary) || "").slice(0, 1500);
+      if (text) items.unshift({ role: "model", text });
+    }
+  }
+  return items;
+}
+
+// Bấm nút trả lời nhanh: gửi như tin nhắn của kỹ thuật viên (kèm ảnh đang chờ nếu có)
+function sendQuickReply(text) {
+  if (aiPreparing || aiRequest) { toast(aiT().busy); return; }
+  const inp = document.getElementById("aiInput");
+  inp.value = String(text || "").slice(0, 300);
+  sendChatMsg();
 }
 
 function sendChatMsg() {
@@ -1688,9 +1811,10 @@ function sendChatMsg() {
   const msgId = newMsgId();
   const machine = `${state.brand} ${state.model}`;
   if (photo && !photo.heic) aiPhotoCache.set(msgId, photo.dataUrl);
+  if (photo && photo.ctx) aiCtxCache.set(msgId, photo.ctx);
   const job = {
     machine,
-    photoId: photo && !photo.heic ? msgId : "",
+    photoId: photo && !photo.heic ? msgId : latestSessionPhotoId(),
     payload: {
       lang: state.lang, stage: state.stage, brand: state.brand, model: state.model,
       text: txt, history, image: photo ? photo.dataUrl : ""
@@ -1780,7 +1904,7 @@ function normalizeDiag(raw) {
   const list = v => Array.isArray(v) ? v.filter(x => x !== null && x !== undefined) : [];
   const pick = (map, v, fallback) => typeof v === "string" && hasKey(map, v) ? v : fallback;
   const base = AI_I18N.vi;
-  const steps = v => list(v).map(s => ({ text: str(s.text), visual: pick(STEP_PHOTO_BANK, s.visual, "verify_test") })).filter(s => s.text);
+  const steps = v => list(v).map(s => ({ text: str(s.text), verify: str(s.verify), visual: pick(STEP_PHOTO_BANK, s.visual, "verify_test") })).filter(s => s.text);
   const box = v => Array.isArray(v) && v.length === 4 && v.every(n => Number.isFinite(n) && n >= 0 && n <= 1000) && v[2] > v[0] && v[3] > v[1] ? v : null;
   const quality = d.image_quality || {};
   return {
@@ -1792,6 +1916,8 @@ function normalizeDiag(raw) {
       advice: str(quality.advice)
     },
     summary: str(d.summary),
+    question: str(d.clarifying_question),
+    quickReplies: [...new Set(list(d.quick_replies).map(str).map(q => q.trim().slice(0, 80)).filter(Boolean))].slice(0, 4),
     screenText: str(d.screen_text),
     defects: list(d.defects).map(x => ({
       name: str(x.name), term: str(x.standard_term),
@@ -1826,10 +1952,11 @@ function stepPhotoSrc(key) {
   return custom[key] || STEP_PHOTO_BANK[key].img;
 }
 
-function aiStepCardHtml(index, text, key) {
+function aiStepCardHtml(index, text, key, verify) {
   return `
     <div class="step-card">
       <div class="step-head"><b>#${index + 1}</b> ${formatChatHtml(text)}</div>
+      ${verify ? `<div class="step-verify">✔ <b>${escapeHtml(aiT().verify)}:</b> ${formatChatHtml(verify)}</div>` : ""}
       <div class="step-media">
         <div class="step-thumb" data-step="${index}" data-key="${key}" data-line="${escapeHtml(text)}">
           <img src="${escapeHtml(stepPhotoSrc(key))}" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
@@ -1840,33 +1967,55 @@ function aiStepCardHtml(index, text, key) {
     </div>`;
 }
 
-function renderDiagHtml(m) {
+// Tin nhắn AI gồm 2 phần: bong bóng lời thoại (phân tích / câu hỏi) + thẻ chi tiết kỹ thuật bên dưới
+function renderDiagParts(m) {
   const tr = aiT();
   const d = normalizeDiag(m.data);
   const photo = findAiPhoto(m.photoId);
-  const html = [];
-  html.push(`<div class="dg-head"><span class="dg-chip v-${d.verdict}">${tr.verdict[d.verdict]}</span>${d.stage ? `<span class="dg-chip">${tr.stage[d.stage]}</span>` : ""}</div>`);
+
+  const say = [];
+  say.push(`<div class="dg-head"><span class="dg-chip v-${d.verdict}">${tr.verdict[d.verdict]}</span>${d.stage ? `<span class="dg-chip">${tr.stage[d.stage]}</span>` : ""}</div>`);
+  const sayText = d.summary || (d.verdict === "retake_required" ? tr.retakeSay : "");
+  if (sayText) say.push(`<div class="dg-summary say-text">${formatChatHtml(sayText)}</div>`);
+  if (d.question) say.push(`<div class="ai-ask"><div class="kvt">❓ ${tr.askTitle}</div>${formatChatHtml(d.question)}</div>`);
+
+  const card = [];
   if (d.quality.status) {
-    html.push(`<div class="dg-quality q-${d.quality.status}"><b>⚠ ${tr.quality[d.quality.status]}</b>${d.quality.issues.length ? `<div>${d.quality.issues.map(i => `<span class="dg-chip">${tr.issues[i]}</span>`).join(" ")}</div>` : ""}${d.quality.advice ? `<div>${formatChatHtml(d.quality.advice)}</div>` : ""}<button type="button" class="btn sm amb" data-retake="1">${tr.retake}</button></div>`);
+    card.push(`<div class="dg-quality q-${d.quality.status}"><b>⚠ ${tr.quality[d.quality.status]}</b>${d.quality.issues.length ? `<div>${d.quality.issues.map(i => `<span class="dg-chip">${tr.issues[i]}</span>`).join(" ")}</div>` : ""}${d.quality.advice ? `<div>${formatChatHtml(d.quality.advice)}</div>` : ""}<button type="button" class="btn sm amb" data-retake="1">${tr.retake}</button></div>`);
   }
-  if (d.summary) html.push(`<div class="dg-summary">${formatChatHtml(d.summary)}</div>`);
-  if (d.screenText) html.push(`<div class="dg-block"><div class="kvt">${tr.screenText}</div><div class="dg-screen">${formatChatHtml(d.screenText)}</div></div>`);
-  if (photo && d.defects.some(x => x.box)) html.push(annotatedPhotoHtml(photo, d.defects, m.id));
+  if (d.screenText) card.push(`<div class="dg-block"><div class="kvt">${tr.screenText}</div><div class="dg-screen">${formatChatHtml(d.screenText)}</div></div>`);
+  if (photo && d.defects.some(x => x.box)) card.push(annotatedPhotoHtml(photo, d.defects, m.id));
   d.defects.forEach((x, i) => {
-    html.push(`
+    card.push(`
       <details class="dg-defect sev-${x.severity}" ${i === 0 ? "open" : ""}>
         <summary><span class="dg-num">${i + 1}</span><span class="dg-name">${escapeHtml(x.name)}${x.term ? `<small>${escapeHtml(x.term)}</small>` : ""}</span><span class="dg-sev">${tr.severity[x.severity]}</span></summary>
         <div class="dg-meta">${tr.confidence}: <b>${tr.conf[x.confidence]}</b></div>
         ${x.location ? `<div class="dg-block"><div class="kvt">${tr.location}</div>${formatChatHtml(x.location)}</div>` : ""}
         ${x.evidence ? `<div class="dg-block"><div class="kvt">${tr.evidence}</div>${formatChatHtml(x.evidence)}</div>` : ""}
         ${x.causes.length ? `<div class="dg-block"><div class="kvt">${tr.causes}</div>${x.causes.map(c => `<div class="dg-cause"><span class="dg-chip">${tr.process[c.process]}</span> ${formatChatHtml(c.cause)}${c.check ? `<div class="muted">${tr.check}: ${formatChatHtml(c.check)}</div>` : ""}</div>`).join("")}</div>` : ""}
-        ${x.actions.length ? `<div class="dg-block"><div class="kvt">${tr.actions}</div>${x.actions.map((s, n) => aiStepCardHtml(n, s.text, s.visual)).join("")}</div>` : ""}
+        ${x.actions.length ? `<div class="dg-block"><div class="kvt">${tr.actions}</div>${x.actions.map((s, n) => aiStepCardHtml(n, s.text, s.visual, s.verify)).join("")}</div>` : ""}
       </details>`);
   });
-  if (d.steps.length) html.push(`<div class="dg-block"><div class="kvt">${tr.steps}</div>${d.steps.map((s, n) => aiStepCardHtml(n, s.text, s.visual)).join("")}</div>`);
-  if (d.followUp.length) html.push(`<div class="dg-block"><div class="kvt">${tr.followUp}</div><ul class="list">${d.followUp.map(f => `<li>${formatChatHtml(f)}</li>`).join("")}</ul></div>`);
-  html.push(`<div class="dg-foot">${tr.disclaimer}${m.model ? ` · ${escapeHtml(m.model)}` : ""}</div>`);
-  return html.join("");
+  if (d.steps.length) card.push(`<div class="dg-block"><div class="kvt">${tr.steps}</div>${d.steps.map((s, n) => aiStepCardHtml(n, s.text, s.visual, s.verify)).join("")}</div>`);
+  if (d.followUp.length) card.push(`<div class="dg-block"><div class="kvt">${tr.followUp}</div><ul class="list">${d.followUp.map(f => `<li>${formatChatHtml(f)}</li>`).join("")}</ul></div>`);
+
+  const foot = `<div class="dg-foot">${tr.disclaimer}${m.model ? ` · ${escapeHtml(m.model)}` : ""}</div>`;
+  if (card.length) card.push(foot); else say.push(foot);
+  return { d, say: say.join(""), card: card.length ? `<div class="dg-card-title">📋 ${tr.detailTitle}</div>${card.join("")}` : "" };
+}
+
+// Giữ lại cho mã cũ: toàn bộ kết quả trong một khối HTML
+function renderDiagHtml(m) {
+  const parts = renderDiagParts(m);
+  return parts.say + parts.card;
+}
+
+function quickRepliesHtml(d) {
+  const tr = aiT();
+  const chips = d.quickReplies.map(q => `<button type="button" class="qr-chip" data-qr="${escapeHtml(q)}">${escapeHtml(q)}</button>`);
+  if (d.verdict === "need_more_info") chips.push(`<button type="button" class="qr-chip photo" data-addphoto="1">${tr.addPhoto}</button>`);
+  if (!chips.length) return "";
+  return `<div class="qr-wrap"><div class="qr-title">💬 ${tr.quickTitle}</div><div class="qr-list">${chips.join("")}</div></div>`;
 }
 
 function renderAiErrorHtml(m) {
@@ -1876,40 +2025,60 @@ function renderAiErrorHtml(m) {
   return `<div class="dg-error"><b>⚠ ${tr.errTitle}</b><div>${tr.errors[code]}</div><div class="muted">${tr.errCode}: ${code}${status ? ` · HTTP ${status}` : ""}</div>${aiRetryCache.has(m.id) ? `<button type="button" class="btn sm pri" data-retry="${escapeHtml(m.id)}">${tr.retry}</button>` : ""}</div>`;
 }
 
+function updateAiPlaceholder() {
+  const inp = document.getElementById("aiInput");
+  if (inp) inp.placeholder = state.chatHistory.length ? aiT().replyPh : t().aiDescPh;
+}
+
 function renderChat() {
   const box = document.getElementById("chatBox");
   if (!box) return;
   const tr = aiT();
   const welcome = { role: "ai", text: t().chatWelcome(state.brand, state.model), time: "" };
   const msgs = state.chatHistory.length ? state.chatHistory : [welcome];
-  box.innerHTML = msgs.map(m => {
+  const lastIndex = msgs.length - 1;
+  box.innerHTML = msgs.map((m, idx) => {
     const isUser = m.role === "user";
     const meta = isUser ? `${tr.you} ${m.time ? "· " + m.time : ""}` : `SMT AI (${m.machine || state.brand + " " + state.model}) ${m.time ? "· " + m.time : ""}`;
+    const metaHtml = `<div class="msg-meta">${escapeHtml(meta)}</div>`;
+    if (!isUser && m.kind === "diag") {
+      const parts = renderDiagParts(m);
+      const showQr = idx === lastIndex && !aiRequest;
+      return `
+        <div class="msg ai ai-say">${metaHtml}${parts.say}</div>
+        ${parts.card ? `<div class="msg ai dg-card">${parts.card}</div>` : ""}
+        ${showQr ? quickRepliesHtml(parts.d) : ""}`;
+    }
     let cls = isUser ? "user" : "ai";
     let bodyHtml;
     if (isUser) bodyHtml = `<div>${formatChatHtml(m.text || (m.photoOnly ? tr.photoOnly : ""))}${m.heic ? " 📎 HEIC" : ""}</div>`;
-    else if (m.kind === "diag") { bodyHtml = renderDiagHtml(m); cls += " diag"; }
     else if (m.kind === "error") bodyHtml = renderAiErrorHtml(m);
-    else bodyHtml = renderStepByStepAiReply(m.text);
+    else { bodyHtml = renderStepByStepAiReply(m.text); cls += " ai-say"; }
     return `
       <div class="msg ${cls}">
-        <div class="msg-meta">${escapeHtml(meta)}</div>
+        ${metaHtml}
         ${bodyHtml}
         ${m.img ? `<img class="msg-img" src="${escapeHtml(m.img)}" alt="Attachment">` : ""}
       </div>
     `;
-  }).join("");
+  }).join("") + (aiRequest ? typingBubbleHtml() : "");
+  updateAiPlaceholder();
   scrollChat();
   setTimeout(scrollChat, 200);
 }
 
-// Kết quả chẩn đoán dài: cuộn tới đầu kết quả thay vì cuối khung chat
+// Câu trả lời dài: cuộn tới đầu bong bóng AI mới nhất thay vì cuối khung chat
 function scrollChat() {
   const box = document.getElementById("chatBox");
   const last = box && box.lastElementChild;
   if (!last) return;
-  if (last.classList.contains("diag")) box.scrollTop += last.getBoundingClientRect().top - box.getBoundingClientRect().top - 6;
-  else box.scrollTop = box.scrollHeight;
+  if (last.classList.contains("typing") || last.classList.contains("user")) { box.scrollTop = box.scrollHeight; return; }
+  const says = box.querySelectorAll(".ai-say");
+  const say = says[says.length - 1];
+  if (!say) { box.scrollTop = box.scrollHeight; return; }
+  const offset = say.getBoundingClientRect().top - box.getBoundingClientRect().top - 6;
+  const bottomGap = box.scrollHeight - box.scrollTop - box.clientHeight;
+  box.scrollTop += Math.min(offset, bottomGap);
 }
 
 function openPhotoModal(msgId) {
@@ -1936,6 +2105,7 @@ function applyAiLanguageUI() {
   document.getElementById("aiPhotoTip").textContent = tr.tip;
   document.getElementById("btnRetakeAiImg").textContent = tr.retake;
   document.getElementById("btnCancelAi").textContent = tr.cancel;
+  updateAiPlaceholder();
   paintAiPreview();
   paintAiStatus();
 }
@@ -1947,7 +2117,7 @@ function resetChat() {
     clearInterval(aiStatusTimer);
     request.xhr.abort();
   }
-  aiPhotoCache.clear(); aiRetryCache.clear();
+  aiPhotoCache.clear(); aiRetryCache.clear(); aiCtxCache.clear();
   state.chatHistory = [];
   saveState();
   clearAiImage();
@@ -2051,6 +2221,10 @@ document.getElementById("chatBox").addEventListener("click", e => {
   if (zoom) { openPhotoModal(zoom.dataset.zoom); return; }
   const retry = e.target.closest("[data-retry]");
   if (retry) { retryAi(retry.dataset.retry); return; }
+  const qr = e.target.closest("[data-qr]");
+  if (qr) { sendQuickReply(qr.dataset.qr); return; }
+  if (e.target.closest("[data-cancel]")) { cancelAiRequest(); return; }
+  if (e.target.closest("[data-addphoto]")) { triggerAiPhoto(false); return; }
   if (e.target.closest("[data-retake]")) triggerAiPhoto(true);
 });
 document.getElementById("photoBody").addEventListener("click", e => { const anno = e.target.closest(".anno"); if (anno) anno.classList.toggle("zoomed"); });

@@ -1,0 +1,6 @@
+{
+  "name": "smt-tech-ai",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
