@@ -162,7 +162,10 @@ button{cursor:pointer;border:none;background:none}
 .qr-chip{background:#0c2340;border:1px solid #38bdf8;color:#e0f2fe;border-radius:16px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;line-height:1.3;text-align:left}
 .qr-chip:hover,.qr-chip:focus-visible{background:#0369a1;color:#fff}
 .qr-chip.photo{border-color:#a78bfa;background:#1e1036;color:#ede9fe}
-.msg.ai.typing{width:auto;display:flex;align-items:center;gap:8px;color:#93c5fd;animation:fadeUp .25s ease}
+.msg.ai.typing{width:auto;max-width:88%;display:flex;flex-direction:column;align-items:stretch;gap:6px;color:#93c5fd;animation:fadeUp .25s ease}
+.typing-row{display:flex;align-items:center;gap:8px}
+.typing-partial{font-size:13.5px;line-height:1.5;color:#f1f5f9}
+.typing-partial:empty{display:none}
 .typing-dots{display:inline-flex;gap:4px;align-items:center}
 .typing-dots i{width:7px;height:7px;border-radius:50%;background:#38bdf8;opacity:.35;animation:blink 1.2s infinite ease-in-out}
 .typing-dots i:nth-child(2){animation-delay:.2s}.typing-dots i:nth-child(3){animation-delay:.4s}
@@ -1709,7 +1712,7 @@ function aiRequestStatusText() {
 
 function typingBubbleHtml() {
   const tr = aiT();
-  return `<div class="msg ai typing" id="aiTyping" role="status" aria-live="polite"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="typing-text" id="aiTypingText">${escapeHtml(aiRequestStatusText())}</span><button type="button" class="btn sm" data-cancel="1">${tr.cancel}</button></div>`;
+  return `<div class="msg ai typing" id="aiTyping" role="status" aria-live="polite"><div class="typing-row"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="typing-text" id="aiTypingText">${escapeHtml(aiRequestStatusText())}</span><button type="button" class="btn sm" data-cancel="1">${tr.cancel}</button></div><div class="typing-partial say-text" id="aiTypingPartial">${aiRequest && aiRequest.partial ? formatChatHtml(aiRequest.partial) : ""}</div></div>`;
 }
 
 // Thanh trạng thái dưới khung chat chỉ dùng khi nén ảnh; trạng thái "AI đang gõ" nằm ngay trong khung chat
@@ -1731,6 +1734,12 @@ function paintAiStatus() {
       chat.scrollTop = chat.scrollHeight;
     } else if (typing) {
       document.getElementById("aiTypingText").textContent = aiRequestStatusText();
+      const partialEl = document.getElementById("aiTypingPartial");
+      if (partialEl && aiRequest.partial && partialEl.dataset.len !== String(aiRequest.partial.length)) {
+        partialEl.innerHTML = formatChatHtml(aiRequest.partial);
+        partialEl.dataset.len = String(aiRequest.partial.length);
+        if (chat) chat.scrollTop = chat.scrollHeight;
+      }
     }
   } else if (typing) {
     typing.remove();
@@ -1856,8 +1865,26 @@ function runAiRequest(job) {
   xhr.setRequestHeader("Content-Type", "application/json");
   xhr.upload.onprogress = e => { if (e.lengthComputable && aiRequest === request) { request.progress = Math.round(e.loaded / e.total * 100); paintAiStatus(); } };
   xhr.upload.onload = () => { if (aiRequest === request) { request.stage = "analyze"; request.sentAt = Date.now(); paintAiStatus(); } };
+  // Máy chủ trả NDJSON khi stream: các dòng "delta" (lời AI đang viết dở) rồi 1 dòng "done" / "error"
+  const isStream = () => /ndjson/i.test(xhr.getResponseHeader("Content-Type") || "");
+  const streamEvents = () => xhr.responseText.split("\n").map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
+  xhr.onprogress = () => {
+    if (aiRequest !== request || !isStream()) return;
+    const deltas = streamEvents().filter(ev => ev.type === "delta" && typeof ev.text === "string");
+    if (!deltas.length) return;
+    request.partial = deltas[deltas.length - 1].text;
+    request.stage = "analyze";
+    paintAiStatus();
+  };
   xhr.onload = () => {
     let data = null;
+    if (xhr.status === 200 && isStream()) {
+      const end = streamEvents().filter(ev => ev.type === "done" || ev.type === "error").pop();
+      if (end && end.type === "done" && end.result && typeof end.result === "object") { finish("", 200, end); return; }
+      const code = end && typeof end.code === "string" && hasKey(AI_I18N.vi.errors, end.code) ? end.code : (end ? "SERVER" : "AI_BAD_OUTPUT");
+      finish(code, end && end.status ? end.status : 200);
+      return;
+    }
     try { data = JSON.parse(xhr.responseText); } catch (e) {}
     if (xhr.status === 200 && data && data.ok && data.result && typeof data.result === "object") { finish("", 200, data); return; }
     let code = data && typeof data.code === "string" && hasKey(AI_I18N.vi.errors, data.code) ? data.code : "";
@@ -1879,7 +1906,7 @@ function runAiRequest(job) {
   clearInterval(aiStatusTimer);
   aiStatusTimer = setInterval(paintAiStatus, 500);
   paintAiStatus();
-  xhr.send(JSON.stringify(job.payload));
+  xhr.send(JSON.stringify({ ...job.payload, stream: true }));
 }
 
 function cancelAiRequest() {
