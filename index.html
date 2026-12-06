@@ -1975,7 +1975,8 @@ function renderDiagParts(m) {
   const photo = findAiPhoto(m.photoId);
 
   const say = [];
-  say.push(`<div class="dg-head"><span class="dg-chip v-${d.verdict}">${tr.verdict[d.verdict]}</span>${d.stage ? `<span class="dg-chip">${tr.stage[d.stage]}</span>` : ""}</div>`);
+  const casual = d.verdict === "answer" && !d.stage && !d.defects.length && !d.steps.length && !d.screenText && !d.followUp.length;
+  if (!casual) say.push(`<div class="dg-head"><span class="dg-chip v-${d.verdict}">${tr.verdict[d.verdict]}</span>${d.stage ? `<span class="dg-chip">${tr.stage[d.stage]}</span>` : ""}</div>`);
   const sayText = d.summary || (d.verdict === "retake_required" ? tr.retakeSay : "");
   if (sayText) say.push(`<div class="dg-summary say-text">${formatChatHtml(sayText)}</div>`);
   if (d.question) say.push(`<div class="ai-ask"><div class="kvt">❓ ${tr.askTitle}</div>${formatChatHtml(d.question)}</div>`);
@@ -2001,7 +2002,7 @@ function renderDiagParts(m) {
   if (d.followUp.length) card.push(`<div class="dg-block"><div class="kvt">${tr.followUp}</div><ul class="list">${d.followUp.map(f => `<li>${formatChatHtml(f)}</li>`).join("")}</ul></div>`);
 
   const foot = `<div class="dg-foot">${tr.disclaimer}${m.model ? ` · ${escapeHtml(m.model)}` : ""}</div>`;
-  if (card.length) card.push(foot); else say.push(foot);
+  if (card.length) card.push(foot); else if (!casual) say.push(foot);
   return { d, say: say.join(""), card: card.length ? `<div class="dg-card-title">📋 ${tr.detailTitle}</div>${card.join("")}` : "" };
 }
 
